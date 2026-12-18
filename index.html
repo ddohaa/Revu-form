@@ -140,9 +140,9 @@ button,input,textarea,select{letter-spacing:-.01em;font-kerning:normal;text-rend
 .chan:active{transform:translateY(2px) scale(.985);background:var(--sub);box-shadow:var(--lift-flat)}
 .chan b{display:block;color:var(--label);font-size:15px;font-weight:700;letter-spacing:-.01em}
 .chan span{display:block;margin-top:3px;color:var(--note);font-size:12px;line-height:1.42;font-weight:400;letter-spacing:-.01em}
-.chan.sel{border-color:var(--acc);background:var(--acc-soft);box-shadow:0 0 0 3px var(--ring), var(--press-in)}
-.chan.sel:hover{background:var(--acc-soft);box-shadow:0 0 0 3px var(--ring), var(--press-in)}
-.chan.sel:active{transform:translateY(1px) scale(.99);box-shadow:0 0 0 2px var(--ring), var(--press-in)}
+.chan.sel{border-color:var(--acc);background:#FFFFFF;box-shadow:0 0 0 3px var(--ring)}
+.chan.sel:hover{background:#FFFFFF;box-shadow:0 0 0 3px var(--ring)}
+.chan.sel:active{transform:translateY(1px) scale(.99);box-shadow:0 0 0 2px var(--ring)}
 .chan.sel b{color:var(--acc)}
 
 /* 세부등급 — 세로 1열 리스트 (모든 버튼 너비 100% 동일) */
@@ -398,9 +398,10 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
   box-shadow:0 1px 0 var(--line2), 0 2px 6px rgba(23,20,38,.04);
   transition:transform .08s ease,box-shadow .12s ease,background-color .15s ease,border-color .15s ease}
 .agree-row:active{transform:translateY(1.5px) scale(.995);box-shadow:var(--lift-flat);background:var(--sub)}
-.agree-row:has(input:checked){border-color:var(--acc);background:var(--acc-soft);box-shadow:var(--press-in)}
+.agree-row:has(input:checked){border-color:#18181B;background:#FFFFFF;box-shadow:0 0 0 3px rgba(24,24,27,.10)}
 .agree-row .t{font-size:13.5px;line-height:1.65;letter-spacing:-.01em}
 .agree-row .t b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.preview-group{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.preview-head b{font-size:14px}.preview-edit{flex:none;padding:6px 10px;font-size:12px}.preview-body{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.55;color:var(--mut);margin-top:8px}
 .agree-row .t .sub{display:block;color:var(--mut);font-size:12px;line-height:1.4;margin-top:3px;letter-spacing:-.01em}
 
 /* 하단 고정 바 */
@@ -485,9 +486,9 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 .pstep.on .bar{background:#56479A;box-shadow:0 2px 8px rgba(86,71,154,.28)}
 .pstep.done .bar{background:#56479A;opacity:.32}
 /* 채널 선택 테두리 — 모던 블랙(#18181B) + 옅은 그레이 틴트 (선택 UI는 보라색 없이 유지) */
-.chan.sel{border-color:#18181B;background:#F4F4F5;box-shadow:0 0 0 3px rgba(24,24,27,.10), var(--press-in)}
-.chan.sel:hover{background:#F1F1F3;border-color:#18181B;box-shadow:0 0 0 3px rgba(24,24,27,.10), var(--press-in)}
-.chan.sel:active{transform:translateY(1px) scale(.99);background:#EFEFF1;box-shadow:0 0 0 2px rgba(24,24,27,.10), var(--press-in)}
+.chan.sel{border-color:#18181B;background:#FFFFFF;box-shadow:0 0 0 3px rgba(24,24,27,.12)}
+.chan.sel:hover{background:#FFFFFF;border-color:#18181B;box-shadow:0 0 0 3px rgba(24,24,27,.12)}
+.chan.sel:active{transform:translateY(1px) scale(.99);background:#FAFAFB;box-shadow:0 0 0 3px rgba(24,24,27,.12)}
 .chan.sel b{color:#131316}
 .chan.sel span{color:#52525B}
 /* 세부 등급 칩도 같은 결로 — 선택 시 블랙 채움 */
@@ -536,6 +537,59 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 .draftinfo{background:var(--ref-bg);border-radius:0 12px 12px 0;border-left:3px solid var(--ref-acc);padding:10px 13px;margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--ref);font-weight:500;letter-spacing:-.01em;word-break:keep-all}
 .draftinfo b{color:var(--ref-acc);font-weight:700}
 .card.done .hint{margin:10px 4px 0;font-size:11.5px}
+/* ===== v18: 도하님 피드백 13건 + C안 병합 ===== */
+/* 초록빛 보색 착시 제거 — 5단계 사전 안내·일정 박스의 연보라 틴트를 중립 톤으로 */
+#step5 .info,#submitModal .info{background:#FAFAFB}
+#missionFoot + #missionDesc{margin-top:9px}
+/* 압축파일(ZIP) 업로드 링크 — 기본 버튼은 앨범(이미지) 전용 */
+.zip-link{display:block;margin:8px 0 0;text-align:center;font-size:12px;font-weight:600;color:var(--ref-acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.zip-link:hover{color:#3F3477}
+/* 해시태그 카운터 · #협찬 칩 줄바꿈 방지 */
+.gchip.hashchip{white-space:nowrap;flex:none}
+.field input#hashtags{padding-right:56px}
+.field .unit.hashcount{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.field .unit.hashcount.over{color:var(--err);font-weight:800}
+/* 3단계 추가 옵션 비용 합계 박스 */
+.ok.optsum{padding:13px 14px;border-radius:12px}
+.optsum-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:-.01em}
+.optsum-tag{font-size:11px;font-weight:700;color:var(--ok-ink);opacity:.72;border:1px solid rgba(11,115,85,.28);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.optsum-total{margin:7px 0 0;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.optsum-total b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.optsum-total .vat{font-size:12.5px;font-weight:600;color:var(--mut);margin-left:2px}
+.optsum-warn{margin:9px 0 0;padding-top:9px;border-top:1px dashed rgba(11,115,85,.28);color:var(--caution);font-size:12px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.payback-vat{font-size:12px;font-weight:600;color:var(--mut)}
+.payback-total{font-weight:800;font-size:15px}
+/* 리뷰어 전달용 추가자료 — 없음/있음 · 복수 링크 입력줄 */
+.ghas-panel{margin-top:12px}
+.glink-row{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.glink-row input{flex:1;min-width:0}
+.glink-row .qx{flex:none;width:30px;height:30px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--mut2);font-size:16px;line-height:1}
+#addGuideLink{margin:2px 0 0;padding:9px 13px;font-size:12.5px}
+/* 5단계 C안 — 퍼플 제출 검토 버튼 · 사전 안내 확인 팝업 · 제출 로딩 오버레이 */
+.btn.submit-purple{background:#56479A;color:#FFFFFF;box-shadow:0 3px 0 #3F3477, 0 8px 20px rgba(86,71,154,.30)}
+.btn.submit-purple:hover{background:#5D4EA4;box-shadow:0 4px 0 #3F3477, 0 10px 22px rgba(86,71,154,.32)}
+.btn.submit-purple:active{transform:translateY(3px) scale(.985);background:#4A3D86;box-shadow:0 0 0 #3F3477, 0 2px 6px rgba(86,71,154,.22)}
+.modal.sheet .modal-actions{display:flex;gap:8px;margin-top:14px}
+.modal.sheet .modal-actions .btn{flex:1;min-width:0}
+.modal.sheet .modal-actions .btn.submit-purple{flex:1.45}
+@media (max-width:640px){
+  .modal-bg.sheet{align-items:flex-end;padding:0}
+  .modal.sheet{max-width:none;border-radius:20px 20px 0 0;max-height:88vh;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+}
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(23,20,38,.48);display:flex;align-items:center;justify-content:center;padding:20px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.overlay.hidden{display:none}
+.overlay-box{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:0 18px 44px rgba(23,20,38,.28);font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.overlay-spin{width:40px;height:40px;border-radius:50%;border:4px solid var(--sub);border-top-color:#56479A;animation:spin .8s linear infinite}
+/* 완료 화면 — 버튼 7개 3묶음 정렬 */
+.done-groups{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.done-glabel{font-size:11.5px;font-weight:700;color:var(--mut2);letter-spacing:.02em;margin:0 0 5px;text-align:left}
+.done-row{display:grid;gap:6px}
+.done-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.done-row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.done-row .btn{padding:12px 8px;font-size:13px;width:100%;min-width:0;white-space:normal;line-height:1.3}
+.done-row.c3 .btn{font-size:12.5px;padding:11px 6px}
+.done-row .btn.pill{margin:0}
+@media(max-width:360px){.done-row.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.done-row.c3 .btn:last-child{grid-column:1/-1}}
 </style>
 <!--motion:end-->
 </head>
@@ -573,7 +627,7 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 <div class="draftinfo hidden" id="draftInfo"></div>
 <div class="card">
 <h2>어떤 캠페인으로 진행하시나요?</h2>
-<p class="desc">진행하실 채널과 유형을 선택해주세요.<span class="sline">선택하신 유형(채널&amp;유형)에 따라 최소 모집인원과 선택 가능한 옵션이 달라집니다.</span></p>
+<p class="desc">진행하실 채널과 유형을 선택해주세요.<span class="sline">선택하신 유형(채널&amp;등급&amp;형태)에 따라 최소 모집인원과 선택 가능한 옵션이 달라집니다.</span></p>
 <h3>채널 선택 <span class="req">*</span></h3>
 <div class="grid" id="channels"></div>
 <div id="subArea"></div>
@@ -589,9 +643,18 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 <label class="f">업체명 (상호명/사업자명) <span class="req">*</span></label>
 <input type="text" id="company" placeholder="예) (주)레뷰코퍼레이션">
 <div class="err" data-err="company">업체명을 입력해주세요.</div>
+<label class="f">전달 주시는 분 <span class="req">*</span></label>
+<input type="text" id="senderName" placeholder="예) 홍길동 과장" autocomplete="name">
+<div class="err" data-err="senderName">전달 주시는 분 성함을 입력해주세요.</div>
+<label class="f">회신드릴 곳 <span class="req">*</span></label>
+<p class="hint">휴대폰 번호 또는 이메일 중 하나를 입력해주세요.</p>
+<input type="text" id="senderContact" placeholder="예) 010-1234-5678 또는 name@company.co.kr" autocomplete="email">
+<div class="err" data-err="senderContact">회신드릴 휴대폰 번호 또는 이메일을 입력해주세요.</div>
+<p class="hint">입력하신 담당자 정보는 캠페인 진행·회신 목적으로만 수집·이용되며, 목적 달성 후 파기됩니다.</p>
 <label class="f frow"><span class="fn">캠페인명 <span class="req">*</span></span><button type="button" class="q" data-help="campaign" aria-expanded="false" aria-label="캠페인명 작성 도움말">?</button></label>
-<p class="hint">대괄호·공백 포함 최대 40자</p>
-<div class="field"><input type="text" id="campaign" placeholder="[브랜드명] 제품명"><span class="unit campcount" id="campCount">0/40</span></div>
+<p class="hint">대괄호·공백 포함 최대 20자<span class="sline">20자 초과시 임의로 수정됩니다.</span></p>
+<div class="field"><input type="text" id="campaign" placeholder="[브랜드명] 제품명"><span class="unit campcount" id="campCount">0/20</span></div>
+<div class="warn hidden" id="campWarn"></div>
 <div class="err" data-err="campaign"></div>
 <label class="f">모집인원 <span class="req">*</span></label>
 <p class="hint" id="peopleHint"></p>
@@ -599,7 +662,7 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 <div class="err" data-err="people"></div>
 <div id="offerWrap">
 <label class="f frow"><span class="fn">제공내역 <span class="req">*</span></span><button type="button" class="q" data-help="offer" aria-expanded="false" aria-label="제공내역 작성 도움말">?</button></label>
-<p class="hint">리뷰어 1인에게 제공하는 제품 수량을 작성해주세요.<span class="sline">신청 시 회원이 참고할 내용이 있다면 함께 적어주시면 좋아요! (ex. 아기 개월수, 신청 가능한 휴대폰 기종 등)</span></p>
+<p class="hint">리뷰어 1인에게 제공하는 제품과 수량을 자세히 작성해주세요.<span class="sline">세트인 경우, 세트 구성을 모두 적어주세요.</span><span class="sline">신청 시 회원이 참고할 내용이 있다면 함께 적어주시면 좋아요! (ex. 아기 개월수, 신청 가능한 휴대폰 기종 등)</span></p>
 <textarea id="offer" rows="3" placeholder="예) 수분 크림 50ml 본품 1개"></textarea>
 <div class="err" data-err="offer">제공내역을 입력해주세요.</div>
 <label class="f frow"><span class="fn">제품링크 (선택)</span><button type="button" class="q" data-help="link" aria-expanded="false" aria-label="제품링크 작성 도움말">?</button></label>
@@ -610,20 +673,24 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 </div>
 <div class="card">
 <h2>캠페인 이미지</h2>
-<p class="desc">캠페인의 "모집 페이지"에 세팅될 이미지에요. <span style="white-space:nowrap">(리뷰에 사용되는 이미지 X)</span><span class="sline">JPG·JPEG·PNG·ZIP으로 첨부 가능 (PNG는 JPG로 자동 변환) / GIF·영상 첨부 불가</span><span class="sline">리뷰에 사용해야 할 이미지가 있다면 별도 가이드로 첨부해주셔야해요!</span></p>
+<p class="desc">캠페인의 [모집 페이지]에 세팅될 이미지예요. <span style="white-space:nowrap">(리뷰에 사용되는 이미지 X)</span><span class="sline">캠페인에는 썸네일과 상세페이지가 각 1장씩 사용됩니다.</span><span class="sline">JPG·JPEG·PNG·ZIP으로 첨부 가능 (PNG는 JPG로 자동 변환) / GIF·영상(mp4 포함) 첨부 불가</span><span class="sline">리뷰에 사용해야 할 이미지가 있다면 리뷰어 전달용 추가자료로 첨부해주셔야해요!</span></p>
 <label class="f frow"><span class="fn">썸네일 이미지 (선택)</span><button type="button" class="q" data-help="thumb" aria-expanded="false" aria-label="썸네일 이미지 도움말">?</button></label>
 <p class="hint">텍스트·로고 없는 제품컷 1장<span class="sline">제한 규격: 가로×세로 = 1:1 · 최소 400px 이상 <span style="white-space:nowrap">(작으면 픽셀·화질이 깨져요!)</span></span></p>
 <div class="filebox">
-<input type="file" id="thumbFile" class="file-input" accept=".jpg,.jpeg,.png,.zip,image/jpeg,image/png,application/zip">
-<label class="file-drop" for="thumbFile"><span class="fico">📷</span><b>이미지 또는 ZIP 파일 선택</b><span>JPG · JPEG · PNG · ZIP</span></label>
+<input type="file" id="thumbFile" class="file-input" accept="image/*">
+<label class="file-drop" for="thumbFile"><span class="fico">📷</span><b>썸네일 이미지 선택</b><span>JPG · JPEG · PNG (앨범에서 선택)</span></label>
+<label class="zip-link" for="thumbZip">압축파일(ZIP)로 올리기</label>
+<input type="file" id="thumbZip" class="file-input" accept=".zip,application/zip">
 <div class="file-chips hidden" id="thumbChip"></div>
 <div class="preview" id="thumbPrev"></div><div class="warn hidden" id="thumbWarn"></div></div>
 <div class="err" data-err="thumb"></div>
 <label class="f frow"><span class="fn">상세페이지 이미지 (선택)</span><button type="button" class="q" data-help="detail" aria-expanded="false" aria-label="상세페이지 이미지 도움말">?</button></label>
 <p class="hint">회원이 제품의 정보를 미리 확인할 수 있는 이미지를 전달해주세요.<span class="sline">여러 장일 경우 순서대로 번호를 붙여주시면 1장으로 합본해드릴게요. 넘버링이 되어있지 않으면 순서가 섞일 수 있어요.</span><span class="sline">제한 규격: 가로 최소 800px 이상 × 세로 최대 30,000px 이하 <span style="white-space:nowrap">(작으면 픽셀·화질이 깨져요!)</span></span></p>
 <div class="filebox">
-<input type="file" id="detailFiles" class="file-input" accept=".jpg,.jpeg,.png,.zip,image/jpeg,image/png,application/zip" multiple>
-<label class="file-drop" for="detailFiles"><span class="fico">📷</span><b>이미지 또는 ZIP 파일 선택</b><span>JPG · JPEG · PNG · ZIP / 여러 장 선택 가능</span></label>
+<input type="file" id="detailFiles" class="file-input" accept="image/*" multiple>
+<label class="file-drop" for="detailFiles"><span class="fico">📷</span><b>상세페이지 이미지 선택</b><span>JPG · JPEG · PNG / 여러 장 선택 가능</span></label>
+<label class="zip-link" for="detailZip">압축파일(ZIP)로 올리기</label>
+<input type="file" id="detailZip" class="file-input" accept=".zip,application/zip">
 <div class="file-chips hidden" id="detailChip"></div>
 <div class="preview" id="detailPrev"></div><div class="warn hidden" id="detailWarn"></div></div>
 <div class="err" data-err="detail"></div>
@@ -636,42 +703,50 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 <!-- 4단계 -->
 <section id="step4" class="hidden">
 <div class="card">
-<div class="hrow"><h2>미션 <span class="req">*</span></h2><button type="button" class="q" data-help="mission" aria-expanded="false" aria-label="미션 작성 도움말">?</button></div>
-<p class="desc" id="missionDesc"></p>
+<div class="hrow"><h2>미션</h2><button type="button" class="q" data-help="mission" aria-expanded="false" aria-label="미션 작성 도움말">?</button></div>
+<div id="missionFoot">
+<p class="note">미션은 권장사항이라 100% 보장되지 않아요.</p>
+<p class="note">콘텐츠 작성/제작 외 추가 액션은 제시할 수 없어요. 작성하셨을 경우 관련 내용은 기획단계에서 별도 노티없이 삭제됩니다. (별점 요청, 계정 팔로우 등)</p>
+<p class="note">질병명·효능/효과·최상급표현·미계약 연예인 성명·타사명은 쓸 수 없어요!</p>
+</div>
+<p class="desc" id="missionDesc"><span class="sline">너무 긴 미션은 비슷한 리뷰가 작성될 수 있어서 추천하지 않아요. 3~5가지로 간결하게 적어주시면 좋아요.</span><span class="sline">중요한 미션은 ★ 표시를 붙여주세요.</span></p>
 <div id="missionArea"></div>
 <p class="guar" id="missionGuarantee"></p>
-<div id="missionFoot">
-<p class="note">미션은 권장사항이라 100% 보장되지는 않아요.</p>
-<p class="note">리뷰 작성 외 추가 액션은 제시할 수 없어요. (자사몰 후기·별점 요청·계정 팔로우 등 미션 작성 시 자동 삭제)</p>
-<p class="note">질병명·효능/효과·최상급·미계약 연예인·타사명은 쓸 수 없어요.</p>
-</div>
 </div>
 <div class="card" id="chCard"><h2>채널 전용 항목</h2><div id="channelArea"></div></div>
 <div class="card" id="guideCard">
-<h2>별도 가이드 (선택)</h2>
-<p class="desc">리뷰어에게 별도로 전달할 자료가 있다면 링크나 파일로 전달해주세요. 없으면 비워두셔도 돼요.<span class="sline">담당자 메일로 별도 전달주셔도 좋아요.</span></p>
+<h2>리뷰어 전달용 추가자료 (선택)</h2>
+<p class="desc">리뷰어에게 별도로 전달할 자료가 있다면 링크나 파일로 전달해주세요.<span class="sline">담당자 메일로 별도 전달주셔도 좋아요.</span></p>
 <p class="note">가이드 역시 캠페인 오픈 후 수정하시면 안됩니다!</p>
+<label class="f">전달할 추가자료가 있나요?</label>
+<div class="chips grid2 ghas" id="guideHas" role="group" aria-label="리뷰어 전달용 추가자료 여부">
+<button type="button" class="chip" data-ghas="no" aria-pressed="false">없음</button>
+<button type="button" class="chip" data-ghas="yes" aria-pressed="false">있음</button>
+</div>
+<div class="ghas-panel hidden" id="guidePanels">
 <label class="f">전달 방식 (선택)</label>
-<p class="hint">누르면 입력칸이 열리고, 다시 누르면 닫혀요. 둘 다 눌러도 되고 선택하지 않아도 돼요.</p>
-<div class="chips grid2 gmode" id="guideMode" role="group" aria-label="별도 가이드 전달 방식">
+<p class="hint">링크·파일 둘 다 전달해도 되고, 여러 개를 추가할 수도 있어요.</p>
+<div class="chips grid2 gmode" id="guideMode" role="group" aria-label="리뷰어 전달용 추가자료 전달 방식">
 <button type="button" class="chip" data-gmode="link" aria-pressed="false">링크로 전달</button>
 <button type="button" class="chip" data-gmode="file" aria-pressed="false">파일로 전달</button>
 </div>
 <div class="garea hidden" id="guideLinkWrap">
 <div class="gh"><b>링크로 전달</b><button type="button" class="qx" data-gclose="link" aria-label="링크로 전달 닫기">×</button></div>
 <p class="hint">구글독스·드라이브·노션 등 링크로 전달하려면 URL을 넣어주세요.<span class="sline">단, 일부 문서·파일의 경우 레뷰의 경로로 사본 생성 후 공유될 수 있어요. 임의로 수정할 경우 사본으로 만들어진 자료에는 수정된 내용이 반영되지 않으니 주의해주세요.</span></p>
-<input type="url" id="guideLink" placeholder="https://">
+<div id="guideLinks"></div>
+<button type="button" class="btn ghost" id="addGuideLink">+ 링크 추가</button>
 <div class="err" data-err="guideLink">가이드 링크는 http(s):// 로 시작하는 주소여야 해요.</div>
 </div>
 <div class="garea hidden" id="guideFileWrap">
 <div class="gh"><b>파일로 전달</b><button type="button" class="qx" data-gclose="file" aria-label="파일로 전달 닫기">×</button></div>
-<p class="hint">PDF·PPT·DOCX·ZIP 등 파일로 전달할 경우 이 곳에 첨부해주세요.</p>
+<p class="hint">PDF·PPT·DOCX·ZIP 등 파일로 전달할 경우 이 곳에 첨부해주세요. 여러 개 첨부할 수 있어요.</p>
 <div class="filebox">
-<input type="file" id="guideFile" class="file-input" accept=".pdf,.ppt,.pptx,.doc,.docx,.zip">
-<label class="file-drop" for="guideFile"><span class="fico">📎</span><b>가이드 파일 선택</b><span>PDF · PPT · DOCX · ZIP</span></label>
+<input type="file" id="guideFile" class="file-input" accept=".pdf,.ppt,.pptx,.doc,.docx,.zip" multiple>
+<label class="file-drop" for="guideFile"><span class="fico">📎</span><b>가이드 파일 선택</b><span>PDF · PPT · DOCX · ZIP / 여러 개 선택 가능</span></label>
 <div class="file-chips hidden" id="guideChip"></div>
 <div class="preview" id="guidePrev"></div></div>
 <div class="err" data-err="guideFile"></div>
+</div>
 </div>
 </div>
 </section>
@@ -680,7 +755,7 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 <section id="step5" class="hidden">
 <div class="card">
 <h2>신청옵션 (선택)</h2>
-<p class="desc">리뷰어 신청 단계에서 받을 옵션이 있으면 적어주세요. 필요 없으면 삭제해도 돼요. 예) 컬러·사이즈 선택, 신청 사유 등</p>
+<p class="desc">리뷰어 신청 단계에서 받을 옵션이 있으면 적어주세요. 비워두셔도 제출할 수 있어요. 예) 컬러·사이즈 선택, 신청 사유 등</p>
 <div id="applyArea"></div>
 <button type="button" class="btn ghost" id="addApply">신청옵션 추가</button>
 <div class="err" data-err="apply"></div>
@@ -689,6 +764,12 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 <h2>비고 (별도 요청사항)</h2>
 <p class="desc">담당자에게 따로 전달하실 내용이 있으면 적어주세요. 비워두셔도 돼요.</p>
 <textarea id="note" rows="4" placeholder="별도 요청사항을 자유롭게 적어주세요."></textarea>
+</div>
+<div class="card">
+<h2>미리보기</h2>
+<p class="desc">제출 전에 입력 내용을 확인해주세요. 수정이 필요한 부분은 각 항목의 수정 버튼을 눌러 고칠 수 있어요.</p>
+<div id="previewArea"></div>
+<p class="hint">알림톡·안내메일 추가 수신이 필요하시면 담당자에게 메일로 별도 요청 부탁드립니다.</p>
 </div>
 <div class="card">
 <h2>제출 전 확인</h2>
@@ -702,34 +783,53 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 </div>
 <h3>사전 안내</h3>
 <div class="info"><ul id="preNotice"></ul></div>
+<p class="hint">하단 <b>제출 검토</b> 버튼을 누르면 사전 안내를 한 번 더 확인한 뒤 최종 제출할 수 있어요.</p>
+<div class="err" data-err="submit"></div>
+</div>
+</section>
+
+<!-- 5단계 C안 — 사전 안내 확인 팝업 -->
+<div class="modal-bg sheet hidden" id="submitModal">
+<div class="modal sheet" role="dialog" aria-modal="true" aria-label="캠페인 진행 사전 안내">
+<div class="modal-head"><h3>캠페인 진행 사전 안내</h3><button type="button" class="qx" id="submitModalClose" aria-label="닫기">×</button></div>
+<p class="desc" style="margin:0 0 10px">오픈 후 수정이 불가하니 마지막으로 확인해주세요.</p>
+<div class="info"><ul id="preNotice2"></ul></div>
 <label class="agree-row">
 <input type="checkbox" id="agree">
 <span class="t"><b>사전 안내를 확인했고, 위 내용으로 캠페인 진행을 요청합니다.</b>
 <span class="sub">제출 후 수정이 어려우니 작성 내용을 한 번 더 확인해주세요.</span></span></label>
 <div class="err" data-err="agree">사전 안내 확인에 동의해주세요.</div>
-<div class="err" data-err="submit"></div>
+<div class="modal-actions">
+<button type="button" class="btn ghost" id="submitModalBack">이전으로</button>
+<button type="button" class="btn submit-purple" id="finalSubmitBtn">✓ 최종 제출하기</button>
 </div>
-</section>
+</div>
+</div>
 
 <!-- 완료 -->
 <section id="done" class="hidden"><div class="card done">
 <div class="check">✓</div><h2>접수가 완료됐어요</h2>
 <p id="doneInfo"></p>
-<p>진행 일정은 기획 2~3영업일 → 모집 약 5~7일 → 선정 1일 → 발표 1일 → 제품 발송·콘텐츠 등록 7~14일, 전체 평균 약 2.5~3주 소요돼요.</p>
+<p>평균 진행 일정은 평균 약 2.5 ~ 3주 가량 소요돼요. (기획 완료 후 2~3영업일 후 모집 시작 → 모집기간 약 5~7일 → 선정기간 1일 → 발표기간 1일 → 콘텐츠 등록기간 약 7~10일) 다만 상황에 따라 변동이 있을 수 있는 점 참고 부탁드립니다. 또한, 옵션과 캠페인 유형, 형태에 따라 다소 차이가 있을 수 있어요.</p>
 <p><b>확정된 전체 진행 일정은 모집 시작(캠페인 오픈) 1영업일 전, 캠페인 디자인이 완료된 후 알림톡/문자/메일을 통해 확인하실 수 있습니다.</b></p>
-<p>오픈 후에는 미션·키워드 등 캠페인 내용 수정이 어려우니, 변경이 필요하면 오픈 전에 담당자에게 알려주세요.</p>
-<div class="done-pills">
+<p>오픈 후에는 미션·키워드를 비롯한 캠페인 내용은 일체 수정이 불가합니다. 캠페인 내용은 오픈 전 애드센터에서 미리 확인하실 수 있으니, 변경이 필요한 경우 오픈 전까지 담당자에게 반드시 연락주세요. (오픈 전 광고주 측에서 최종 확인 필수)</p>
+<p class="hint">알림톡·안내메일 추가 수신이 필요하시면 담당자에게 메일로 별도 요청 부탁드립니다.</p>
+<div class="done-groups">
+<div class="done-group"><div class="done-glabel">문서 저장</div><div class="done-row c2">
 <button type="button" class="btn pill" id="pdfBtn">PDF 다운로드</button>
 <button type="button" class="btn pill" id="docxBtn">워드(.docx) 다운로드</button>
-<button type="button" class="btn pill" id="shareBtn">공유하기</button>
+</div></div>
+<div class="done-group"><div class="done-glabel">다시 쓰기</div><div class="done-row c2">
 <button type="button" class="btn pill" id="cloneBtn">이 내용 수정해서 하나 더 작성</button>
+<button type="button" class="btn primary" id="newBtn">새 양식 작성하기</button>
+</div></div>
+<div class="done-group"><div class="done-glabel">기타</div><div class="done-row c3">
+<button type="button" class="btn pill" id="shareBtn">공유하기</button>
+<button type="button" class="btn pill" id="copyBtn">작성 내용 복사하기</button>
+<button type="button" class="btn pill" id="exportDraftBtn">재사용 파일 저장</button>
+</div></div>
 </div>
-<div class="done-actions">
-<button type="button" class="btn ghost" id="copyBtn">작성 내용 복사하기</button>
-<button type="button" class="btn ghost" id="exportDraftBtn">재사용 파일 저장</button>
-<button type="button" class="btn primary" id="newBtn" style="flex:none">새 양식 작성하기</button>
-</div>
-<p class="hint">같은 기기에서는 상단 ☰ 메뉴의 <b>최근 제출 불러오기</b>로 언제든 다시 불러올 수 있고, 다른 PC로 옮길 땐 <b>재사용 파일 저장(.json)</b>을 눌러 보관하세요.</p>
+<p class="hint">같은 기기에서는 상단 ☰ 메뉴의 <b>최근 제출 불러오기</b>로 언제든 다시 불러올 수 있고, 다른 PC로 옮길 땐 <b>재사용 파일 저장</b>을 눌러 보관하세요.</p>
 </div></section>
 <div class="modal-bg hidden" id="histModal">
 <div class="modal" role="dialog" aria-modal="true" aria-label="최근 제출한 캠페인">
@@ -748,6 +848,9 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 </div>
 </div>
 </div>
+<div class="overlay hidden" id="submitOverlay" role="alert" aria-live="assertive" aria-label="제출 중">
+<div class="overlay-box"><div class="overlay-spin"></div><div>제출 중…</div></div>
+</div>
 <div id="printArea" class="print-only"></div>
 </div>
 
@@ -763,10 +866,10 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 "use strict";
 var MAX_FILE=10*1024*1024, MAX_TOTAL=25*1024*1024, KW_MAX=15;
 var OPTIONS={
- review:{name:"원고검수",price:50000,desc:"등록 전 원고를 먼저 확인하고 수정 요청할 수 있어요. 원고검수 진행 시 일정이 10~14일 추가될 수 있어요."},
+ review:{name:"원고검수",price:50000,desc:"콘텐츠가 올라가기 전에 먼저 검수 및 확인하고 수정이 필요한 부분이 있다면 직접 요청할 수 있는 옵션이에요.<span class=\"sline\">다만, 미션에 없었던 내용에 대해서는 수정이 불가해요!</span><span class=\"sline\">원고검수 진행 시 일정은 10~14일 추가될 수 있어요.</span><span class=\"sline\">(정확한 일정 및 프로세스는 담당자에게 문의주세요!)</span>"},
  keyword:{name:"키워드챌린지",price:50000,desc:"네이버 공식 인플루언서만 참여하는 키워드 검색 순위 경쟁이에요."},
- pa:{name:"PA코드",price:10000,desc:"콘텐츠 광고 권한을 받을 수 있는 코드예요. 코드는 구글 설문 폼으로 받아요."},
- collab:{name:"공동작업자",price:10000,desc:"리뷰어가 업로드하면 공동작업자로 걸린 계정에도 함께 올라가요."},
+ pa:{name:"PA코드",price:10000,desc:"콘텐츠 광고 권한을 받을 수 있는 코드예요.<span class=\"sline\">권한 요청은 구글 설문 폼으로 제출받아서 전달드려요.</span>"},
+ collab:{name:"공동작업자",price:10000,desc:"공동작업자로 걸면 계정으로 수락 요청이 가요.<span class=\"sline\">요청을 받으시면 직접 수락해주시면 돼요.</span><span class=\"sline\">수락하시면 콘텐츠는 공동작업자로 걸린 계정에도 함께 올라가요!</span>"},
  purchase:{name:"구매평 결합",price:5000,desc:"SNS 콘텐츠 리뷰 1건에 판매 채널 구매평 1건을 함께 진행해요."}
 };
 var BLOG_G=["텍스트 1,000자","이미지 15장 (GIF 포함)","링크 1개","제목·본문 키워드"];
@@ -811,8 +914,8 @@ var NOTICE=[
 ];
 var KW_CAT_CUSTOM="기타 (직접 입력)";
 var KW_CATS=["여행","스타일 > 패션","스타일 > 뷰티","푸드","테크 > IT테크","테크 > 자동차","라이프 > 리빙","라이프 > 육아","라이프 > 생활건강","동물/펫",KW_CAT_CUSTOM];
-var S={step:1,channel:"",typeId:"",instaGrade:"",instaForm:"",options:{},kwCategory:"",kwCategoryCustom:"",apply:[{kind:"text",q:"신청 사유를 기재해주세요.",choices:""}],
- thumb:null,details:[],guide:null,guideLinkOn:false,guideFileOn:false,submitting:false};
+var S={step:1,channel:"",typeId:"",instaGrade:"",instaForm:"",options:{},kwCategory:"",kwCategoryCustom:"",apply:[],
+ thumb:null,details:[],guide:null,guides:[],guideHas:"",guideLinks:[""],guideLinkOn:false,guideFileOn:false,submitting:false,submissionId:""};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function qb(key,label){if(!HELP[key])return"";return '<button type="button" class="q" data-help="'+key+'" aria-expanded="false" aria-label="'+label+'">?</button>'}
@@ -852,9 +955,10 @@ function renderProgress(){$("progress").innerHTML=steps().map(function(s){
 function goStep(n){S.step=n;[1,2,3,4,5].forEach(function(i){$("step"+i).classList.toggle("hidden",i!==n)});
  $("done").classList.add("hidden");$("footer").classList.remove("hidden");
  $("prevBtn").classList.toggle("hidden",n===1);
- $("nextBtn").textContent=n===5?(S.submitting?"제출 중…":"진행양식 제출하기"):"다음";
+ $("nextBtn").textContent=n===5?(S.submitting?"제출 중…":"제출 검토"):"다음";
+ $("nextBtn").classList.toggle("submit-purple",n===5);
  setFoot("");
- if(n===3)renderStep3(); if(n===4)renderStep4(); if(n===5)renderApply();
+ if(n===3)renderStep3(); if(n===4)renderStep4(); if(n===5){renderApply();renderPreview()}
  renderProgress();window.scrollTo(0,0);saveDraft()}
 
 /* 1단계 */
@@ -920,14 +1024,16 @@ function purchaseFieldsHTML(){return '<div id="purchaseFields">'
    ?"<li>리뷰어 페이백은 제품 금액의 일부만 지급되는 자부담 구조예요. (레뷰 수수료 0원, 제품 금액만 별도 정산)</li>"
    :"<li>리뷰어 페이백은 제품 금액의 100% 전액으로 진행돼요.</li>")
  +"<li>제품가는 패키지에서 차감할 수 없고, 별도 계약·선결제 후 캠페인이 진행돼요.</li>"
- +"<li>캠페인 기간 동안 금액이 바뀌지 않도록 해주세요. 세팅된 페이백 금액은 변동되지 않아요. (하락 시 광고주 부담, 상승 시 리뷰어 부담)</li>"
+ +"<li>캠페인 기간 동안 금액 변동이 없도록 해주세요. 금액 상승 시 리뷰어 부담, 금액 하락 시 광고주 부담</li>"
+ +"<li>🚧 예외상황: 쿠팡으로 캐시백할 경우 (쿠팡 측에서의 임의 가격 변동, 판매자 의사 X)</li>"
  +"<li>플랫폼(쿠팡·무신사·카카오선물하기 등)의 자체 블라인드·삭제 조치 시 별도 보상은 어려워요. 이 점 감안 후 진행해주세요.</li></ul>"
  +'<div class="err" data-err="purchase"></div></div>'}
 function bindPurchase(){["buyPrice","buyShip"].forEach(function(id){var el=$(id);if(el)el.oninput=updatePayback});updatePayback()}
 function updatePayback(){var b=$("paybackBox");if(!b)return;
  var price=parseInt(($("buyPrice")||{}).value,10),ship=parseInt(($("buyShip")||{}).value,10);
  if(isNaN(price)||isNaN(ship)){b.classList.add("hidden");return}
- var one=price+ship;b.innerHTML="1인 구매 비용 "+fmt(one)+"원 (제품가 "+fmt(price)+"원 + 배송비 "+fmt(ship)+"원)<br>총 진행 인원 "+people()+"명 기준 "+fmt(one*people())+"원 별도 정산 (VAT 포함. "+fmt(vatOf(one*people()))+"원)";
+ var one=price+ship,tot=one*people();
+ b.innerHTML="1인 구매 비용 "+fmt(one)+"원 (제품가 "+fmt(price)+"원 + 배송비 "+fmt(ship)+"원)<br>총 진행 인원 "+people()+"명 기준 <span class=\"payback-total\">"+fmt(tot)+"원</span> <span class=\"payback-vat\">(VAT 포함 "+fmt(vatOf(tot))+"원)</span> 별도 정산<br><span class=\"payback-vat\">구매평 제품가는 패키지 비용에서 차감되지 않아요.</span>";
  b.classList.remove("hidden")}
 
 /* 3단계 */
@@ -935,11 +1041,11 @@ function renderStep3(){var t=T(),c=$("step3Card");if(!t)return;
  if(S.typeId==="purchase-only"){
   c.innerHTML="<div class='hrow'><h2>구매평 정보</h2>"+qb("purchase","구매평 결합 도움말")+"</div><p class='desc'>리뷰어가 직접 구매 후 구매평을 작성하는 방식이에요.</p>"+purchaseFieldsHTML();
   restoreInputs();bindPurchase();return}
- var h="<h2>추가 옵션 (선택)</h2><p class='desc'>필요한 옵션만 선택해주세요. 선택하지 않아도 진행할 수 있어요. 옵션 비용은 패키지에서 차감돼요.</p>";
+ var h="<h2>추가 옵션 (선택)</h2><p class='desc'>필요한 옵션만 선택해주세요. 선택하지 않아도 진행할 수 있어요. 옵션 비용은 패키지에서 차감돼요.<span class=\"sline\">(잔여금액이 부족할 경우 조정이 필요할 수 있습니다!)</span></p>";
  t.options.forEach(function(k){var o=OPTIONS[k],on=!!S.options[k];
   h+='<div class="opt'+(on?" on":"")+'"><div class="row"><div><div class="otitle"><b>'+o.name+(on?"":" 1인 "+fmt(o.price)+"원")+'</b>'+(k==="purchase"?qb("purchase","구매평 결합 도움말"):"")+'</div><p class="hint">'+o.desc+"</p>"
    +(on?'<p class="hint charge">1인 '+fmt(o.price)+"원 추가 차감</p>":"")
-   +(k==="review"&&S.typeId==="insta-premier-multi"?'<div class="warn">멀티에서는 피드만 원고검수가 가능해요. 릴스는 검수할 수 없어요.</div>':"")
+   +(k==="review"&&S.typeId==="insta-premier-multi"?'<div class="warn">멀티캠페인에서는 피드만 원고검수가 가능해요. 릴스는 원고검수를 할 수 없습니다!</div>':"")
    +'</div><label class="switch"><input type="checkbox" data-opt="'+k+'"'+(on?" checked":"")+'><i></i></label></div>';
   if(k==="keyword"&&on){
    h+='<p><a href="https://in.naver.com/keywords" target="_blank" rel="noopener">키워드챌린지 가능 키워드 확인하기</a></p>'
@@ -957,8 +1063,10 @@ function renderStep3(){var t=T(),c=$("step3Card");if(!t)return;
   if(k==="purchase"&&on)h+=purchaseFieldsHTML();
   h+="</div>"});
  var total=t.options.filter(function(k){return S.options[k]}).reduce(function(a,k){return a+OPTIONS[k].price*people()},0);
- if(total>0)h+='<div class="ok">추가 옵션 예상 패키지 차감액: '+fmt(total)+"원 (모집인원 "+people()+"명 기준)"
-  +(S.options.purchase?" · 구매평 제품가는 패키지에서 차감되지 않고 별도 정산해요.":"")+"</div>";
+ if(total>0)h+='<div class="ok optsum"><div class="optsum-h"><b>추가 옵션 비용 합계</b><span class="optsum-tag">패키지 차감 금액</span></div>'
+  +'<div class="optsum-total">총 <b>'+fmt(total)+'원</b> <span class="vat">(VAT 포함 '+fmt(vatOf(total))+'원)</span></div>'
+  +(S.options.purchase?'<div class="optsum-warn">⚠ 구매평 제품가는 패키지에서 별도 정산됩니다!! (패키지 비용 사용 불가)</div>':"")
+  +'</div>';
  h+='<div class="err" data-err="options"></div>';
  c.innerHTML=h;restoreInputs();bindPurchase();
  Array.prototype.forEach.call(c.querySelectorAll("[data-opt]"),function(el){el.onchange=function(){
@@ -972,46 +1080,32 @@ function renderStep3(){var t=T(),c=$("step3Card");if(!t)return;
 /* 4단계 */
 function missionSections(){var id=S.typeId,t=T();
  if(t.ch==="블로그")return[
-  {id:"m1",name:"연출 미션",req:1,hint:"사진 연출·촬영 구도 등 보여주길 원하는 장면을 적어주세요."},
-  {id:"m2",name:"어필 포인트",req:1,hint:"제품의 핵심 소구점을 적어주세요."},
+  {id:"m1",name:"연출 미션",req:0,hint:"사진 연출·촬영 구도 등 보여주길 원하는 장면을 적어주세요."},
+  {id:"m2",name:"어필 포인트",req:0,hint:"제품의 핵심 소구점을 적어주세요."},
   {id:"m3",name:"텍스트 미션",req:0,hint:"본문에 꼭 들어가야 할 문구·정보가 있으면 적어주세요."}];
  if(t.ch==="인스타그램"&&t.form==="피드")return[
-  {id:"m1",name:"연출 미션",req:1,hint:"이미지 연출 위주로 적어주세요."},
-  {id:"m2",name:"어필 · 텍스트 미션",req:1,hint:"캡션에 들어갈 어필 포인트를 적어주세요."}];
+  {id:"m1",name:"연출 미션",req:0,hint:"이미지 연출 위주로 적어주세요."},
+  {id:"m2",name:"어필 · 텍스트 미션",req:0,hint:"캡션에 들어갈 어필 포인트를 적어주세요."}];
  if(t.ch==="인스타그램"&&t.form==="릴스")return[
-  {id:"m1",name:"연출 미션",req:1,hint:"영상 위주로 적어주세요."},
-  {id:"m2",name:"어필 · 텍스트 미션",req:1,hint:"캡션에 들어갈 어필 포인트를 적어주세요."}];
+  {id:"m1",name:"연출 미션",req:0,hint:"영상 연출 위주로 적어주세요."},
+  {id:"m2",name:"어필 · 텍스트 미션",req:0,hint:"캡션에 들어갈 어필 포인트를 적어주세요."}];
  if(t.ch==="인스타그램")return[
   {id:"m1",name:"피드 & 릴스 공통 미션",req:0,hint:"생략 가능해요. 두 콘텐츠에 공통으로 들어갈 내용만 적어주세요."},
-  {id:"m2",name:"피드 미션",req:1,hint:"이미지 연출 위주로 적어주세요."},
-  {id:"m3",name:"릴스 미션",req:1,hint:"영상 위주로 적어주세요."}];
- if(id==="clip")return[{id:"m1",name:"클립 미션",req:1,hint:"영상 연출·어필 포인트를 적어주세요."}];
+  {id:"m2",name:"피드 미션",req:0,hint:"이미지 연출 위주로 적어주세요."},
+  {id:"m3",name:"릴스 미션",req:0,hint:"영상 연출 위주로 적어주세요."}];
+ if(id==="clip")return[{id:"m1",name:"클립 미션",req:0,hint:"영상 연출·어필 포인트를 적어주세요."}];
  if(t.ch==="유튜브"&&t.form==="멀티")return[
   {id:"m1",name:"공통 미션",req:0,hint:"생략 가능해요. 영상·쇼츠 공통 내용만 적어주세요."},
-  {id:"m2",name:"영상 미션",req:1,hint:"3분 영상 구성·어필 포인트를 적어주세요."},
-  {id:"m3",name:"쇼츠 미션",req:1,hint:"쇼츠 구성·어필 포인트를 적어주세요."}];
+  {id:"m2",name:"영상 미션",req:0,hint:"3분 영상 구성·어필 포인트를 적어주세요."},
+  {id:"m3",name:"쇼츠 미션",req:0,hint:"쇼츠 구성·어필 포인트를 적어주세요."}];
  if(t.ch==="유튜브"){var yShort=(t.form==="쇼츠");
-  return[{id:"m1",name:yShort?"쇼츠 미션":"영상 미션",req:1,hint:(yShort?"쇼츠":"영상")+" 구성·어필 포인트를 적어주세요."}]}
- return[{id:"m1",name:"구매평 미션",req:1,hint:"배송·포장 상태, 사용감, 재구매 의향처럼 구매평에서 꼭 봤으면 하는 점을 적어주세요."}]}
-/* 4단계 미션 카드 상단 설명 — 채널별 입력 안내(아래 각 입력란 힌트와 겹치지 않게 짧게) */
-function missionHead(){var t=T();if(!t)return"";
- if(t.ch==="블로그")return"리뷰어가 어떤 장면을 어떻게 담고, 무엇을 강조했으면 하는지 적어주세요.";
- if(t.ch==="인스타그램"){
-  if(t.form==="멀티")return"피드(이미지)와 릴스(영상)에 각각 들어갈 미션을 적어주세요. 공통 미션은 생략할 수 있어요.";
-  return t.form==="릴스"?"릴스 영상 연출과 캡션에서 강조할 점을 적어주세요.":"피드 이미지 연출과 캡션에서 강조할 점을 적어주세요."}
- if(S.typeId==="clip")return"클립 영상의 연출과 어필 포인트를 적어주세요.";
- if(t.ch==="유튜브"){
-  if(t.form==="멀티")return"3분 영상과 쇼츠에 각각 들어갈 미션을 적어주세요. 공통 미션은 생략할 수 있어요.";
-  return"영상 구성과 어필 포인트를 적어주세요."}
- return"구매평에 들어가길 원하는 내용을 적어주세요."}
+  return[{id:"m1",name:yShort?"쇼츠 미션":"영상 미션",req:0,hint:(yShort?"쇼츠":"영상")+" 구성·어필 포인트를 적어주세요."}]}
+ return[{id:"m1",name:"구매평 미션",req:0,hint:"배송·포장 상태, 사용감, 재구매 의향처럼 구매평에서 꼭 봤으면 하는 점을 적어주세요."}]}
 function renderStep4(){var t=T();if(!t)return;
- $("missionDesc").innerHTML=esc(missionHead())
-  +'<span class="sline">너무 긴 미션은 비슷한 리뷰가 작성될 수 있어서 추천하지 않아요. 3~5가지로 간결하게 적어주시면 좋아요.</span>'
-  +'<span class="sline">중요한 미션은 ★ 표시를 붙여주세요.</span>';
  $("missionGuarantee").innerHTML="<b>최소 보장</b> "+esc(t.guarantee.join(" · "));
- var secs=missionSections(),one=(secs.length===1);
+ var secs=missionSections();
  var h=secs.map(function(s){
-  return (one?"":'<label class="f">'+s.name+(s.req?' <span class="req">*</span>':" (선택)")+'</label><p class="hint">'+s.hint+'</p>')
+  return '<label class="f">'+s.name+(s.req?' <span class="req">*</span>':" (선택)")+'</label><p class="hint">'+s.hint+'</p>'
    +'<textarea id="'+s.id+'" rows="5" placeholder="'+(s.req?"1. \n2. \n3. ":"없으면 비워두셔도 돼요.")+'"></textarea>'
    +'<div class="err" data-err="'+s.id+'">'+s.name+josaEul(s.name)+" 입력해주세요.</div>"}).join("");
  if(t.ch==="블로그")h+='<label class="f frow"><span class="fn">블로그에 기재할 링크 (선택, 최대 2개)</span><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></label>'
@@ -1069,12 +1163,12 @@ function renderStep4(){var t=T();if(!t)return;
    +'</div></details>'
    +'<div class="err" data-err="blogKw"></div>';
  }else if(t.ch==="인스타그램"||S.typeId==="clip"){
-  c='<label class="f frow"><span class="fn">해시태그 (선택)</span><button type="button" class="q" data-help="hashtag" aria-expanded="false" aria-label="해시태그 도움말">?</button></label><p class="hint" id="hashHint"><span id="hashHintText">#협찬은 고정으로 들어가요. 직접 설정은 최대 4개까지, # 없이 쉼표로 구분해주세요.</span></p>'
-   +'<div style="display:flex;gap:8px;align-items:center"><span class="gchip">#협찬</span><input type="text" id="hashtags" placeholder="예) 수분크림, 데일리케어"></div>'
+  c='<label class="f frow"><span class="fn">해시태그 (선택)</span><button type="button" class="q" data-help="hashtag" aria-expanded="false" aria-label="해시태그 도움말">?</button></label><p class="hint" id="hashHint"><span id="hashHintText">#협찬은 고정으로 들어가요. 직접 설정은 최대 4개까지, # 없이 쉼표로 구분해주세요.</span> <span id="hashHintCount">(최대 4개 중 / 현재 0개)</span></p>'
+   +'<div style="display:flex;gap:8px;align-items:center"><span class="gchip hashchip">#협찬</span><div class="field" style="flex:1;min-width:0"><input type="text" id="hashtags" placeholder="예) 수분크림, 데일리케어"><span class="unit hashcount" id="hashCount">0/4</span></div></div>'
    +'<div class="err" data-err="hashtags"></div>';
   if(t.ch==="인스타그램")c+='<label class="f">인스타그램 계정 <span class="req">*</span></label>'
-   +'<p class="hint">텍스트 또는 콘텐츠 중 계정 태그 1회가 들어가요. 태그 위치를 지정하려면 미션에 적어주세요.</p>'
-   +'<div style="display:flex;gap:8px;align-items:center"><span>@</span><input type="text" id="instaAccount" placeholder="brand_official"></div>'
+   +'<p class="hint">텍스트 또는 콘텐츠 중 계정 태그 1회가 들어가요.<span class="sline">태그의 위치 지정은 불가능해요. 원하는 태그 위치가 있다면 미션에 적어주세요. (권장이며, 보장은 불가)</span></p>'
+   +'<div style="display:flex;gap:8px;align-items:center"><span>@</span><input type="text" id="instaAccount" placeholder="revu.brand.official"></div>'
    +'<div class="err" data-err="instaAccount">태그할 인스타그램 계정을 입력해주세요.</div>';
   else c+='<label class="f">상품ID (선택)</label>'
    +'<p class="hint">스마트스토어 판매자 광고주만 적어주세요. 제품링크 뒷자리 번호예요. 쇼핑스티커에 사용돼요. 예) brand.naver.com/revu/products/1234567800 → 1234567800</p>'
@@ -1095,7 +1189,12 @@ function updateCounts(){var g=$("kwTotal");
   var over=Math.max(0,n-KW_MAX);
   g.innerHTML="현재 합계 : 총 <b>"+n+"</b> / "+KW_MAX+"개 (중복 제외)"+(over?" · <em>"+over+"개 초과</em>":"");
   var bar=$("kwCountBar");if(bar)bar.classList.toggle("over",over>0)}
- var hh=$("hashHintText");if(hh)hh.textContent="#협찬은 고정으로 들어가요. 직접 설정은 최대 4개까지, # 없이 쉼표로 구분해주세요. (현재 "+hashList().length+"개)"}
+ var hh=$("hashHintCount"),hc=$("hashCount"),hn=hashList().length;
+ if(hh)hh.textContent="(최대 4개 중 / 현재 "+hn+"개)";
+ if(hc){hc.textContent=hn+"/4";hc.classList.toggle("over",hn>4)}
+ var he=document.querySelector('[data-err="hashtags"]');
+ if(he){if(hn>4){he.textContent="해시태그는 #협찬 포함 최대 5개라, 직접 설정은 4개까지예요. (현재 "+hn+"개)";he.classList.add("show")}
+  else if(he.textContent.indexOf("해시태그")>=0){he.classList.remove("show")}}}
 
 /* 5단계 신청옵션 */
 function renderApply(){$("applyArea").innerHTML=S.apply.map(function(a,i){
@@ -1146,26 +1245,34 @@ function previewInto(el,items){el.innerHTML="";items.forEach(function(it){
  if(it.url){var im=document.createElement("img");im.src=it.url;fig.appendChild(im)}
  var cap=document.createElement("figcaption");cap.textContent=it.label;fig.appendChild(cap);el.appendChild(fig)})}
 function bindFiles(){
+ function thumbClearAll(){previewInto($("thumbPrev"),[]);setChips("thumbChip",[])}
  $("thumbFile").onchange=function(){var input=this,f=input.files[0];S.thumb=null;$("thumbWarn").classList.add("hidden");
-  function clearAll(){previewInto($("thumbPrev"),[]);setChips("thumbChip",[])}
-  if(!f){clearAll();return}
-  if(!isJpg(f)&&!isPng(f)&&!isZip(f)){showErr("thumb","썸네일은 JPG·JPEG·PNG 파일만 첨부할 수 있어요. (GIF·영상 불가) ZIP 파일로도 첨부할 수 있어요.");input.value="";clearAll();return}
+  if(!f){thumbClearAll();return}
+  if(!isJpg(f)&&!isPng(f)){showErr("thumb","썸네일은 JPG·JPEG·PNG 이미지만 선택할 수 있어요. (GIF·영상 불가 · ZIP은 아래 압축파일로 올려주세요)");input.value="";thumbClearAll();return}
+  if($("thumbZip"))$("thumbZip").value="";
   (isPng(f)?pngToJpg(f):Promise.resolve(f)).then(function(g){
-   if(!g){showErr("thumb","PNG를 JPG로 변환하지 못했어요. JPG로 저장해 다시 첨부해주세요.");input.value="";clearAll();return}
-   var e=checkSize(g);if(e){showErr("thumb",e);input.value="";clearAll();return}
+   if(!g){showErr("thumb","PNG를 JPG로 변환하지 못했어요. JPG로 저장해 다시 첨부해주세요.");input.value="";thumbClearAll();return}
+   var e=checkSize(g);if(e){showErr("thumb",e);input.value="";thumbClearAll();return}
    S.thumb=fileInfo(g);showErr("thumb","");setChips("thumbChip",[g]);
    imgDims(g,function(d){previewInto($("thumbPrev"),[{url:d?d.url:"",label:g.name+(d?" "+d.w+"×"+d.h:"")}]);
-    if(d&&d.w!==d.h){var w=$("thumbWarn");w.textContent="1:1 규격이 아니에요. (현재 "+d.w+"×"+d.h+") 그대로 제출하실 수 있고, 기획 과정에서 크롭 등으로 수정될 수 있어요.";w.classList.remove("hidden")}})})};
+    if(d&&d.w!==d.h){var w=$("thumbWarn");w.textContent="1:1 규격이 아니에요. ("+d.w+" × "+d.h+"px) 그대로 제출하실 수 있지만, 기획 과정에서 크롭 등을 통해 제한 규격에 맞게 편집될 수 있어요.";w.classList.remove("hidden")}})})};
+ if($("thumbZip"))$("thumbZip").onchange=function(){var f=this.files[0];if(!f)return;
+  S.thumb=null;$("thumbWarn").classList.add("hidden");previewInto($("thumbPrev"),[]);
+  if(!isZip(f)){showErr("thumb","압축파일(ZIP)만 올릴 수 있어요.");this.value="";setChips("thumbChip",[]);return}
+  var e=checkSize(f);if(e){showErr("thumb",e);this.value="";setChips("thumbChip",[]);return}
+  if($("thumbFile"))$("thumbFile").value="";
+  S.thumb=fileInfo(f);showErr("thumb","");setChips("thumbChip",[f])};
+ function detailClearAll(){previewInto($("detailPrev"),[]);setChips("detailChip",[])}
  $("detailFiles").onchange=function(){var input=this,files=Array.prototype.slice.call(this.files);S.details=[];
   var dw=$("detailWarn"),dwMsg=[];dw.classList.add("hidden");
-  function clearAll(){previewInto($("detailPrev"),[]);setChips("detailChip",[])}
-  if(!files.length){clearAll();return}
-  var bad=files.filter(function(f){return !isJpg(f)&&!isPng(f)&&!isZip(f)})[0];
-  if(bad){showErr("detail","상세 이미지는 JPG·JPEG·PNG 파일만 첨부할 수 있어요. (GIF·영상 불가) ZIP 파일로도 첨부할 수 있어요.");input.value="";clearAll();return}
+  if(!files.length){detailClearAll();return}
+  var bad=files.filter(function(f){return !isJpg(f)&&!isPng(f)})[0];
+  if(bad){showErr("detail","상세 이미지는 JPG·JPEG·PNG 이미지만 선택할 수 있어요. (GIF·영상 불가 · ZIP은 아래 압축파일로 올려주세요)");input.value="";detailClearAll();return}
+  if($("detailZip"))$("detailZip").value="";
   Promise.all(files.map(function(f){return isPng(f)?pngToJpg(f):Promise.resolve(f)})).then(function(list){
-   if(list.some(function(x){return !x})){showErr("detail","PNG를 JPG로 변환하지 못했어요. JPG로 저장해 다시 첨부해주세요.");input.value="";clearAll();return}
+   if(list.some(function(x){return !x})){showErr("detail","PNG를 JPG로 변환하지 못했어요. JPG로 저장해 다시 첨부해주세요.");input.value="";detailClearAll();return}
    var big=list.map(checkSize).filter(Boolean)[0];
-   if(big){showErr("detail",big);input.value="";clearAll();return}
+   if(big){showErr("detail",big);input.value="";detailClearAll();return}
    var jpgs=list.filter(isJpg);if(jpgs.length>5){dwMsg.push("JPG는 5장까지만 첨부되고 나머지 "+(jpgs.length-5)+"장은 빠졌어요. 여러 장은 ZIP으로 모아 첨부해주세요.");list=list.filter(function(f){return isZip(f)}).concat(jpgs.slice(0,5))}
    S.details=list.map(fileInfo);showErr("detail","");setChips("detailChip",list);
    var pending=S.details.length,items=[];
@@ -1174,30 +1281,61 @@ function bindFiles(){
     items[i]={url:d?d.url:"",label:it.name+(d?" "+d.w+"×"+d.h:"")};
     if(d&&(d.w<800||d.h>30000))dwMsg.push("권장 규격(가로 800px 이상·세로 30,000px 이하)과 달라요. ("+it.name+" "+d.w+"×"+d.h+") 그대로 제출할 수 있고, 담당자 확인 후 보정될 수 있어요.");
     if(--pending===0){if(dwMsg.length){dw.textContent=dwMsg.join(" ");dw.classList.remove("hidden")}previewInto($("detailPrev"),items)}})})})};
- $("guideFile").onchange=function(){var f=this.files[0];S.guide=null;
-  if(!f){previewInto($("guidePrev"),[]);return}
-  if(!/\.(pdf|ppt|pptx|doc|docx|zip)$/i.test(f.name)){showErr("guideFile","가이드 파일은 PDF·PPT·DOCX·ZIP 파일만 첨부할 수 있어요.");this.value="";return}
-  var e=checkSize(f);if(e){showErr("guideFile",e);this.value="";return}
-  S.guide=fileInfo(f);showErr("guideFile","");previewInto($("guidePrev"),[])}}
+ if($("detailZip"))$("detailZip").onchange=function(){var f=this.files[0];if(!f)return;
+  S.details=[];$("detailWarn").classList.add("hidden");
+  if(!isZip(f)){showErr("detail","압축파일(ZIP)만 올릴 수 있어요.");this.value="";detailClearAll();return}
+  var e=checkSize(f);if(e){showErr("detail",e);this.value="";detailClearAll();return}
+  if($("detailFiles"))$("detailFiles").value="";
+  S.details=[fileInfo(f)];showErr("detail","");setChips("detailChip",[f]);previewInto($("detailPrev"),[])};
+ $("guideFile").onchange=function(){var files=Array.prototype.slice.call(this.files||[]);S.guides=[];
+  previewInto($("guidePrev"),[]);
+  if(!files.length){setChips("guideChip",[]);return}
+  var bad=files.filter(function(f){return !/\.(pdf|ppt|pptx|doc|docx|zip)$/i.test(f.name)})[0];
+  if(bad){showErr("guideFile","가이드 파일은 PDF·PPT·DOCX·ZIP 파일만 첨부할 수 있어요.");this.value="";setChips("guideChip",[]);return}
+  var big=files.map(checkSize).filter(Boolean)[0];
+  if(big){showErr("guideFile",big);this.value="";setChips("guideChip",[]);return}
+  var tot=files.reduce(function(a,f){return a+f.size},0);
+  if(tot>MAX_TOTAL){showErr("guideFile","첨부 파일 합계가 권장 한도(25MB)를 넘어요. 용량 초과 시 담당자 메일로 전달해주세요.");this.value="";setChips("guideChip",[]);return}
+  S.guides=files.map(fileInfo);showErr("guideFile","");setChips("guideChip",files)}}
 
-/* 4단계 별도 가이드 — 전달 방식 선택(링크/파일). 둘 다 해제 가능하고, 해제하면 해당 입력값도 비운다 */
-function syncGuideMode(){var lw=$("guideLinkWrap"),fw=$("guideFileWrap");if(!lw||!fw)return;
+/* 4단계 리뷰어 전달용 추가자료 — 없음/있음 먼저 선택 → 있음일 때 링크(복수)·파일(복수) 첨부 */
+function guideLinksClean(){return (S.guideLinks||[]).map(function(x){return String(x||"").trim()}).filter(Boolean)}
+function syncGuideLinkValues(){Array.prototype.forEach.call(document.querySelectorAll("[data-glink]"),function(el){S.guideLinks[+el.getAttribute("data-glink")]=el.value})}
+function renderGuideLinks(){var box=$("guideLinks");if(!box)return;syncGuideLinkValues();
+ if(!S.guideLinks.length)S.guideLinks=[""];
+ box.innerHTML=S.guideLinks.map(function(v,i){
+  return '<div class="glink-row"><input type="url" data-glink="'+i+'" placeholder="https://" value="'+esc(v)+'">'+(S.guideLinks.length>1?'<button type="button" class="qx" data-glink-del="'+i+'" aria-label="링크 삭제">×</button>':"")+'</div>'}).join("");
+ Array.prototype.forEach.call(box.querySelectorAll("[data-glink]"),function(el){el.oninput=function(){S.guideLinks[+el.getAttribute("data-glink")]=el.value;showErr("guideLink","");if(!AUTO_SAVE_PAUSED)saveDraft()}});
+ Array.prototype.forEach.call(box.querySelectorAll("[data-glink-del]"),function(el){el.onclick=function(){S.guideLinks.splice(+el.getAttribute("data-glink-del"),1);if(!S.guideLinks.length)S.guideLinks=[""];renderGuideLinks();saveDraft()}})}
+function syncGuideMode(){var hasBox=$("guideHas");if(!hasBox)return;
+ Array.prototype.forEach.call(hasBox.querySelectorAll(".chip"),function(b){
+  var on=(b.getAttribute("data-ghas")===S.guideHas);b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false")});
+ var panels=$("guidePanels");if(panels)panels.classList.toggle("hidden",S.guideHas!=="yes");
+ var lw=$("guideLinkWrap"),fw=$("guideFileWrap");if(!lw||!fw)return;
  lw.classList.toggle("hidden",!S.guideLinkOn);fw.classList.toggle("hidden",!S.guideFileOn);
  Array.prototype.forEach.call(document.querySelectorAll("#guideMode .chip"),function(b){
   var on=b.getAttribute("data-gmode")==="link"?S.guideLinkOn:S.guideFileOn;
-  b.classList.toggle("sel",!!on);b.setAttribute("aria-pressed",on?"true":"false")})}
+  b.classList.toggle("sel",!!on);b.setAttribute("aria-pressed",on?"true":"false")});
+ renderGuideLinks()}
+function setGuideHas(k){
+ S.guideHas=k;
+ if(k!=="yes"){S.guideLinkOn=false;S.guideFileOn=false;S.guideLinks=[""];S.guides=[];
+  if($("guideFile"))$("guideFile").value="";setChips("guideChip",[]);previewInto($("guidePrev"),[]);showErr("guideLink","");showErr("guideFile","")}
+ syncGuideMode();saveDraft()}
 function setGuideMode(k,on){if(k==="link"){S.guideLinkOn=!!on;
-  if(!on){$("guideLink").value="";showErr("guideLink","")}}
+  if(!on){S.guideLinks=[""];showErr("guideLink","")}}
  else{S.guideFileOn=!!on;
-  if(!on){$("guideFile").value="";S.guide=null;previewInto($("guidePrev"),[]);
-   renderFileChips("guideFile","guideChip");showErr("guideFile","")}}
+  if(!on){$("guideFile").value="";S.guides=[];previewInto($("guidePrev"),[]);setChips("guideChip",[]);showErr("guideFile","")}}
  syncGuideMode();saveDraft()}
 function bindGuide(){
+ Array.prototype.forEach.call(document.querySelectorAll("#guideHas .chip"),function(b){
+  b.onclick=function(){setGuideHas(b.getAttribute("data-ghas"))}});
  Array.prototype.forEach.call(document.querySelectorAll("#guideMode .chip"),function(b){
   var k=b.getAttribute("data-gmode");
   b.onclick=function(){setGuideMode(k,k==="link"?!S.guideLinkOn:!S.guideFileOn)}});
  Array.prototype.forEach.call(document.querySelectorAll(".garea .qx[data-gclose]"),function(x){
-  x.onclick=function(e){e.preventDefault();setGuideMode(x.getAttribute("data-gclose"),false)}})}
+  x.onclick=function(e){e.preventDefault();setGuideMode(x.getAttribute("data-gclose"),false)}});
+ var add=$("addGuideLink");if(add)add.onclick=function(){syncGuideLinkValues();if(S.guideLinks.length>=10)return;S.guideLinks.push("");renderGuideLinks();saveDraft()}}
 
 /* 검증 */
 function showErr(key,msg){var el=document.querySelector('[data-err="'+key+'"]');
@@ -1205,14 +1343,34 @@ function showErr(key,msg){var el=document.querySelector('[data-err="'+key+'"]');
   if(msg){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}}
  return !msg}
 function val(id){var el=$(id);return el?el.value.trim():""}
+/* 입력하는 즉시 빨간 에러·경고문을 지운다 (2026-12-18 도하님 피드백) */
+var ERR_FIELD_MAP={company:["company"],senderName:["senderName"],senderContact:["senderContact"],campaign:["campaign"],people:["people"],offer:["offer"],productLink:["productLink"],thumb:["thumbFile","thumbZip"],detail:["detailFiles","detailZip"],kwCategoryCustom:["kwCategoryCustom"],purchase:["buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],options:["kwWords","kwCategoryCustom","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],m1:["m1"],m2:["m2"],m3:["m3"],blogLinks:["blogLinks"],ytExamples:["ytExamples"],blogKw:["titleKw","bodyKw"],instaAccount:["instaAccount"],productId:["productId"],ytKw:["ytTitleKw","ytTags"],guideFile:["guideFile"],agree:["agree"]};
+function errKeysFor(t){var ks=[];if(!t)return ks;
+ if(t.id){Object.keys(ERR_FIELD_MAP).forEach(function(k){if(ERR_FIELD_MAP[k].indexOf(t.id)>=0)ks.push(k)})}
+ if(t.getAttribute){if(t.hasAttribute("data-q")||t.hasAttribute("data-choices"))ks.push("apply");
+  if(t.hasAttribute("data-glink"))ks.push("guideLink")}
+ return ks}
+function bindLiveClear(){
+ document.addEventListener("input",function(e){var ks=errKeysFor(e.target);if(!ks.length)return;
+  ks.forEach(function(k){var el=document.querySelector('[data-err="'+k+'"]');if(el&&el.classList.contains("show"))showErr(k,"")});
+  var fm=$("footMsg");if(fm&&!fm.classList.contains("hidden")&&fm.classList.contains("alert"))setFoot("")});
+ document.addEventListener("change",function(e){var t=e.target;if(!t)return;
+  if(t.id==="agree"&&t.checked)showErr("agree","");
+  if(t.id==="thumbFile"||t.id==="thumbZip"){showErr("thumb","")}
+  if(t.id==="detailFiles"||t.id==="detailZip"){showErr("detail","")}
+  if(t.id==="guideFile"){showErr("guideFile","")}});
+}
 function validate(step){var errs=[];
  function req(cond,key,msg){if(!cond){errs.push(msg);showErr(key,msg)}else showErr(key,"")}
  if(step===1){if(!S.typeId){$("err-type").classList.add("show");errs.push("캠페인 유형을 선택해주세요.")}}
  if(step===2){var t=T();
   req(!!val("company"),"company","업체명을 입력해주세요.");
+  req(!!val("senderName"),"senderName","전달 주시는 분 성함을 입력해주세요.");
+  var contact=val("senderContact"),contactOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)||/^(01[016789]|02|0[3-9][0-9])[- ]?\d{3,4}[- ]?\d{4}$/.test(contact.replace(/\s/g,""));
+  req(contactOk,"senderContact","회신드릴 휴대폰 번호 또는 이메일을 입력해주세요.");
   var camp=val("campaign");
   req(!!camp,"campaign","캠페인명을 입력해주세요.");
-  if(camp&&camp.length>40)req(false,"campaign","캠페인명은 대괄호·공백 포함 최대 40자예요. (현재 "+camp.length+"자)");
+  if(camp&&camp.length>40)req(false,"campaign","캠페인명은 대괄호·공백 포함 최대 40자까지 입력할 수 있어요. (현재 "+camp.length+"자)");
   var p=people();
   req(p>0,"people","모집인원을 입력해주세요.");
   if(p>0&&t&&p<t.min)req(false,"people","최소 "+t.min+"명부터 진행할 수 있어요.");
@@ -1266,13 +1424,15 @@ function validate(step){var errs=[];
    else if(yk.length>3)my="제목키워드는 최대 3개까지예요.";
    else if(yt.length>10)my="태그는 최대 10개까지예요.";
    req(!my,"ytKw",my)}
-  if(S.guideLinkOn&&val("guideLink"))req(isUrl(val("guideLink")),"guideLink","가이드 링크는 http(s):// 로 시작하는 주소여야 해요.")}
+  var gl=guideLinksClean();
+  if(S.guideHas==="yes"&&S.guideLinkOn&&gl.some(function(x){return !isUrl(x)}))req(false,"guideLink","가이드 링크는 http(s):// 로 시작하는 주소여야 해요.");
+  else showErr("guideLink","")}
  if(step===5){syncApply();var m5="";
+  S.apply=S.apply.filter(function(a){return String(a.q||"").trim()||String(a.choices||"").trim()});
   S.apply.forEach(function(a,i){if(m5)return;
    if(!a.q.trim())m5="신청옵션 "+(i+1)+"의 질문을 입력해주세요.";
    else if(a.kind==="choice"&&splitList(a.choices).length<2)m5="신청옵션 "+(i+1)+"의 선택지를 2개 이상 입력해주세요."});
-  req(!m5,"apply",m5);
-  req($("agree").checked,"agree","사전 안내 확인에 동의해주세요.")}
+  req(!m5,"apply",m5)}
  return errs}
 
 /* 요약·수집 */
@@ -1339,11 +1499,11 @@ function keywordBlocks(){var t=T();if(!t)return[];
   if(S.typeId==="clip"&&val("productId"))rows.push(["상품ID",val("productId")])}
  return rows.filter(function(r){return r[1]!==""})}
 /* 신청옵션 — 요약 문서·메일용 */
-function applyBlocks(){syncApply();return S.apply.map(function(a,i){
+function applyBlocks(){syncApply();return S.apply.filter(function(a){return String(a.q||"").trim()}).map(function(a,i){
  return{no:i+1,kind:a.kind==="choice"?"선택형":"텍스트형",q:String(a.q||"").trim(),
   choices:a.kind==="choice"?splitList(a.choices):[]}})}
 function buildSummary(){var t=T();if(!t)return"";syncApply();
- var L=["["+typeName()+" 진행양식]","업체명: "+val("company"),"",
+ var L=["["+typeName()+" 진행양식]","업체명: "+val("company"),"전달 주시는 분: "+val("senderName"),"회신드릴 곳: "+val("senderContact"),"",
  "1. 썸네일 이미지: "+(S.thumb?"첨부 파일 확인 (1:1·최소 400px 권장, 규격이 다르면 크롭 등 수정될 수 있음)":"(미첨부)"),
  "2. 상세페이지 이미지: "+(S.details.length?"첨부 파일 "+S.details.length+"건 확인 (가로 800px 이상·세로 30,000px 이하, 여러 장은 합본)":"(미첨부)")];
  if(t.options.length){L.push("3. 추가 옵션");
@@ -1377,24 +1537,25 @@ function buildSummary(){var t=T();if(!t)return"";syncApply();
  if(!S.apply.length)L.push("   없음");
  S.apply.forEach(function(a,i){L.push("   "+(i+1)+". ["+(a.kind==="choice"?"선택형":"텍스트형")+"] "+a.q);
   if(a.kind==="choice")splitList(a.choices).forEach(function(x){L.push("      - "+x)})});
- if(val("guideLink")||S.guide){L.push("11. 별도 가이드");
-  if(val("guideLink"))L.push("   가이드 링크: "+val("guideLink"));
-  if(S.guide)L.push("   가이드 파일: "+S.guide.name+" (첨부 파일 확인)")}
+ var gls=guideLinksClean();
+ if(gls.length||S.guides.length){L.push("11. 리뷰어 전달용 추가자료");
+  gls.forEach(function(u,i){L.push("   "+(gls.length>1?"링크 "+(i+1):"링크")+": "+u)});
+  S.guides.forEach(function(g,i){L.push("   파일"+(S.guides.length>1?" "+(i+1):"")+": "+g.name+" (첨부 파일 확인)")})}
  if(val("note")){L.push("12. 비고 (별도 요청사항)");val("note").split("\n").forEach(function(x){L.push("   "+x)})}
  return L.join("\n")}
 function collect(){var t=T();syncApply();saveInputs();
- return{company:val("company"),campaign:val("campaign"),channel:t.ch,grade:gradeShort(),form:formShort(),
+ return{submissionId:S.submissionId||"",company:val("company"),senderName:val("senderName"),senderContact:val("senderContact"),campaign:val("campaign"),channel:t.ch,grade:gradeShort(),form:formShort(),
   type:typeName(),typeId:S.typeId,people:people(),period:"배송일 포함 최소 7일",
   offer:S.typeId==="purchase-only"?purchaseOfferLines().join("\n"):val("offer"),
   options:optionDetail(),productLink:S.typeId==="purchase-only"?val("buyLink"):val("productLink"),
   buyLink:val("buyLink"),
   hasOptions:hasAddOptions(),minGuarantee:t.guarantee.join(" · "),
-  keyword:keywordSummary(),note:val("note"),guideLink:val("guideLink"),
+  keyword:keywordSummary(),note:val("note"),guideLink:guideLinksClean().join("\n"),guideLinks:guideLinksClean(),guideHas:S.guideHas,
   missions:missionBlocks(),keywords:keywordBlocks(),apply:applyBlocks(),
   summary:buildSummary()}}
 
 /* 임시저장 (파일 제외) */
-var INPUT_IDS=["company","campaign","people","offer","productLink","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip",
+var INPUT_IDS=["company","senderName","senderContact","campaign","people","offer","productLink","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip",
  "kwWords","kwCategoryCustom","m1","m2","m3","blogLinks","ytExamples","titleKw","bodyKw","hashtags","instaAccount","productId",
  "ytTitleKw","ytTags","guideLink","note"];
 var savedInputs={};
@@ -1406,14 +1567,17 @@ function saveDraft(){try{localStorage.setItem("jinhaeng-form-draft-v1",JSON.stri
 function draftState(){saveInputs();syncApply();
  return{channel:S.channel,typeId:S.typeId,instaGrade:S.instaGrade,instaForm:S.instaForm,
   options:S.options,kwCategory:S.kwCategory,kwCategoryCustom:S.kwCategoryCustom,
-  apply:S.apply,inputs:savedInputs,guideLinkOn:S.guideLinkOn,guideFileOn:S.guideFileOn}}
+  apply:S.apply,inputs:savedInputs,guideHas:S.guideHas,guideLinks:(S.guideLinks||[]).slice(),guideLinkOn:S.guideLinkOn,guideFileOn:S.guideFileOn}}
 /* 저장된 상태를 S·savedInputs에 반영 (화면은 호출한 쪽에서 다시 그린다) */
 function readDraft(d){S.channel=d.channel||"";S.typeId=TYPES[d.typeId]?d.typeId:"";
  S.instaGrade=d.instaGrade||"";S.instaForm=d.instaForm||"";
  S.options=d.options||{};S.kwCategory=d.kwCategory||"";S.kwCategoryCustom=d.kwCategoryCustom||"";
  if(S.kwCategory&&KW_CATS.indexOf(S.kwCategory)<0)S.kwCategory="";
- S.apply=(d.apply&&d.apply.length)?d.apply:[{kind:"text",q:"신청 사유를 기재해주세요.",choices:""}];
+ S.apply=Array.isArray(d.apply)?d.apply.filter(function(a){return a&&String(a.q||"").trim()}):[];
  savedInputs=d.inputs||{};
+ S.guideLinks=(Array.isArray(d.guideLinks)?d.guideLinks.map(String):(savedInputs.guideLink?[String(savedInputs.guideLink)]:[""]));
+ if(!S.guideLinks.length)S.guideLinks=[""];
+ S.guideHas=(d.guideHas!=null?d.guideHas:(S.guideLinks.some(function(x){return String(x||"").trim()})?"yes":""));
  S.guideLinkOn=d.guideLinkOn===undefined?!!savedInputs.guideLink:!!d.guideLinkOn;
  S.guideFileOn=!!d.guideFileOn}
 var AUTO_SAVE_PAUSED=false;
@@ -1432,7 +1596,7 @@ function applyDraftData(d){readDraft(d);rerenderForm();
  var f=d.files||{},need=[];
  if(f.thumb)need.push("썸네일 1건");
  if(f.details&&f.details.length)need.push("상세페이지 "+f.details.length+"건");
- if(f.guide)need.push("가이드 파일 1건");
+ if(f.guides&&f.guides.length)need.push("추가자료 "+f.guides.length+"건");
  var box=$("draftInfo");
  if(box){box.innerHTML=(d.typeName?"<b>"+esc(d.typeName)+"</b> 초안을 불러왔어요.":"<b>제출한 초안</b>을 불러왔어요.")
   +(need.length?" 첨부파일은 브라우저 보안상 파일에 담기지 않아요 — <b>"+esc(need.join(" · "))+"</b>을 다시 첨부해주세요.":" 3~5단계 입력값까지 채워졌는지 확인해주세요.");
@@ -1454,7 +1618,7 @@ function draftFileName(){var s=String((val("company")||"업체")+"_"+(val("campa
  return (s.slice(0,70)||"진행양식")+"_초안.json"}
 function exportDraft(){var d=draftState();
  d.app="jinhaeng-form";d.version=2;d.savedAt=new Date().toISOString();d.typeName=typeName();
- d.files={thumb:S.thumb?S.thumb.name:null,details:S.details.map(function(x){return x.name}),guide:S.guide?S.guide.name:null};
+ d.files={thumb:S.thumb?S.thumb.name:null,details:S.details.map(function(x){return x.name}),guides:S.guides.map(function(x){return x.name})};
  var name=draftFileName();
  try{var blob=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});
   var url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -1472,23 +1636,47 @@ function toast(msg){if(!msg)return;
  setTimeout(function(){el.classList.add("in")},10);
  setTimeout(function(){el.classList.remove("in");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},240)},2800)}
 
+/* 최종 제출 전 미리보기 — 단계별 요약 + 수정 버튼 */
+function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
+ var groups=[
+  {step:1,title:"유형 선택",body:typeName()||"(미선택)"},
+  {step:2,title:"기본 정보",body:["업체명: "+(val("company")||"-"),"전달 주시는 분: "+(val("senderName")||"-"),"회신드릴 곳: "+(val("senderContact")||"-"),"캠페인명: "+(val("campaign")||"-"),"모집인원: "+people()+"명",S.typeId==="purchase-only"?"제공내역: 구매평 정보 단계 참조":"제공내역: "+(val("offer")||"-"),"썸네일: "+(S.thumb?"첨부됨":"미첨부")+" · 상세페이지: "+(S.details.length?S.details.length+"건 첨부":"미첨부")].join("\n")}];
+ if(hasStep3())groups.push({step:3,title:S.typeId==="purchase-only"?"구매평 정보":"추가 옵션",body:optionDetail()});
+ var mission=missionBlocks().map(function(b){return "["+b.name+"]\n"+b.text}).join("\n\n");
+ var kw=keywordBlocks().map(function(r){return r[0]+": "+r[1]}).join("\n");
+ var gls=guideLinksClean(),gd=gls.map(function(u,i){return (gls.length>1?"추가자료 링크 "+(i+1):"추가자료 링크")+": "+u}).concat(S.guides.map(function(g,i){return (S.guides.length>1?"추가자료 파일 "+(i+1):"추가자료 파일")+": "+g.name}));
+ groups.push({step:4,title:"미션",body:[mission,kw,gd.join("\n")].filter(Boolean).join("\n\n")||"(미입력)"});
+ var apply=applyBlocks().map(function(a){return a.no+". ["+a.kind+"] "+a.q+(a.choices.length?"\n   - "+a.choices.join("\n   - "):"")}).join("\n");
+ groups.push({step:5,title:"신청옵션·비고",body:["신청옵션: "+(apply||"없음"),val("note")?"비고: "+val("note"):""].filter(Boolean).join("\n")});
+ box.innerHTML=groups.map(function(g){return '<div class="preview-group"><div class="preview-head"><b>'+esc(g.title)+'</b><button type="button" class="btn ghost preview-edit" data-gostep="'+g.step+'">수정</button></div><div class="preview-body">'+esc(g.body)+'</div></div>'}).join("");
+ Array.prototype.forEach.call(box.querySelectorAll("[data-gostep]"),function(el){el.onclick=function(){goStep(parseInt(el.getAttribute("data-gostep"),10))}})}
 /* 제출 */
 function readFileB64(it){return new Promise(function(res,rej){var r=new FileReader();
  r.onload=function(){res({name:it.name,mimeType:it.file.type||"application/octet-stream",
   data:String(r.result).split(",")[1]||""})};
  r.onerror=rej;r.readAsDataURL(it.file)})}
-function submit(){var all=[1,2,3,4,5].filter(function(n){return n!==3||hasStep3()});
+function showSubmitOverlay(on){var o=$("submitOverlay");if(o)o.classList.toggle("hidden",!on)}
+function openSubmitModal(){var m=$("submitModal");if(!m)return;
+ var p2=$("preNotice2");if(p2)p2.innerHTML=NOTICE.map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
+ showErr("agree","");m.classList.remove("hidden");
+ var box=m.querySelector(".modal");if(box)box.scrollTop=0;
+ var cb=$("agree");if(cb){try{cb.focus({preventScroll:true})}catch(e){}}}
+function closeSubmitModal(){var m=$("submitModal");if(m)m.classList.add("hidden")}
+function submit(){closeSubmitModal();
+ var all=[1,2,3,4,5].filter(function(n){return n!==3||hasStep3()});
  for(var i=0;i<all.length;i++){var errs=validate(all[i]);
   if(errs.length){goStep(all[i]);setFoot("확인이 필요한 항목이 "+errs.length+"개 있어요",true);return}}
- var files=[S.thumb].concat(S.details,S.guide?[S.guide]:[]).filter(Boolean);
+ var files=[S.thumb].concat(S.details,S.guides).filter(Boolean);
  var total=files.reduce(function(a,f){return a+f.size},0);
  if(total>MAX_TOTAL){showErr("submit","첨부 파일 합계가 권장 한도(25MB)를 넘어요. 용량 초과 시 담당자 메일로 전달해주세요.");return}
- S.submitting=true;$("nextBtn").disabled=true;$("nextBtn").classList.add("loading");$("nextBtn").textContent="제출 중…";showErr("submit","");
+ if(!S.submissionId)S.submissionId="sub-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+ S.submitting=true;$("nextBtn").disabled=true;$("prevBtn").disabled=true;$("nextBtn").classList.add("loading");$("nextBtn").textContent="제출 중…";showErr("submit","");
+ showSubmitOverlay(true);
  var payload=collect();
  Promise.all([S.thumb?readFileB64(S.thumb):Promise.resolve(null),
    Promise.all(S.details.map(readFileB64)),
-   S.guide?readFileB64(S.guide):Promise.resolve(null)])
- .then(function(r){payload.thumbnail=r[0];payload.details=r[1];payload.guideFile=r[2];
+   Promise.all(S.guides.map(readFileB64))])
+ .then(function(r){payload.thumbnail=r[0];payload.details=r[1];payload.guideFiles=r[2];payload.guideFile=r[2][0]||null;
   var EXEC_URL="https://script.google.com/macros/s/AKfycbwUzr8jU8Kt-HIe4On8TENA7PS8Lx1ow7raZyxL58v3FVTx4ml07aE7XnvH1DNDisZL/exec";
   if(window.google&&google.script&&google.script.run){
    google.script.run.withSuccessHandler(onSubmitted).withFailureHandler(onSubmitFail).submitForm(payload);
@@ -1514,7 +1702,9 @@ function pushHistory(submittedAt){try{
  if(arr.length>10)arr=arr.slice(0,10);
  localStorage.setItem("jinhaeng-form-history-v1",JSON.stringify(arr));
 }catch(e){}}
-function onSubmitted(res){S.submitting=false;$("nextBtn").disabled=false;$("nextBtn").classList.remove("loading");
+function onSubmitted(res){S.submitting=false;$("nextBtn").disabled=false;$("prevBtn").disabled=false;$("nextBtn").classList.remove("loading");
+ showSubmitOverlay(false);S.submissionId="";
+ if(res&&res.alreadySubmitted)toast("이미 접수된 제출이에요. 중복 접수를 막았어요.");
  pushHistory(res&&res.submittedAt?res.submittedAt:"");
  try{localStorage.removeItem("jinhaeng-form-draft-v1")}catch(e){}
  [1,2,3,4,5].forEach(function(i){$("step"+i).classList.add("hidden")});
@@ -1527,8 +1717,9 @@ function onSubmitted(res){S.submitting=false;$("nextBtn").disabled=false;$("next
  var pa=$("printArea");
  if(pa){pa.innerHTML="<h2>[레뷰 진행양식] "+esc(val("company")+" · "+val("campaign"))+"</h2><p>"+esc($("doneInfo").textContent)+"</p><pre>"+esc(buildSummary())+"</pre>"}
  window.scrollTo(0,0)}
-function onSubmitFail(e){S.submitting=false;$("nextBtn").disabled=false;$("nextBtn").classList.remove("loading");$("nextBtn").textContent="진행양식 제출하기";
- showErr("submit","제출 중 오류가 발생했어요. 잠시 후 다시 시도해주세요.")}
+function onSubmitFail(e){S.submitting=false;$("nextBtn").disabled=false;$("prevBtn").disabled=false;$("nextBtn").classList.remove("loading");$("nextBtn").textContent="제출 검토";
+ showSubmitOverlay(false);
+ showErr("submit","제출 중 오류가 발생했어요. 이미 접수됐을 수 있으니 확인 후 재제출해주세요.")}
 
 /* ? 도움말 — 원본 진행양식 .docx 말풍선(word/comments.xml) + 레뷰 실무 사례를 항목별 가이드로 이식 */
 var HELP={
@@ -1583,7 +1774,7 @@ var HELP={
   "입력 예) 뷰티스타그램, 폼클렌징, 폼클렌징추천"
  ],bad:[
   "질병명·질환명, 효능·효과, 근거 없는 최상급, 연예인·방송명, 타 브랜드명은 사용할 수 없어요."
- ],tip:"인스타그램은 링크를 넣어도 하이퍼링크가 되지 않아요. 해시태그로 대신 안내해 주세요."}
+ ]}
 };
 function helpCardHTML(key){var h=HELP[key];if(!h)return"";
  var s='<div class="qcard" role="region" aria-label="'+esc(h.t)+' 가이드" data-qcard="'+key+'">'
@@ -1612,7 +1803,7 @@ function toggleHelp(btn){var key=btn.getAttribute("data-help");if(!HELP[key])ret
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
  var q=t.closest(".q");if(q){e.preventDefault();e.stopPropagation();toggleHelp(q);return}
  if(t.closest(".qx")){e.preventDefault();closeHelp()}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeHelp()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeHelp();closeSubmitModal()}});
 
 /* 초기화 */
 function init(){
@@ -1621,8 +1812,14 @@ function init(){
  if(hasDraft)AUTO_SAVE_PAUSED=true;
  restoreInputs();renderChannels();renderSub();onTypeChange();bindFiles();bindGuide();syncGuideMode();
  if(savedInputs.people)$("people").value=savedInputs.people;
- $("campaign").oninput=function(){var n=this.value.trim().length,c=$("campCount");
-  c.textContent=n+"/40";c.classList.toggle("over",n>40);if(!AUTO_SAVE_PAUSED)saveDraft()};
+ var campWarned=false;
+ $("campaign").oninput=function(){var n=this.value.trim().length,c=$("campCount"),w=$("campWarn");
+  c.textContent=n+"/20";c.classList.toggle("over",n>20);
+  if(w){if(n>20){w.textContent="캠페인명이 20자를 넘었어요. 20자 초과시 임의로 수정됩니다. (현재 "+n+"자 · 입력은 40자까지 가능)";w.classList.remove("hidden")}else w.classList.add("hidden")}
+  if(n>20&&!campWarned){campWarned=true;toast("캠페인명이 20자를 넘었어요. 20자 초과시 임의로 수정됩니다.")}
+  if(n<=20)campWarned=false;
+  showErr("campaign","");
+  if(!AUTO_SAVE_PAUSED)saveDraft()};
  $("campaign").dispatchEvent(new Event("input"));
  document.addEventListener("input",function(e){if(e.target&&e.target.id&&!AUTO_SAVE_PAUSED)saveDraft()});
  $("addApply").onclick=function(){syncApply();if(S.apply.length>=10)return;
@@ -1633,8 +1830,15 @@ function init(){
   var errs=validate(S.step);
   if(errs.length){setFoot("확인이 필요한 항목이 "+errs.length+"개 있어요",true);return}
   setFoot("");
-  if(S.step===5){submit();return}
+  if(S.step===5){openSubmitModal();return}
   var next=S.step+1;if(next===3&&!hasStep3())next=4;goStep(next)};
+ if($("submitModalClose"))$("submitModalClose").onclick=closeSubmitModal;
+ if($("submitModalBack"))$("submitModalBack").onclick=closeSubmitModal;
+ if($("submitModal"))$("submitModal").onclick=function(e){if(e.target===$("submitModal"))closeSubmitModal()};
+ if($("finalSubmitBtn"))$("finalSubmitBtn").onclick=function(){
+  if(!$("agree").checked){showErr("agree","사전 안내 확인에 동의해주세요.");return}
+  showErr("agree","");submit()};
+ bindLiveClear();
  $("copyBtn").onclick=function(){var txt=buildSummary(),btn=this;
   function done(){btn.textContent="복사됐어요";toast("작성 내용을 복사했어요.")}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,done);
@@ -1699,7 +1903,8 @@ function init(){
  };
  if($("cloneBtn"))$("cloneBtn").onclick=function(){
   $("done").classList.add("hidden");$("footer").classList.remove("hidden");
-  $("nextBtn").textContent="다음";goStep(2);
+  S.submissionId="";
+  goStep(2);
   toast("방금 낸 내용 그대로 채워뒀어요. 바꿀 부분만 고쳐서 제출하세요!");
  };
  function openHistoryModal(){
@@ -1745,7 +1950,7 @@ function setChips(chipId,items){var chip=$(chipId);if(!chip)return;
  chip.innerHTML=chipHTML(items);chip.classList.remove("hidden")}
 function renderFileChips(inputId,chipId){var input=$(inputId);if(!input)return;
  setChips(chipId,Array.prototype.slice.call(input.files||[]))}
-function bindFileChips(){[["thumbFile","thumbChip"],["detailFiles","detailChip"],["guideFile","guideChip"]].forEach(function(p){
+function bindFileChips(){[["thumbFile","thumbChip"],["detailFiles","detailChip"]].forEach(function(p){
  var el=$(p[0]);if(!el)return;el.addEventListener("change",function(){renderFileChips(p[0],p[1])})})}
 document.addEventListener("DOMContentLoaded",bindFileChips);
 document.addEventListener("DOMContentLoaded",init);
