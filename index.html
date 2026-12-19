@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F5F7">
 <title>레뷰 진행양식</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
@@ -691,6 +690,98 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 .btn.submit-purple{background:#C9A35F;color:#231340}
 </style>
 <!--motion:end-->
+<meta name="theme-color" content="#1C1C1E">
+<style id="theme-o">
+/* ===== O안 테마 — 블랙 모노크롬 + 골드 (쭈꾸 O안, 2026-12-19) =====
+   샘플링: attachments/2026-12-19/333499-...jpg 3번째 컬럼(O안 · I + 골드)
+   - 헤더 배경 #1C1C1E (샘플 rgb 28,28,28) / 골드 라인·포인트 #C9A35F · #D9B76C (샘플 rgb 207,160,69 · 218,181,110)
+   - 선택 카드: 모노크롬 그레이 틴트 #F0EFF2 + 2px 블랙 테두리 #18181B + 안쪽 눌림 그림자
+   - 알약 선택·주 버튼: #1C1C1E 블랙
+   - 바탕 #F5F4F6(회끼 아이보리)는 딥퍼플과 동일하게 유지해 색 차이만 비교
+*/
+:root{
+  --bg:#F5F4F6; --card:#FFFFFF; --field:#FAFAFA; --sub:#EFEFF1;
+  --ink:#18181B; --mut:#52525B; --mut2:#8A8A93; --line:#E5E5E9; --line2:#D6D6DC; --ph:#A8A8B0;
+  --acc:#1C1C1E; --acc-deep:#000000; --acc-soft:#F0EFF2; --acc-text:#FFFFFF;
+  --ring:rgba(28,28,30,.16); --foot-bg:rgba(245,244,246,.95);
+  --ref-acc:#9A7A3C; --ref-bg:#FBF7EE;
+  --shadow:0 2px 12px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --press-in:inset 0 2px 6px rgba(0,0,0,.14);
+  --lift-flat:0 0 0 var(--line2), 0 1px 2px rgba(0,0,0,.06);
+}
+body{background:#F5F4F6;color:#18181B}
+/* 헤더 — 다크 차콜 블랙 + 골드 */
+header.hd{background:#1C1C1E;color:#FFFFFF;border-bottom:2px solid #C9A35F}
+header.hd .hd-brand{color:#D9B76C}
+header.hd h1{color:#FFFFFF}
+header.hd .desc{color:#D1D1D6}
+header.hd .desc .sline{color:#A1A1AA}
+header.hd .menu-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#FFFFFF}
+header.hd .menu-btn:hover{background:rgba(255,255,255,.16);border-color:#C9A35F;color:#FFFFFF}
+header.hd .pstep{color:#A1A1AA;border-top-color:rgba(255,255,255,.18)}
+header.hd .pstep .pnum{color:#7E7E88}
+header.hd .pstep.on{color:#FFFFFF;border-top-color:#D9B76C}
+header.hd .pstep.on .pnum{color:#D9B76C}
+header.hd .pstep.done{border-top-color:rgba(217,183,108,.55);color:#C7C7CE}
+header.hd .pstep.done .pnum{color:#B79F63}
+/* 2열 채널 카드 — 모노크롬 */
+.chan{border:1px solid #E3E3E8;background:#FFFFFF;box-shadow:0 1px 0 #D9D9DE, 0 2px 6px rgba(0,0,0,.05)}
+.chan:hover{background:#FAFAFB;border-color:#CBCBD2;box-shadow:0 2px 0 #D9D9DE, 0 6px 14px rgba(0,0,0,.08)}
+.chan:active{background:#F0EFF2;box-shadow:inset 0 2px 5px rgba(24,24,27,.14)}
+.chan.sel{background:#F0EFF2;border:2px solid #18181B;padding:14px 13px;box-shadow:inset 0 2px 5px rgba(24,24,27,.16), 0 2px 6px rgba(24,24,27,.10)}
+.chan.sel:hover{background:#F0EFF2;border-color:#18181B;box-shadow:inset 0 2px 5px rgba(24,24,27,.16), 0 2px 6px rgba(24,24,27,.10);transform:none}
+.chan.sel:active{transform:translateY(1px) scale(.99);background:#E7E7EA;box-shadow:inset 0 2px 5px rgba(24,24,27,.22)}
+.chan.sel b{color:#18181B;font-weight:800}
+.chan.sel::after{color:#18181B}
+/* 가로·세로 알약 세그먼트 */
+.seg-track{background:#FFFFFF;border:1px solid #DDDDE2}
+.seg-pill{color:#66666E}
+.seg-pill.sel{background:#1C1C1E;color:#FFFFFF;box-shadow:0 2px 8px rgba(24,24,27,.25)}
+.seg-track.vert .seg-pill .seg-sub{color:#8A8A93}
+.seg-track.vert .seg-pill.sel .seg-sub{color:#D4D4D8}
+.seg-desc{color:#66666E}
+/* 진행 조건 카드 — 화이트 + 골드 테두리 (골드 포인트는 그대로) */
+#condCard{background:#FFFFFF;border:1px solid #D8C193}
+#condCard h2{color:#18181B}
+#condCard .gradebar b{color:#9A7A3C}
+#condCard .gradebar span{color:#52525B}
+#condCard h3{color:#9A7A3C}
+#condCard .optnote{color:#8A8A93}
+#condCard > p{color:#3F3F46}
+#condCard .gchip{background:#FAFAFA;border-color:#E4D8BF;color:#3F3F46}
+/* 카드·입력·칩 — 모노크롬 */
+.card{border:1px solid #E9E9EC;box-shadow:0 3px 14px rgba(0,0,0,.05)}
+input[type=text],input[type=url],input[type=number],input[type=email],textarea,select{border-color:#D9D9DE;box-shadow:inset 0 1px 2px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)}
+input[type=text]:hover,input[type=url]:hover,input[type=number]:hover,input[type=email]:hover,textarea:hover,select:hover{border-color:#B5B5BD}
+input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type=email]:focus,textarea:focus,select:focus{border-color:#1C1C1E;box-shadow:0 0 0 4px rgba(24,24,27,.12)}
+.chip.sel,.chip.sel:hover{background:#1C1C1E;border-color:#1C1C1E;box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 0 0 3px rgba(24,24,27,.10)}
+.chip.sel:active{background:#000000}
+/* 알약 버튼 — 다음(블랙) */
+.btn.primary{background:#1C1C1E;box-shadow:0 3px 0 #000000, 0 8px 18px rgba(24,24,27,.22)}
+.btn.primary:hover{background:#2A2A2E;box-shadow:0 4px 0 #000000, 0 10px 20px rgba(24,24,27,.24)}
+.btn.primary:active{background:#000000;box-shadow:0 0 0 #000000, 0 2px 6px rgba(24,24,27,.2)}
+#prevBtn{border-color:#D9D9DE}
+#prevBtn:hover{background:#F0EFF2;border-color:#B5B5BD;color:#18181B}
+.btn.foot-save{border-color:#D9D9DE;color:#3A3A40}
+.btn.foot-save:hover{background:#F0EFF2;border-color:#B5B5BD;color:#18181B}
+/* 임시저장 알림 배너 — 흰 바탕 + 골드 테두리 (O 톤) */
+#draftPrompt{color:#18181B}
+#draftPrompt .btn.ghost{color:#18181B;border-color:#C9A35F}
+#draftPrompt .btn.ghost:hover{background:#FAFAFA;border-color:#1C1C1E;color:#1C1C1E;box-shadow:0 1px 0 rgba(24,24,27,.14)}
+#draftPrompt .btn.ghost:active{background:#F0EFF2}
+#draftPrompt #draftNoBtn{border-color:#DEDEE3;color:#52525B}
+#draftPrompt #draftNoBtn:hover{background:#F5F5F7;border-color:#B5B5BD;color:#3F3F46}
+/* 5단계 제출 검토 — 골드 버튼 위 검정 글씨 */
+.btn.primary.submit-purple{background:#C9A35F;color:#1C1C1E;box-shadow:0 3px 0 #A6853F, 0 8px 20px rgba(201,163,95,.35)}
+.btn.primary.submit-purple:hover{background:#D2AE6C;box-shadow:0 4px 0 #A6853F, 0 10px 22px rgba(201,163,95,.4)}
+.btn.primary.submit-purple:active{background:#B8924F;box-shadow:0 0 0 #A6853F, 0 2px 6px rgba(201,163,95,.25)}
+.btn.submit-purple{color:#1C1C1E}
+/* 참고 안내 영역 — 골드 톤 유지, 보라 잔재(포커스 링 등) 제거 */
+.kwx-tip{border-left-color:var(--ref-acc);background:var(--ref-bg);color:#5A4A22}
+.kwx-tip .kwx-hl{text-decoration-color:var(--ref-acc)}
+.qcard{border-color:rgba(201,163,95,.40)}
+
+</style>
 </head>
 <body>
 <div class="wrap">
