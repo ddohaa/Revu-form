@@ -186,6 +186,18 @@ label.f{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;margi
 label.f.frow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 label.f.frow .fn{min-width:0}
 label.f.frow .q{margin:0;flex:none}
+/* 담당자 정보 — 성함·연락처·이메일 한 박스 + 회신드릴 곳 분기 체크 (2026-12-19) */
+.ckrow{display:flex;align-items:center;gap:9px;margin:14px 0 2px;font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ckrow input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}
+.ckrow span{min-width:0}
+.replywrap{margin-top:2px}
+#senderInfo,#replyInfo{min-height:72px;line-height:1.6}
+/* 단계 카드 맨 아래 보조 임시저장 버튼 — 하단 고정 바에서 이동 (2026-12-19) */
+.save-row{display:flex;justify-content:center;margin:4px 0 18px}
+.card-save{border:1px solid var(--line2);background:transparent;color:var(--mut);font:inherit;font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.2;padding:9px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .08s ease}
+.card-save:hover{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.card-save:active{transform:translateY(1px)}
+@media(max-width:360px){.card-save{padding:8px 14px;font-size:12px}}
 /* 제목·섹션 제목 줄 오른쪽 끝 ? — 모든 ? 아이콘 공통(2026-12-18) */
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
 .hrow>h2,.hrow>h3{margin:0;min-width:0}
@@ -438,6 +450,8 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 .foot-mid{order:2;flex:1;display:flex;justify-content:center;align-items:center;min-width:0}
 .btn.foot-save{background:transparent;border:1px solid var(--line);color:var(--mut);font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;box-shadow:none}
 .btn.foot-save:hover{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);box-shadow:none}
+/* 하단 바 임시저장 버튼 제거 후 — 표시할 안내문이 없으면 가운데 칸을 접는다 (2026-12-19) */
+.foot-mid:not(:has(.footmsg:not(.hidden))){display:none}
 /* 상단 우측 햄버거 메뉴 */
 .hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
 .hdr-top h1{margin:0}
@@ -448,8 +462,12 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 .menu-pop{position:absolute;right:0;top:44px;min-width:196px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 28px rgba(23,20,38,.12);z-index:80}
 .menu-item{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:9px;cursor:pointer;letter-spacing:-.01em}
 .menu-item:hover{background:var(--acc-soft);color:var(--acc)}
-.draft-prompt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.draft-prompt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
 .draft-prompt.hidden{display:none}
+.draft-prompt .dp-txt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.draft-prompt .dp-btns{display:inline-flex;gap:6px;flex:none;white-space:nowrap}
+#draftPrompt .btn{flex:none;white-space:nowrap;font-size:12px;line-height:1.2;padding:7px 11px}
+@media(max-width:360px){.draft-prompt{gap:6px}#draftPrompt .btn{padding:6px 9px;font-size:11.5px}}
 </style>
 <!--font:start-->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -801,7 +819,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 </div>
 </div>
-<p class="desc">캠페인 유형을 선택하면 그 유형에 맞는 항목만 보여드려요.<span class="sline">양식을 제출해주시면 순차적으로 기획이 시작되며, 기획 완료 후 최소 2~3영업일 뒤부터 모집이 시작됩니다. (콘텐츠 등록기간 : 최소 7일 - 배송기간 포함 / 전체 진행 기간 : 평균 2.5~3주 소요)</span></p>
+<p class="desc">캠페인 유형을 선택하면 그 유형에 맞는 항목만 보여드려요.<span class="sline">양식을 제출해주시면 순차적으로 기획이 시작되며, 기획 완료 후 최소 2~3영업일 뒤부터 모집이 시작됩니다.</span></p>
 <div class="progress" id="progress"></div>
 </header>
 
@@ -809,10 +827,10 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <section id="step1">
 <input type="file" id="draftFile" class="file-input" accept=".json,application/json">
 <div class="draftinfo draft-prompt hidden" id="draftPrompt">
-<span>임시저장한 내용이 있어요. 불러올까요?</span>
-<span style="display:inline-flex;gap:6px">
-<button type="button" class="btn ghost" id="draftYesBtn" style="padding:7px 12px;font-size:12.5px">불러오기</button>
-<button type="button" class="btn ghost" id="draftNoBtn" style="padding:7px 12px;font-size:12.5px;color:var(--mut)">아니요</button>
+<span class="dp-txt">임시저장한 내용이 있어요</span>
+<span class="dp-btns">
+<button type="button" class="btn ghost" id="draftYesBtn">불러오기</button>
+<button type="button" class="btn ghost" id="draftNoBtn">아니요</button>
 </span>
 </div>
 <div class="draftinfo hidden" id="draftInfo"></div>
@@ -825,6 +843,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="err" id="err-type">채널과 유형을 선택해주세요.</div>
 </div>
 <div class="card hidden" id="condCard"></div>
+<div class="save-row"><button type="button" class="card-save" data-tempsave>임시저장</button></div>
 </section>
 
 <!-- 2단계 -->
@@ -834,14 +853,6 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <label class="f">업체명 (상호명/사업자명) <span class="req">*</span></label>
 <input type="text" id="company" placeholder="예) (주)레뷰코퍼레이션">
 <div class="err" data-err="company">업체명을 입력해주세요.</div>
-<label class="f">전달 주시는 분 <span class="req">*</span></label>
-<input type="text" id="senderName" placeholder="예) 홍길동 과장" autocomplete="name">
-<div class="err" data-err="senderName">전달 주시는 분 성함을 입력해주세요.</div>
-<label class="f">회신드릴 곳 <span class="req">*</span></label>
-<p class="hint">휴대폰 번호 또는 이메일 중 하나를 입력해주세요.</p>
-<input type="text" id="senderContact" placeholder="예) 010-1234-5678 또는 name@company.co.kr" autocomplete="email">
-<div class="err" data-err="senderContact">회신드릴 휴대폰 번호 또는 이메일을 입력해주세요.</div>
-<p class="hint">입력하신 담당자 정보는 캠페인 진행·회신 목적으로만 수집·이용되며, 목적 달성 후 파기됩니다.</p>
 <label class="f frow"><span class="fn">캠페인명 <span class="req">*</span></span><button type="button" class="q" data-help="campaign" aria-expanded="false" aria-label="캠페인명 작성 도움말">?</button></label>
 <p class="hint">대괄호·공백 포함 최대 20자<span class="sline">20자 초과시 임의로 수정됩니다.</span></p>
 <div class="field"><input type="text" id="campaign" placeholder="[브랜드명] 제품명"><span class="unit campcount" id="campCount">0/20</span></div>
@@ -886,10 +897,28 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="preview" id="detailPrev"></div><div class="warn hidden" id="detailWarn"></div></div>
 <div class="err" data-err="detail"></div>
 </div>
+<div class="card" id="contactCard">
+<h2>담당자 정보</h2>
+<label class="f">전달 주시는 분 <span class="req">*</span></label>
+<p class="hint">성함·연락처·이메일을 한 번에 적어주세요.<span class="sline">캠페인 진행과 회신은 이 정보로 안내드려요.</span></p>
+<textarea id="senderInfo" rows="2" placeholder="예) 김레뷰 과장 / 010-1234-5678 / revu@revu.net" autocomplete="off"></textarea>
+<div class="err" data-err="senderInfo">전달 주시는 분의 성함·연락처·이메일을 입력해주세요.</div>
+<label class="ckrow"><input type="checkbox" id="replyDiff"><span>회신드릴 곳이 전달 주시는 분과 달라요</span></label>
+<div class="replywrap hidden" id="replyWrap">
+<label class="f">회신드릴 곳 <span class="req">*</span></label>
+<p class="hint">성함·연락처·이메일을 한 번에 적어주세요.</p>
+<textarea id="replyInfo" rows="2" placeholder="예) 박레뷰 대리 / 010-9876-5432 / reply@company.co.kr" autocomplete="off"></textarea>
+<div class="err" data-err="replyInfo">회신드릴 곳의 성함·연락처·이메일을 입력해주세요.</div>
+</div>
+<p class="hint">캠페인 기획 중 확인이 필요한 부분이 있다면 별도 연락을 드릴 수 있습니다.<span class="sline">입력하신 담당자 정보는 캠페인 진행·회신 목적으로만 수집·이용되며, 목적 달성 후 파기됩니다.</span></p>
+</div>
+<div class="save-row"><button type="button" class="card-save" data-tempsave>임시저장</button></div>
 </section>
 
 <!-- 3단계 -->
-<section id="step3" class="hidden"><div class="card" id="step3Card"></div></section>
+<section id="step3" class="hidden"><div class="card" id="step3Card"></div>
+<div class="save-row"><button type="button" class="card-save" data-tempsave>임시저장</button></div>
+</section>
 
 <!-- 4단계 -->
 <section id="step4" class="hidden">
@@ -940,6 +969,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 </div>
 </div>
+<div class="save-row"><button type="button" class="card-save" data-tempsave>임시저장</button></div>
 </section>
 
 <!-- 5단계 -->
@@ -977,6 +1007,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <p class="hint">하단 <b>제출 검토</b> 버튼을 누르면 사전 안내를 한 번 더 확인한 뒤 최종 제출할 수 있어요.</p>
 <div class="err" data-err="submit"></div>
 </div>
+<div class="save-row"><button type="button" class="card-save" data-tempsave>임시저장</button></div>
 </section>
 
 <!-- 5단계 C안 — 사전 안내 확인 팝업 -->
@@ -1048,7 +1079,6 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="footer" id="footer"><div class="in">
 <button type="button" class="btn hidden" id="prevBtn">이전</button>
 <div class="foot-mid">
-<button type="button" class="btn foot-save" id="tempSaveBtn">임시저장</button>
 <span class="footmsg hidden" id="footMsg"></span>
 </div>
 <button type="button" class="btn primary" id="nextBtn">다음</button>
@@ -1130,9 +1160,9 @@ function kwUnion(tRaw,bRaw){var seen={},out=[];
  return out}
 function isUrl(s){return /^https?:\/\/.+/i.test(String(s||"").trim())}
 function people(){return parseInt(String($("people").value).replace(/[^0-9]/g,""),10)||0}
-function setFoot(msg,isWarn){var el=$("footMsg"),btn=$("tempSaveBtn");if(!el)return;
- if(msg){el.textContent=msg;el.classList.toggle("alert",!!isWarn);el.classList.remove("hidden");if(btn)btn.classList.add("hidden");}
- else{el.textContent="";el.classList.remove("alert");el.classList.add("hidden");if(btn)btn.classList.toggle("hidden",S.step===5);}}
+function setFoot(msg,isWarn){var el=$("footMsg");if(!el)return;
+ if(msg){el.textContent=msg;el.classList.toggle("alert",!!isWarn);el.classList.remove("hidden");}
+ else{el.textContent="";el.classList.remove("alert");el.classList.add("hidden");}}
 
 /* 진행바 */
 function steps(){var a=[{n:1,label:"유형"},{n:2,label:"기본 정보"}];
@@ -1545,8 +1575,18 @@ function showErr(key,msg){var el=document.querySelector('[data-err="'+key+'"]');
   if(msg){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}}
  return !msg}
 function val(id){var el=$(id);return el?el.value.trim():""}
+/* 담당자 정보 — 성함·연락처·이메일을 한 박스에 쓴다 (2026-12-19) */
+function hasContact(s){var t=String(s||"");return /[^\s@]+@[^\s@]+\.[^\s@]+/.test(t)||/(01[016789]|02|0[3-9][0-9])[- ]?\d{3,4}[- ]?\d{4}/.test(t.replace(/\s+/g,""))}
+function replyDiffOn(){var rd=$("replyDiff");return !!(rd&&rd.checked)}
+function senderInfoVal(){return val("senderInfo")}
+function replyInfoVal(){return replyDiffOn()?val("replyInfo"):val("senderInfo")}
+function syncReplyDiff(focus){var rd=$("replyDiff"),w=$("replyWrap");if(!rd||!w)return;
+ var on=!!rd.checked;w.classList.toggle("hidden",!on);
+ if(!on)showErr("replyInfo","");
+ if(on&&focus)try{$("replyInfo").focus()}catch(e){}}
+function senderPayload(){var d=replyDiffOn();return{senderInfo:val("senderInfo"),replyDiff:d,replyInfo:d?val("replyInfo"):""}}
 /* 입력하는 즉시 빨간 에러·경고문을 지운다 (2026-12-18 도하님 피드백) */
-var ERR_FIELD_MAP={company:["company"],senderName:["senderName"],senderContact:["senderContact"],campaign:["campaign"],people:["people"],offer:["offer"],productLink:["productLink"],thumb:["thumbFile","thumbZip"],detail:["detailFiles","detailZip"],kwCategoryCustom:["kwCategoryCustom"],purchase:["buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],options:["kwWords","kwCategoryCustom","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],m1:["m1"],m2:["m2"],m3:["m3"],blogLinks:["blogLinks"],ytExamples:["ytExamples"],blogKw:["titleKw","bodyKw"],instaAccount:["instaAccount"],productId:["productId"],ytKw:["ytTitleKw","ytTags"],guideFile:["guideFile"],agree:["agree"]};
+var ERR_FIELD_MAP={company:["company"],senderInfo:["senderInfo"],replyInfo:["replyInfo"],campaign:["campaign"],people:["people"],offer:["offer"],productLink:["productLink"],thumb:["thumbFile","thumbZip"],detail:["detailFiles","detailZip"],kwCategoryCustom:["kwCategoryCustom"],purchase:["buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],options:["kwWords","kwCategoryCustom","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],m1:["m1"],m2:["m2"],m3:["m3"],blogLinks:["blogLinks"],ytExamples:["ytExamples"],blogKw:["titleKw","bodyKw"],instaAccount:["instaAccount"],productId:["productId"],ytKw:["ytTitleKw","ytTags"],guideFile:["guideFile"],agree:["agree"]};
 function errKeysFor(t){var ks=[];if(!t)return ks;
  if(t.id){Object.keys(ERR_FIELD_MAP).forEach(function(k){if(ERR_FIELD_MAP[k].indexOf(t.id)>=0)ks.push(k)})}
  if(t.getAttribute){if(t.hasAttribute("data-q")||t.hasAttribute("data-choices"))ks.push("apply");
@@ -1567,9 +1607,6 @@ function validate(step){var errs=[];
  if(step===1){if(!S.typeId){$("err-type").classList.add("show");errs.push("캠페인 유형을 선택해주세요.")}}
  if(step===2){var t=T();
   req(!!val("company"),"company","업체명을 입력해주세요.");
-  req(!!val("senderName"),"senderName","전달 주시는 분 성함을 입력해주세요.");
-  var contact=val("senderContact"),contactOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)||/^(01[016789]|02|0[3-9][0-9])[- ]?\d{3,4}[- ]?\d{4}$/.test(contact.replace(/\s/g,""));
-  req(contactOk,"senderContact","회신드릴 휴대폰 번호 또는 이메일을 입력해주세요.");
   var camp=val("campaign");
   req(!!camp,"campaign","캠페인명을 입력해주세요.");
   if(camp&&camp.length>40)req(false,"campaign","캠페인명은 대괄호·공백 포함 최대 40자까지 입력할 수 있어요. (현재 "+camp.length+"자)");
@@ -1580,6 +1617,17 @@ function validate(step){var errs=[];
   if(S.typeId!=="purchase-only"){
    req(!!val("offer"),"offer","제공내역을 입력해주세요.");
    if(val("productLink"))req(isUrl(val("productLink")),"productLink","제품링크는 http(s):// 로 시작하는 주소여야 해요.")}
+  /* 담당자 정보 — 2단계 맨 마지막 (2026-12-19) */
+  var si=val("senderInfo");
+  if(!si)req(false,"senderInfo","전달 주시는 분의 성함·연락처·이메일을 입력해주세요.");
+  else if(!hasContact(si))req(false,"senderInfo","전달 주시는 분의 연락처(휴대폰 번호 또는 이메일)를 함께 입력해주세요.");
+  else req(true,"senderInfo","");
+  if(replyDiffOn()){
+   var ri=val("replyInfo");
+   if(!ri)req(false,"replyInfo","회신드릴 곳의 성함·연락처·이메일을 입력해주세요.");
+   else if(!hasContact(ri))req(false,"replyInfo","회신드릴 곳의 연락처(휴대폰 번호 또는 이메일)를 함께 입력해주세요.");
+   else req(true,"replyInfo","");
+  }else showErr("replyInfo","");
   showErr("thumb","");
   showErr("detail","");
  }
@@ -1705,7 +1753,7 @@ function applyBlocks(){syncApply();return S.apply.filter(function(a){return Stri
  return{no:i+1,kind:a.kind==="choice"?"선택형":"텍스트형",q:String(a.q||"").trim(),
   choices:a.kind==="choice"?splitList(a.choices):[]}})}
 function buildSummary(){var t=T();if(!t)return"";syncApply();
- var L=["["+typeName()+" 진행양식]","업체명: "+val("company"),"전달 주시는 분: "+val("senderName"),"회신드릴 곳: "+val("senderContact"),"",
+ var L=["["+typeName()+" 진행양식]","업체명: "+val("company"),"전달 주시는 분: "+senderInfoVal(),"회신드릴 곳: "+replyInfoVal(),"",
  "1. 썸네일 이미지: "+(S.thumb?"첨부 파일 확인 (1:1·최소 400px 권장, 규격이 다르면 크롭 등 수정될 수 있음)":"(미첨부)"),
  "2. 상세페이지 이미지: "+(S.details.length?"첨부 파일 "+S.details.length+"건 확인 (가로 800px 이상·세로 30,000px 이하, 여러 장은 합본)":"(미첨부)")];
  if(t.options.length){L.push("3. 추가 옵션");
@@ -1746,7 +1794,9 @@ function buildSummary(){var t=T();if(!t)return"";syncApply();
  if(val("note")){L.push("12. 비고 (별도 요청사항)");val("note").split("\n").forEach(function(x){L.push("   "+x)})}
  return L.join("\n")}
 function collect(){var t=T();syncApply();saveInputs();
- return{submissionId:S.submissionId||"",company:val("company"),senderName:val("senderName"),senderContact:val("senderContact"),campaign:val("campaign"),channel:t.ch,grade:gradeShort(),form:formShort(),
+ var sp=senderPayload();
+ return{submissionId:S.submissionId||"",company:val("company"),senderInfo:sp.senderInfo,replyDiff:sp.replyDiff,replyInfo:sp.replyInfo,
+  senderName:sp.senderInfo,senderContact:sp.replyInfo||sp.senderInfo,campaign:val("campaign"),channel:t.ch,grade:gradeShort(),form:formShort(),
   type:typeName(),typeId:S.typeId,people:people(),period:"배송일 포함 최소 7일",
   offer:S.typeId==="purchase-only"?purchaseOfferLines().join("\n"):val("offer"),
   options:optionDetail(),productLink:S.typeId==="purchase-only"?val("buyLink"):val("productLink"),
@@ -1757,19 +1807,21 @@ function collect(){var t=T();syncApply();saveInputs();
   summary:buildSummary()}}
 
 /* 임시저장 (파일 제외) */
-var INPUT_IDS=["company","senderName","senderContact","campaign","people","offer","productLink","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip",
+var INPUT_IDS=["company","senderInfo","replyInfo","campaign","people","offer","productLink","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip",
  "kwWords","kwCategoryCustom","m1","m2","m3","blogLinks","ytExamples","titleKw","bodyKw","hashtags","instaAccount","productId",
  "ytTitleKw","ytTags","guideLink","note"];
 var savedInputs={};
 function saveInputs(){INPUT_IDS.forEach(function(id){var el=$(id);if(el)savedInputs[id]=el.value})}
 function restoreInputs(){INPUT_IDS.forEach(function(id){var el=$(id);
  if(el&&savedInputs[id]!=null&&el.value!==savedInputs[id])el.value=savedInputs[id]})}
-function saveDraft(){try{localStorage.setItem("jinhaeng-form-draft-v1",JSON.stringify(draftState()))}catch(e){}}
+/* 불러온 임시저장·초안의 '회신드릴 곳 달라요' 체크 상태를 화면에 반영 (2026-12-19) */
+function restoreReplyDiff(){var rd=$("replyDiff");if(rd)rd.checked=!!S.replyDiff;syncReplyDiff()}
+function saveDraft(){if(AUTO_SAVE_PAUSED)return;try{localStorage.setItem("jinhaeng-form-draft-v1",JSON.stringify(draftState()))}catch(e){}}
 /* 임시저장 데이터 형식 — 브라우저 임시저장과 '제출한 초안' 파일이 같은 모양을 쓴다 */
 function draftState(){saveInputs();syncApply();
  return{channel:S.channel,typeId:S.typeId,instaGrade:S.instaGrade,instaForm:S.instaForm,
   options:S.options,kwCategory:S.kwCategory,kwCategoryCustom:S.kwCategoryCustom,
-  apply:S.apply,inputs:savedInputs,guideHas:S.guideHas,guideLinks:(S.guideLinks||[]).slice(),guideLinkOn:S.guideLinkOn,guideFileOn:S.guideFileOn}}
+  apply:S.apply,inputs:savedInputs,replyDiff:replyDiffOn(),guideHas:S.guideHas,guideLinks:(S.guideLinks||[]).slice(),guideLinkOn:S.guideLinkOn,guideFileOn:S.guideFileOn}}
 /* 저장된 상태를 S·savedInputs에 반영 (화면은 호출한 쪽에서 다시 그린다) */
 function readDraft(d){S.channel=d.channel||"";S.typeId=TYPES[d.typeId]?d.typeId:"";
  S.instaGrade=d.instaGrade||"";S.instaForm=d.instaForm||"";
@@ -1777,6 +1829,11 @@ function readDraft(d){S.channel=d.channel||"";S.typeId=TYPES[d.typeId]?d.typeId:
  if(S.kwCategory&&KW_CATS.indexOf(S.kwCategory)<0)S.kwCategory="";
  S.apply=Array.isArray(d.apply)?d.apply.filter(function(a){return a&&String(a.q||"").trim()}):[];
  savedInputs=d.inputs||{};
+ /* 구버전 임시저장(성함 senderName / 회신드릴 곳 senderContact) → 한 박스 senderInfo로 이어받기 */
+ if(savedInputs.senderInfo==null&&(savedInputs.senderName||savedInputs.senderContact)){
+  savedInputs.senderInfo=[String(savedInputs.senderName||"").trim(),String(savedInputs.senderContact||"").trim()].filter(Boolean).join(" / ")}
+ delete savedInputs.senderName;delete savedInputs.senderContact;
+ S.replyDiff=!!d.replyDiff;
  S.guideLinks=(Array.isArray(d.guideLinks)?d.guideLinks.map(String):(savedInputs.guideLink?[String(savedInputs.guideLink)]:[""]));
  if(!S.guideLinks.length)S.guideLinks=[""];
  S.guideHas=(d.guideHas!=null?d.guideHas:(S.guideLinks.some(function(x){return String(x||"").trim()})?"yes":""));
@@ -1789,7 +1846,7 @@ function getSavedDraft(){try{var d=JSON.parse(localStorage.getItem("jinhaeng-for
  return ok?d:null}catch(e){return null}}
 function loadDraft(){var d=getSavedDraft();if(!d)return false;readDraft(d);return true}
 /* 화면 재구성 — 칩·각 단계 입력값·가이드 패널까지 다시 그린다 */
-function rerenderForm(){renderChannels();renderSub();restoreInputs();onTypeChange();
+function rerenderForm(){renderChannels();renderSub();restoreInputs();restoreReplyDiff();onTypeChange();
  if(savedInputs.people!==undefined&&$("people"))$("people").value=savedInputs.people;
  var c=$("campaign");if(c)c.dispatchEvent(new Event("input"));
  syncGuideMode();bindGuide();renderProgress()}
@@ -1842,7 +1899,7 @@ function toast(msg){if(!msg)return;
 function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
  var groups=[
   {step:1,title:"유형 선택",body:typeName()||"(미선택)"},
-  {step:2,title:"기본 정보",body:["업체명: "+(val("company")||"-"),"전달 주시는 분: "+(val("senderName")||"-"),"회신드릴 곳: "+(val("senderContact")||"-"),"캠페인명: "+(val("campaign")||"-"),"모집인원: "+people()+"명",S.typeId==="purchase-only"?"제공내역: 구매평 정보 단계 참조":"제공내역: "+(val("offer")||"-"),"썸네일: "+(S.thumb?"첨부됨":"미첨부")+" · 상세페이지: "+(S.details.length?S.details.length+"건 첨부":"미첨부")].join("\n")}];
+  {step:2,title:"기본 정보",body:["업체명: "+(val("company")||"-"),"전달 주시는 분: "+(senderInfoVal()||"-"),"회신드릴 곳: "+(replyInfoVal()||"-"),"캠페인명: "+(val("campaign")||"-"),"모집인원: "+people()+"명",S.typeId==="purchase-only"?"제공내역: 구매평 정보 단계 참조":"제공내역: "+(val("offer")||"-"),"썸네일: "+(S.thumb?"첨부됨":"미첨부")+" · 상세페이지: "+(S.details.length?S.details.length+"건 첨부":"미첨부")].join("\n")}];
  if(hasStep3())groups.push({step:3,title:S.typeId==="purchase-only"?"구매평 정보":"추가 옵션",body:optionDetail()});
  var mission=missionBlocks().map(function(b){return "["+b.name+"]\n"+b.text}).join("\n\n");
  var kw=keywordBlocks().map(function(r){return r[0]+": "+r[1]}).join("\n");
@@ -2074,8 +2131,9 @@ function init(){
  if($("loadTempBtn"))$("loadTempBtn").onclick=function(){closeMenu();applyTempDraft()};
  $("draftFile").onchange=function(){var f=this.files&&this.files[0];importDraftFile(f)};
  function doTempSave(){closeMenu();AUTO_SAVE_PAUSED=false;saveDraft();var pr=$("draftPrompt");if(pr)pr.style.display="none";toast("임시저장 완료 · 이 기기에 저장했어요.")}
- $("tempSaveBtn").onclick=doTempSave;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-tempsave]"),function(b){b.onclick=doTempSave});
  if($("menuSaveBtn"))$("menuSaveBtn").onclick=doTempSave;
+ var rdiff=$("replyDiff");if(rdiff)rdiff.onchange=function(){syncReplyDiff(true);if(!AUTO_SAVE_PAUSED)saveDraft()};
  if($("exportDraftBtn"))$("exportDraftBtn").onclick=exportDraft;
  if($("pdfBtn"))$("pdfBtn").onclick=function(){
   if(LAST_PDF.b64){
