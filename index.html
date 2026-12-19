@@ -58,7 +58,8 @@ button,input,textarea,select{letter-spacing:-.01em;font-kerning:normal;text-rend
 .sline{display:block;margin-top:6px}
 /* 4단계 — 최소 보장 카드(위) → 미션 카드(권장사항). 입력창 위 안내 2문단 → 입력 → ⚠ 안내 3줄 */
 #missionDesc{margin:0 0 11px}
-#missionGuarantee{margin:0}
+#missionGuarantee{margin:0;font-size:13px;line-height:1.55;font-weight:600;color:#27272A;word-break:keep-all}
+#missionGuarantee .gcheck{display:block;margin-top:4px;font-size:12.5px;font-weight:500;color:#52525B}
 #missionFoot{margin-top:9px;display:flex;flex-direction:column;gap:5px}
 #missionFoot .note{margin:0}
 .guar{color:var(--note);font-size:12px;line-height:1.38;font-weight:400;letter-spacing:-.01em;margin:8px 0 13px;word-break:keep-all}
@@ -1351,7 +1352,7 @@ function missionSections(){var id=S.typeId,t=T();
   return[{id:"m1",name:yShort?"쇼츠 미션":"영상 미션",req:0,hint:(yShort?"쇼츠":"영상")+" 구성·어필 포인트를 적어주세요."}]}
  return[{id:"m1",name:"구매평 미션",req:0,hint:"배송·포장 상태, 사용감, 재구매 의향처럼 구매평에서 꼭 봤으면 하는 점을 적어주세요."}]}
 function renderStep4(){var t=T();if(!t)return;
- $("missionGuarantee").innerHTML=t.guarantee.map(function(g){return '<span class="gchip">'+esc(g)+"</span>"}).join("")+(t.check?t.check.map(function(g){return '<span class="gchip chk">'+esc(g)+"</span>"}).join(""):"");
+ $("missionGuarantee").innerHTML=t.guarantee.map(esc).join(" · ")+(t.check?'<span class="gcheck">'+t.check.map(esc).join(" · ")+"</span>":"");
  var secs=missionSections();
  var h=secs.map(function(s){
   return '<label class="f">'+s.name+(s.req?' <span class="req">*</span>':" (선택)")+'</label><p class="hint">'+s.hint+'</p>'
