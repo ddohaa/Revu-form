@@ -56,9 +56,9 @@ button,input,textarea,select{letter-spacing:-.01em;font-kerning:normal;text-rend
 /* 문단 vs 줄바꿈 — 한 문장이 길어 다음 줄로 넘어간 줄(line-height 1.38)과
    A문장·B문장 사이를 구분하기 위해, 문단 사이만 6px 더 띄운다 (2026-12-18 지시) */
 .sline{display:block;margin-top:6px}
-/* 4단계 미션 카드 — 입력창 위 안내 2문단 → 입력 → 최소 보장 → ⚠ 안내 3줄 */
+/* 4단계 — 최소 보장 카드(위) → 미션 카드(권장사항). 입력창 위 안내 2문단 → 입력 → ⚠ 안내 3줄 */
 #missionDesc{margin:0 0 11px}
-#missionGuarantee{margin:12px 0 0}
+#missionGuarantee{margin:0}
 #missionFoot{margin-top:9px;display:flex;flex-direction:column;gap:5px}
 #missionFoot .note{margin:0}
 .guar{color:var(--note);font-size:12px;line-height:1.38;font-weight:400;letter-spacing:-.01em;margin:8px 0 13px;word-break:keep-all}
@@ -262,6 +262,8 @@ input[type=text]:hover,input[type=url]:hover,input[type=number]:hover,input[type
 input::placeholder,textarea::placeholder{color:var(--ph)}
 input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type=email]:focus,textarea:focus,select:focus{outline:0;border-color:#56479A;background:#FFFFFF;box-shadow:0 0 0 4px rgba(86,71,154,.18), inset 0 1px 2px rgba(86,71,154,.06)}
 textarea{resize:vertical;line-height:1.7;min-height:88px}
+/* 4단계 미션 입력 박스 — 기본 높이 정확히 3줄 (15px × 1.7 × 3줄 76.5px + 상하 패딩 26px + 테두리 3px = 105.5px). 길면 스크롤·resize (2026-12-19) */
+#missionArea textarea.mta{min-height:105.5px}
 input[type=number]{-moz-appearance:textfield}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;flex:none;margin:0}
@@ -674,6 +676,11 @@ h3.segl{font-size:13px;font-weight:700;color:var(--label);margin:18px 0 8px;lett
 #condCard .optnote{color:#8B8095}
 #condCard > p{color:#3E3550}
 #condCard .gchip{background:#FAF9FB;border-color:#E4D8BF;color:#3E3550}
+/* 4단계 최소 보장 카드 — 1단계 진행 조건과 같은 화이트 + 골드 테두리 (2026-12-19) */
+#guarCard{background:#FFFFFF;border:1px solid #D8C193;border-radius:6px;box-shadow:none;padding:16px 18px}
+#guarCard h2{font-size:17px;color:#231340}
+#guarCard .ghint{color:#6B6577;font-size:12px;line-height:1.5;margin:0 0 10px;letter-spacing:-.01em;word-break:keep-all}
+#guarCard .gchip{background:#FAF9FB;border-color:#E4D8BF;color:#3E3550}
 /* 카드·입력·칩 — 딥퍼플/아이보리 톤 */
 .card{border:1px solid #E9E6EF;box-shadow:0 3px 14px rgba(35,19,64,.05)}
 input[type=text],input[type=url],input[type=number],input[type=email],textarea,select{border-color:#D9D5E3;box-shadow:inset 0 1px 2px rgba(35,19,64,.06),0 1px 2px rgba(35,19,64,.04)}
@@ -767,6 +774,11 @@ header.hd .pstep.done .pnum{color:#B79F63}
 #condCard .optnote{color:#8A8A93}
 #condCard > p{color:#3F3F46}
 #condCard .gchip{background:#FAFAFA;border-color:#E4D8BF;color:#3F3F46}
+/* 4단계 최소 보장 카드 — 화이트 + 골드 테두리 (O 톤) */
+#guarCard{background:#FFFFFF;border:1px solid #D8C193}
+#guarCard h2{color:#18181B}
+#guarCard .ghint{color:#52525B}
+#guarCard .gchip{background:#FAFAFA;border-color:#E4D8BF;color:#3F3F46}
 /* 카드·입력·칩 — 모노크롬 */
 .card{border:1px solid #E9E9EC;box-shadow:0 3px 14px rgba(0,0,0,.05)}
 input[type=text],input[type=url],input[type=number],input[type=email],textarea,select{border-color:#D9D9DE;box-shadow:inset 0 1px 2px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)}
@@ -907,6 +919,11 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 
 <!-- 4단계 -->
 <section id="step4" class="hidden">
+<div class="card" id="guarCard">
+<div class="hrow"><h2>최소 보장</h2></div>
+<p class="ghint">미션·링크·키워드 등 캠페인 전체에 적용되는 최소 보장 기준이에요.</p>
+<div id="missionGuarantee"></div>
+</div>
 <div class="card">
 <div class="hrow"><h2>미션</h2><button type="button" class="q" data-help="mission" aria-expanded="false" aria-label="미션 작성 도움말">?</button></div>
 <div id="missionFoot">
@@ -916,7 +933,6 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 <p class="desc" id="missionDesc"><span class="sline">너무 긴 미션은 비슷한 리뷰가 작성될 수 있어서 추천하지 않아요. 3~5가지로 간결하게 적어주시면 좋아요.</span><span class="sline">중요한 미션은 ★ 표시를 붙여주세요.</span></p>
 <div id="missionArea"></div>
-<p class="guar" id="missionGuarantee"></p>
 </div>
 <div class="card" id="chCard"><h2>채널 전용 항목</h2><div id="channelArea"></div></div>
 <div class="card" id="guideCard">
@@ -1314,9 +1330,8 @@ function renderStep3(){var t=T(),c=$("step3Card");if(!t)return;
 /* 4단계 */
 function missionSections(){var id=S.typeId,t=T();
  if(t.ch==="블로그")return[
-  {id:"m1",name:"연출 미션",req:0,hint:"사진 연출·촬영 구도 등 보여주길 원하는 장면을 적어주세요."},
-  {id:"m2",name:"어필 포인트",req:0,hint:"제품의 핵심 소구점을 적어주세요."},
-  {id:"m3",name:"텍스트 미션",req:0,hint:"본문에 꼭 들어가야 할 문구·정보가 있으면 적어주세요."}];
+  {id:"m1",name:"연출 미션",req:0,hint:"사진 연출 등 보여주길 원하는 장면을 적어주세요."},
+  {id:"m2",name:"어필 · 텍스트 미션",req:0,hint:"제품의 핵심 소구점과 본문에 꼭 들어가야 할 문구·정보를 적어주세요."}];
  if(t.ch==="인스타그램"&&t.form==="피드")return[
   {id:"m1",name:"연출 미션",req:0,hint:"이미지 연출 위주로 적어주세요."},
   {id:"m2",name:"어필 · 텍스트 미션",req:0,hint:"캡션에 들어갈 어필 포인트를 적어주세요."}];
@@ -1336,11 +1351,11 @@ function missionSections(){var id=S.typeId,t=T();
   return[{id:"m1",name:yShort?"쇼츠 미션":"영상 미션",req:0,hint:(yShort?"쇼츠":"영상")+" 구성·어필 포인트를 적어주세요."}]}
  return[{id:"m1",name:"구매평 미션",req:0,hint:"배송·포장 상태, 사용감, 재구매 의향처럼 구매평에서 꼭 봤으면 하는 점을 적어주세요."}]}
 function renderStep4(){var t=T();if(!t)return;
- $("missionGuarantee").innerHTML="<b>최소 보장</b> "+esc(t.guarantee.join(" · "));
+ $("missionGuarantee").innerHTML=t.guarantee.map(function(g){return '<span class="gchip">'+esc(g)+"</span>"}).join("")+(t.check?t.check.map(function(g){return '<span class="gchip chk">'+esc(g)+"</span>"}).join(""):"");
  var secs=missionSections();
  var h=secs.map(function(s){
   return '<label class="f">'+s.name+(s.req?' <span class="req">*</span>':" (선택)")+'</label><p class="hint">'+s.hint+'</p>'
-   +'<textarea id="'+s.id+'" rows="5" placeholder="'+(s.req?"1. \n2. \n3. ":"없으면 비워두셔도 돼요.")+'"></textarea>'
+   +'<textarea id="'+s.id+'" class="mta" rows="3" placeholder="'+(s.req?"1. \n2. \n3. ":"없으면 비워두셔도 돼요.")+'"></textarea>'
    +'<div class="err" data-err="'+s.id+'">'+s.name+josaEul(s.name)+" 입력해주세요.</div>"}).join("");
  if(t.ch==="블로그")h+='<label class="f frow"><span class="fn">블로그에 기재할 링크 (선택, 최대 2개)</span><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></label>'
   +'<p class="hint">레뷰 시스템에 등록할 검수용 링크예요. (최대 2개 등록 가능)<span class="sline">등록된 링크 중 최소 1개 이상 기재되며, 2개 모두 작성은 보장 불가해요.</span></p>'
@@ -1832,6 +1847,12 @@ function readDraft(d){S.channel=d.channel||"";S.typeId=TYPES[d.typeId]?d.typeId:
  if(S.kwCategory&&KW_CATS.indexOf(S.kwCategory)<0)S.kwCategory="";
  S.apply=Array.isArray(d.apply)?d.apply.filter(function(a){return a&&String(a.q||"").trim()}):[];
  savedInputs=d.inputs||{};
+ /* 구버전 블로그 미션(어필 포인트 m2 + 텍스트 미션 m3) → 통합 '어필 · 텍스트 미션'으로 이어받기 (2026-12-19) */
+ if(TYPES[S.typeId]&&TYPES[S.typeId].ch==="블로그"&&savedInputs.m3!=null){
+  var lm3=String(savedInputs.m3).replace(/^\s+|\s+$/g,"");
+  if(lm3){var lm2=String(savedInputs.m2==null?"":savedInputs.m2).replace(/\s+$/,"");
+   savedInputs.m2=lm2?lm2+"\n"+lm3:lm3}
+  delete savedInputs.m3;}
  /* 구버전 임시저장(성함 senderName / 회신드릴 곳 senderContact) → 한 박스 senderInfo로 이어받기 */
  if(savedInputs.senderInfo==null&&(savedInputs.senderName||savedInputs.senderContact)){
   savedInputs.senderInfo=[String(savedInputs.senderName||"").trim(),String(savedInputs.senderContact||"").trim()].filter(Boolean).join(" / ")}
