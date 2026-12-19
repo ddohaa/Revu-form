@@ -590,22 +590,25 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 .done-row.c3 .btn{font-size:12.5px;padding:11px 6px}
 .done-row .btn.pill{margin:0}
 @media(max-width:360px){.done-row.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.done-row.c3 .btn:last-child{grid-column:1/-1}}
-/* ===== v19: 쭈꾸 A안 — 딥퍼플 헤더 + 아이보리 + 알약 세그먼트 ===== */
+/* ===== v19: 쭈꾸 A안 — 딥퍼플 헤더 + 쿨 스톤 화이트 + 알약 세그먼트 (v20: 노란기 제거·2열 카드 복원) ===== */
 :root{
-  --bg:#FAF8F4; --card:#FFFFFF; --field:#FCFAF5; --sub:#F3EEE4;
-  --ink:#1D1829; --mut:#5E596B; --mut2:#8B8597; --line:#E9E2D4; --line2:#DAD2C0; --ph:#A9A3B2;
+  --bg:#F5F4F6; --card:#FFFFFF; --field:#FAF9FB; --sub:#EFEDF3;
+  --ink:#1D1829; --mut:#5E596B; --mut2:#8B8597; --line:#E7E4EC; --line2:#D9D5E3; --ph:#A9A3B2;
   --acc:#231340; --acc-deep:#160A2B; --acc-soft:#EFEAF8; --acc-text:#FFFFFF;
-  --ring:rgba(35,19,64,.16); --foot-bg:rgba(250,248,244,.95);
+  --ring:rgba(35,19,64,.16); --foot-bg:rgba(245,244,246,.95);
   --ref-acc:#9A7A3C; --ref-bg:#FBF7EE;
 }
-body{background:#FAF8F4}
+body{background:#F5F4F6}
 .wrap{padding-top:0}
 /* 딥퍼플 헤더 + REVU 골드 로고 + 골드 라인 */
-header.hd{margin:0 -16px 18px;padding:20px 22px 4px;background:#231340;color:#FFFFFF;border-bottom:2px solid #C9A35F}
+header.hd{position:relative;margin:0 -16px 18px;padding:20px 22px 4px;background:#231340;color:#FFFFFF;border-bottom:2px solid #C9A35F}
 header.hd .hd-brand{font-size:12px;font-weight:800;letter-spacing:.34em;color:#D9B76C;margin:0 0 10px;line-height:1}
 header.hd h1{color:#FFFFFF;font-size:26px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 header.hd .desc{color:#CFC6E0;font-size:12.5px;line-height:1.5;margin:0 0 16px}
 header.hd .desc .sline{color:#A99FC0}
+/* 햄버거(☰) — 왼쪽 REVU 로고 텍스트의 상단 높이(헤더 padding-top 20px)와 딱 맞춰 우측 상단에 고정 */
+header.hd .hdr-top{position:static;padding-right:50px}
+header.hd .menu-wrap{position:absolute;top:20px;right:22px;z-index:5}
 header.hd .menu-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#FFFFFF;box-shadow:none}
 header.hd .menu-btn:hover{background:rgba(255,255,255,.18);border-color:#C9A35F;color:#FFFFFF}
 header.hd .progress{margin:0;gap:6px;padding:0 0 14px}
@@ -617,23 +620,24 @@ header.hd .pstep.on{color:#FFFFFF;font-weight:800;border-top-color:#D9B76C}
 header.hd .pstep.on .pnum{color:#D9B76C}
 header.hd .pstep.done{border-top-color:rgba(217,183,108,.55);color:#BDB2D2;cursor:pointer}
 header.hd .pstep.done .pnum{color:#B79F63}
-/* 1단계 — 질문 카드는 아이보리 위에 그대로, 채널은 1열 목록 + 선택 시 연보라 틴트·체크 */
+/* 1단계 — 질문 카드는 바탕 위에 그대로, 채널은 2열 카드 그리드 + 선택 시 연보라 틴트·딥퍼플 테두리·안쪽 눌림 그림자 */
 #step1 > .card:not(#condCard){background:transparent;border:0;box-shadow:none;padding:4px 2px 0}
 #step1 .card h2{font-size:20px}
-#channels{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
-.chan{display:flex;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:15px 12px;background:transparent;box-shadow:none;width:100%}
-.chan:hover{background:#F5F1E7;border-color:var(--line);box-shadow:none;transform:none}
-.chan:active{transform:none;box-shadow:none;background:#EFEAF8}
-.chan b{font-size:16px;font-weight:600;color:var(--ink)}
-.chan.sel{background:#EFEAF8;border-color:var(--line);border-radius:10px;box-shadow:none}
-.chan.sel:hover{background:#EFEAF8;border-color:var(--line);box-shadow:none}
-.chan.sel:active{transform:none;background:#E6DFF4;box-shadow:none}
+#channels{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-top:0}
+@media(min-width:640px){#channels{grid-template-columns:repeat(3,1fr)}}
+.chan{display:flex;align-items:center;width:auto;border:1px solid #E2DEEC;border-radius:14px;padding:15px 14px;background:#FFFFFF;box-shadow:0 1px 0 #D8D4E0, 0 2px 6px rgba(35,19,64,.05);text-align:left}
+.chan:hover{background:#FBFAFD;border-color:#CBC5DA;box-shadow:0 2px 0 #D8D4E0, 0 6px 14px rgba(35,19,64,.08)}
+.chan:active{transform:translateY(1px) scale(.985);background:#EFEAF8;box-shadow:inset 0 2px 5px rgba(35,19,64,.14)}
+.chan b{font-size:15.5px;font-weight:700;color:var(--label);letter-spacing:-.01em}
+.chan.sel{background:#EFEAF8;border:2px solid #231340;padding:14px 13px;box-shadow:inset 0 2px 5px rgba(35,19,64,.16), 0 2px 6px rgba(35,19,64,.10)}
+.chan.sel:hover{background:#EFEAF8;border-color:#231340;box-shadow:inset 0 2px 5px rgba(35,19,64,.16), 0 2px 6px rgba(35,19,64,.10);transform:none}
+.chan.sel:active{transform:translateY(1px) scale(.99);background:#E6DFF4;box-shadow:inset 0 2px 5px rgba(35,19,64,.22)}
 .chan.sel b{color:#231340;font-weight:800}
 .chan.sel::after{content:"✓";margin-left:auto;color:#231340;font-size:15px;font-weight:800;line-height:1}
 #channels:has(.chan.sel) .chan:not(.sel),#channels:has(.chan.sel) .chan:not(.sel):hover{opacity:1}
 /* 가로·세로 알약 세그먼트 */
 h3.segl{font-size:13px;font-weight:700;color:var(--label);margin:18px 0 8px;letter-spacing:-.01em}
-.seg-track{display:flex;background:#FFFFFF;border:1px solid #DED6C6;border-radius:999px;padding:4px;gap:4px}
+.seg-track{display:flex;background:#FFFFFF;border:1px solid #DDD8E8;border-radius:999px;padding:4px;gap:4px}
 .seg-pill{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 8px;font:inherit;font-size:13.5px;font-weight:600;color:#6B6577;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,color .15s ease,transform .08s ease}
 .seg-pill.sel{background:#231340;color:#FFFFFF;font-weight:800;box-shadow:0 2px 8px rgba(35,19,64,.25)}
 .seg-pill:active{transform:scale(.98)}
@@ -643,8 +647,8 @@ h3.segl{font-size:13px;font-weight:700;color:var(--label);margin:18px 0 8px;lett
 .seg-track.vert .seg-pill .seg-sub{font-size:11.5px;font-weight:500;color:#8B8597;white-space:nowrap}
 .seg-track.vert .seg-pill.sel .seg-sub{color:#D9CDEC}
 .seg-desc{margin:7px 0 0;font-size:12px;color:#6B6577;font-weight:500;letter-spacing:-.01em;min-height:16px}
-/* 진행 조건 — 베이지/골드 테두리 박스 */
-#condCard{background:#FCF8F0;border:1px solid #D8C193;border-radius:6px;box-shadow:none;padding:18px}
+/* 진행 조건 — 화이트 카드 + 골드 테두리 박스 (배경 노란기 제거: 크림 바탕 → 화이트) */
+#condCard{background:#FFFFFF;border:1px solid #D8C193;border-radius:6px;box-shadow:none;padding:18px}
 #condCard h2{font-size:17px;color:#231340}
 #condCard .gradebar{background:transparent;border-left:0;padding:0;margin:2px 0 10px}
 #condCard .gradebar b{color:#9A7A3C;font-size:12.5px}
@@ -652,11 +656,11 @@ h3.segl{font-size:13px;font-weight:700;color:var(--label);margin:18px 0 8px;lett
 #condCard h3{color:#9A7A3C;font-size:12px;font-weight:800;letter-spacing:.02em;margin:14px 0 5px}
 #condCard .optnote{color:#8B8095}
 #condCard > p{color:#3E3550}
-#condCard .gchip{background:#FFFFFF;border-color:#E4D8BF;color:#3E3550}
+#condCard .gchip{background:#FAF9FB;border-color:#E4D8BF;color:#3E3550}
 /* 카드·입력·칩 — 딥퍼플/아이보리 톤 */
-.card{border:1px solid #EEE7DA;box-shadow:0 3px 14px rgba(35,19,64,.05)}
-input[type=text],input[type=url],input[type=number],input[type=email],textarea,select{border-color:#DCD4C4;box-shadow:inset 0 1px 2px rgba(35,19,64,.06),0 1px 2px rgba(35,19,64,.04)}
-input[type=text]:hover,input[type=url]:hover,input[type=number]:hover,input[type=email]:hover,textarea:hover,select:hover{border-color:#BEB29A}
+.card{border:1px solid #E9E6EF;box-shadow:0 3px 14px rgba(35,19,64,.05)}
+input[type=text],input[type=url],input[type=number],input[type=email],textarea,select{border-color:#D9D5E3;box-shadow:inset 0 1px 2px rgba(35,19,64,.06),0 1px 2px rgba(35,19,64,.04)}
+input[type=text]:hover,input[type=url]:hover,input[type=number]:hover,input[type=email]:hover,textarea:hover,select:hover{border-color:#B8B2C6}
 input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type=email]:focus,textarea:focus,select:focus{border-color:#231340;box-shadow:0 0 0 4px rgba(35,19,64,.12)}
 .chip.sel,.chip.sel:hover{background:#231340;border-color:#231340;box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 0 0 3px rgba(35,19,64,.10)}
 .chip.sel:active{background:#160A2B}
@@ -666,12 +670,18 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 .btn.primary:hover{background:#2C1A50;box-shadow:0 4px 0 #160A2B, 0 10px 20px rgba(35,19,64,.24)}
 .btn.primary:active{background:#160A2B;box-shadow:0 0 0 #160A2B, 0 2px 6px rgba(35,19,64,.2)}
 .btn.ghost{border-radius:999px}
-.footer{background:rgba(250,248,244,.95);border-top:1px solid var(--line)}
+/* 상단 임시저장 알림 배너 — 연보라 틴트(#EFEAF8) + 딥퍼플 좌측 포인트 바 + 깔끔한 흰색 알약 버튼 */
+#draftPrompt{background:#EFEAF8;border-left:4px solid #231340;border-radius:0 14px 14px 0;padding:12px 14px;color:#231340;font-size:13px;font-weight:700;line-height:1.45;box-shadow:0 1px 0 rgba(35,19,64,.06)}
+#draftPrompt .btn.ghost{background:#FFFFFF;border:1px solid #CFC5E4;color:#231340;box-shadow:0 1px 0 rgba(35,19,64,.12);font-weight:700}
+#draftPrompt .btn.ghost:hover{background:#FFFFFF;border-color:#231340;color:#231340;box-shadow:0 1px 0 rgba(35,19,64,.18)}
+#draftPrompt .btn.ghost:active{background:#E3DCF3;box-shadow:none}
+#draftPrompt #draftNoBtn{border-color:#D9D3EA;color:#5E596B;font-weight:600;box-shadow:0 1px 0 rgba(35,19,64,.08)}
+.footer{background:var(--foot-bg);border-top:1px solid var(--line)}
 #nextBtn{border-radius:999px;flex:1.5 1 auto;padding:15px 18px;font-size:15.5px}
-#prevBtn{border-radius:999px;background:#FFFFFF;border:1px solid #DAD2C0;box-shadow:none}
-#prevBtn:hover{background:#F5F1E7}
-.btn.foot-save{border-radius:999px;border:1px solid #DAD2C0;background:#FFFFFF;color:#3A3348;font-weight:700;padding:12px 16px;box-shadow:none}
-.btn.foot-save:hover{background:#F5F1E7;border-color:#C9BFA8;color:#231340}
+#prevBtn{border-radius:999px;background:#FFFFFF;border:1px solid #D9D5E3;box-shadow:none}
+#prevBtn:hover{background:#F0EDF6}
+.btn.foot-save{border-radius:999px;border:1px solid #D9D5E3;background:#FFFFFF;color:#3A3348;font-weight:700;padding:12px 16px;box-shadow:none}
+.btn.foot-save:hover{background:#F0EDF6;border-color:#B8B2C6;color:#231340}
 .footer .foot-mid{flex:1}
 /* 5단계 C안 — 골드 포인트 제출 검토 버튼 (딥퍼플 '다음'과 색·대비 확 구분) */
 .btn.primary.submit-purple{background:#C9A35F;color:#231340;box-shadow:0 3px 0 #A6853F, 0 8px 20px rgba(201,163,95,.35)}
