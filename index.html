@@ -670,12 +670,13 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 .btn.primary:hover{background:#2C1A50;box-shadow:0 4px 0 #160A2B, 0 10px 20px rgba(35,19,64,.24)}
 .btn.primary:active{background:#160A2B;box-shadow:0 0 0 #160A2B, 0 2px 6px rgba(35,19,64,.2)}
 .btn.ghost{border-radius:999px}
-/* 상단 임시저장 알림 배너 — 연보라 틴트(#EFEAF8) + 딥퍼플 좌측 포인트 바 + 깔끔한 흰색 알약 버튼 */
-#draftPrompt{background:#EFEAF8;border-left:4px solid #231340;border-radius:0 14px 14px 0;padding:12px 14px;color:#231340;font-size:13px;font-weight:700;line-height:1.45;box-shadow:0 1px 0 rgba(35,19,64,.06)}
-#draftPrompt .btn.ghost{background:#FFFFFF;border:1px solid #CFC5E4;color:#231340;box-shadow:0 1px 0 rgba(35,19,64,.12);font-weight:700}
-#draftPrompt .btn.ghost:hover{background:#FFFFFF;border-color:#231340;color:#231340;box-shadow:0 1px 0 rgba(35,19,64,.18)}
-#draftPrompt .btn.ghost:active{background:#E3DCF3;box-shadow:none}
-#draftPrompt #draftNoBtn{border-color:#D9D3EA;color:#5E596B;font-weight:600;box-shadow:0 1px 0 rgba(35,19,64,.08)}
+/* 상단 임시저장 알림 배너 — 흰 바탕 + 골드 테두리 (12/19 도하님 지시: 진행조건 박스와 같은 결, 회끼 아이보리 바탕·채널 선택과 색이 겹치지 않게) */
+#draftPrompt{background:#FFFFFF;border:1.5px solid #C9A35F;border-radius:12px;padding:12px 14px;color:#231340;font-size:13px;font-weight:700;line-height:1.45;box-shadow:0 1px 2px rgba(35,19,64,.05)}
+#draftPrompt .btn.ghost{background:#FFFFFF;border:1px solid #C9A35F;color:#231340;box-shadow:0 1px 0 rgba(201,163,95,.28);font-weight:700}
+#draftPrompt .btn.ghost:hover{background:#FFFDF7;border-color:#231340;color:#231340;box-shadow:0 1px 0 rgba(35,19,64,.14)}
+#draftPrompt .btn.ghost:active{background:#F7F1E3;box-shadow:none}
+#draftPrompt #draftNoBtn{border-color:#DCD6E2;color:#5E596B;font-weight:600;box-shadow:none}
+#draftPrompt #draftNoBtn:hover{background:#F7F6FA;border-color:#B8B2C6;color:#3E3550}
 .footer{background:var(--foot-bg);border-top:1px solid var(--line)}
 #nextBtn{border-radius:999px;flex:1.5 1 auto;padding:15px 18px;font-size:15.5px}
 #prevBtn{border-radius:999px;background:#FFFFFF;border:1px solid #D9D5E3;box-shadow:none}
