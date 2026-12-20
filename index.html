@@ -1453,7 +1453,7 @@ function renderStep4(){var t=T();if(!t)return;
    +'<textarea id="'+s.id+'" class="mta" rows="3" placeholder="'+(s.req?"1. \n2. \n3. ":"없으면 비워두셔도 돼요.")+'"></textarea>'
    +'<div class="err" data-err="'+s.id+'">'+s.name+josaEul(s.name)+" 입력해주세요.</div>"}).join("");
  if(t.ch==="블로그")h+='<label class="f frow"><span class="fn">블로그에 기재할 링크 (선택)</span><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></label>'
-  +'<p class="hint">레뷰 시스템에 등록할 검수용 링크예요.<span class="sline">등록된 링크 중 최소 1개 이상 기재되며, 여러 개 등록 시 모두 작성은 보장 불가해요.</span></p>'
+  +'<p class="hint">레뷰 시스템에 등록할 검수용 링크예요.<span class="sline">등록된 링크 중 최소 1개 이상 기재되며, 여러 개 등록 시 모두 작성은 보장 불가해요.</span><span class="sline">2개 이상 작성할 경우 검수링크 시스템에는 등록되지 않습니다. 자세한 안내는 우측 [물음표 아이콘]에서 가이드를 참고해주세요.</span></p>'
   +'<input type="hidden" id="blogLinks"><div id="blogLinkRows"></div><div class="err" data-err="blogLinks"></div>';
  if(t.ch==="유튜브")h+='<label class="f">예시영상 링크 (선택)</label>'
   +'<p class="hint">원하는 느낌의 레퍼런스 영상이 있으면 한 줄에 하나씩 적어주세요.</p>'
