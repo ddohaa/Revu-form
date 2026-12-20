@@ -711,7 +711,7 @@ h3.segl{font-size:13px;font-weight:700;color:var(--label);margin:18px 0 8px;lett
 .seg-desc{margin:7px 0 0;font-size:12px;color:#6B6577;font-weight:500;letter-spacing:-.01em;min-height:16px}
 /* 진행 조건 — 화이트 카드 + 골드 테두리 박스 (배경 노란기 제거: 크림 바탕 → 화이트) */
 #condCard{background:#FFFFFF;border:1px solid #D8C193;border-radius:6px;box-shadow:none;padding:16px 18px}
-#condCard h2{font-size:14.5px;line-height:1.35;color:#231340}
+#step1 #condCard h2{font-size:14.5px;line-height:1.35;color:#231340}
 #condCard .gradebar{background:transparent;border-left:0;padding:0;margin:2px 0 8px}
 #condCard .gradebar b{color:#9A7A3C;font-size:12px}
 #condCard .gradebar span{color:#5E596B;font-size:12px;line-height:1.4}
@@ -1292,8 +1292,7 @@ function chipRow(label,items,cur){
  return '<h3 class="segl">'+esc(label)+' <span class="req">*</span></h3>'
   +'<div class="seg-track'+(vert?" vert":"")+'" role="group" aria-label="'+esc(label)+'">'
   +items.map(function(it){return '<button type="button" class="seg-pill'+(cur===it.v?" sel":"")+'" data-v="'+esc(it.v)+'" aria-pressed="'+(cur===it.v?"true":"false")+'"><span class="seg-main">'+esc(it.label)+'</span>'+(vert&&it.sub?'<span class="seg-sub">'+esc(it.sub)+"</span>":"")+"</button>"}).join("")
-  +"</div>"
-  +'<p class="seg-desc">'+(cur?esc(SEG_DESC[cur]||""):"하나를 선택해주세요.")+"</p>"}
+  +"</div>"}
 function renderSub(){var h="";
  /* 칩 라벨은 표시 전용. 최소 인원은 칩에서 빼고 '진행 조건' 박스·2단계 모집인원 안내에서만 보여준다.
     블로그는 두 '프리미어' 등급을 A/B로 구분하고 괄호 부제로 성격을 붙인다(제출 데이터 grade/sub·typeId는 그대로). */
