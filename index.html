@@ -454,13 +454,9 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 #nextBtn{order:3;flex:none;min-width:126px}
 #nextBtn:after{content:"→";margin-left:8px}
 #nextBtn:disabled:after{content:"";margin:0}
-.footmsg{order:2;flex:1;text-align:center;color:var(--ref);font-size:11.5px;font-weight:500;line-height:1.45;letter-spacing:-.01em;word-break:keep-all;padding:0 2px}
-.footmsg.alert{color:var(--err);font-weight:700}
-.foot-mid{order:2;flex:1;display:flex;justify-content:center;align-items:center;min-width:0}
 .btn.foot-save{background:transparent;border:1px solid var(--line);color:var(--mut);font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;box-shadow:none}
 .btn.foot-save:hover{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);box-shadow:none}
-/* 하단 바 임시저장 버튼 제거 후 — 표시할 안내문이 없으면 가운데 칸을 접는다 (2026-12-19) */
-.foot-mid:not(:has(.footmsg:not(.hidden))){display:none}
+/* 하단 바 가운데 안내문 제거 — 검증 경고는 중앙 플로팅 배너(#footAlert)로 (2026-12-20 v27.18) */
 /* 상단 우측 햄버거 메뉴 */
 .hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
 .hdr-top h1{margin:0}
@@ -494,6 +490,12 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 .toggle-ctl{display:inline-flex;align-items:center;gap:8px;flex:none}
 .toggle-state{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--mut2);min-width:26px;text-align:right;font-variant-numeric:tabular-nums}
 .toggle-state.on{color:var(--acc)}
+/* 무료 서비스 '무료' 배지 · 검증 실패 중앙 경고 배너 (2026-12-20 v27.18) */
+.fbadge{display:inline-block;margin-left:5px;padding:1px 7px 2px;border-radius:999px;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line2);font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:0;vertical-align:1px;white-space:nowrap}
+#footAlert{position:fixed;left:0;right:0;top:50%;z-index:300;margin:0 auto;width:max-content;max-width:calc(100% - 40px);display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;background:#FFFFFF;border:1.5px solid var(--caution-line);color:var(--caution-ink);font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-.01em;word-break:keep-all;text-align:center;box-shadow:0 16px 40px rgba(24,24,27,.22),0 2px 6px rgba(24,24,27,.08);opacity:0;pointer-events:none;transform:translateY(-46%) scale(.96);transition:opacity .2s ease,transform .2s ease}
+#footAlert::before{content:"⚠";flex:none;font-size:16px;line-height:1;color:var(--caution)}
+#footAlert.in{opacity:1;transform:translateY(-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){#footAlert{transition:opacity .01s linear;transform:translateY(-50%)}}
 /* 비고 입력칸 1줄 */
 textarea#note{min-height:0;height:48px;padding:11px 15px;line-height:1.5;resize:none;overflow-y:auto}
 textarea#note::placeholder{font-size:14px;letter-spacing:-.02em}
@@ -504,8 +506,8 @@ textarea#note::placeholder{font-size:14px;letter-spacing:-.02em}
 #kwGuide .kwg-tail{margin:4px 0 0}
 /* 미리보기 수정 버튼 슬림 */
 .btn.ghost.preview-edit{flex:none;padding:4px 11px;font-size:11.5px;font-weight:700;line-height:1.3;min-height:0;border-radius:999px;box-shadow:0 1px 0 var(--line2)}
-/* 4단계 영역으로 스크롤 이동할 때 고정 헤더에 가리지 않게 */
-#missionCard,#chCard,#guideCard,#contactCard{scroll-margin-top:104px}
+/* 스크롤 이동할 때 고정 헤더에 가리지 않게 */
+#missionCard,#chCard,#guideCard,#freeCard,#contactCard{scroll-margin-top:104px}
 </style>
 <!--font:start-->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -750,7 +752,6 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 #prevBtn:hover{background:#F0EDF6}
 .btn.foot-save{border-radius:999px;border:1px solid #D9D5E3;background:#FFFFFF;color:#3A3348;font-weight:700;padding:12px 16px;box-shadow:none}
 .btn.foot-save:hover{background:#F0EDF6;border-color:#B8B2C6;color:#231340}
-.footer .foot-mid{flex:1}
 /* 5단계 C안 — 골드 포인트 제출 검토 버튼 (딥퍼플 '다음'과 색·대비 확 구분) */
 .btn.primary.submit-purple{background:#C9A35F;color:#231340;box-shadow:0 3px 0 #A6853F, 0 8px 20px rgba(201,163,95,.35)}
 .btn.primary.submit-purple:hover{background:#D2AE6C;box-shadow:0 4px 0 #A6853F, 0 10px 22px rgba(201,163,95,.4)}
@@ -860,7 +861,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 /* v27 — 임시저장 안내 · 제출 검토 미리보기 팝업 · 가이드 사진/문서 분리 */
 .hd-sub .save-note{margin:-8px 0 12px;font-size:11.5px;line-height:1.45;color:inherit;opacity:.78;letter-spacing:-.01em;word-break:keep-all}
 .menu-note{margin:4px 0 0;padding:8px 12px 6px;border-top:1px solid var(--line);font-size:11px;line-height:1.45;color:var(--mut);letter-spacing:-.01em;word-break:keep-all}
-#applyCard,#missionCard,#chCard,#guideCard,#contactCard{scroll-margin-top:104px}
+#applyCard,#missionCard,#chCard,#guideCard,#freeCard,#contactCard{scroll-margin-top:104px}
 #nextBtn.back-preview{font-size:12.5px;padding-left:10px;padding-right:10px;letter-spacing:-.02em}
 #nextBtn.back-preview:after{display:none}
 #submitModal #previewArea .preview-group:first-child{margin-top:2px}
@@ -1052,6 +1053,22 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="err" data-err="apply"></div>
 </div>
 </div>
+<div class="card" id="freeCard">
+<div class="hrow"><h2>무료 서비스 (선택)</h2><span class="toggle-ctl"><span class="toggle-state" id="freeToggleState">OFF</span><label class="switch"><input type="checkbox" id="freeToggle" aria-label="스마트스토어 알림받기 &amp; 찜하기 무료 서비스 사용"><i></i></label></span></div>
+<p class="desc">스마트스토어 알림받기와 찜하기 서비스를 무료로 함께 진행해보세요.<span class="sline">원하시는 경우에만 켜주세요. 비용은 별도로 차감되지 않아요.</span></p>
+<div class="toggle-row">
+<span class="tl">스마트스토어 알림받기 &amp; 찜하기<span class="fbadge">무료</span></span>
+</div>
+<div id="freeWrap" class="hidden">
+<label class="f">스마트스토어 알림받기 링크 (선택)</label>
+<p class="hint">스마트스토어 알림받기 링크를 넣어주세요.<span class="sline">스마트스토어 외에는 알림받기가 불가해요.</span></p>
+<input type="url" id="freeNotifyLink" placeholder="https:// (스마트스토어 외 알림받기 불가)">
+<label class="f">찜하기 제품 링크 (선택)</label>
+<p class="hint">찜하기를 진행할 제품 링크를 넣어주세요.<span class="sline">스마트스토어 외 타 채널도 가능해요.</span></p>
+<input type="url" id="freeWishLink" placeholder="https:// (스마트스토어 외 타 채널도 가능)">
+<div class="err" data-err="freeService"></div>
+</div>
+</div>
 <div class="card">
 <h2>비고</h2>
 <p class="desc">담당자에게 따로 전달하실 내용이 있으면 적어주세요. 비워두셔도 돼요.</p>
@@ -1156,11 +1173,9 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div id="printArea" class="print-only"></div>
 </div>
 
+<div id="footAlert" class="hidden" role="alert" aria-live="assertive"></div>
 <div class="footer" id="footer"><div class="in">
 <button type="button" class="btn hidden" id="prevBtn">이전</button>
-<div class="foot-mid">
-<span class="footmsg hidden" id="footMsg"></span>
-</div>
 <button type="button" class="btn primary" id="nextBtn">다음</button>
 </div></div>
 <script>
@@ -1230,7 +1245,7 @@ var NOTICE=[
 ];
 var KW_CAT_CUSTOM="기타 (직접 입력)";
 var KW_CATS=["여행","스타일 > 패션","스타일 > 뷰티","푸드","테크 > IT테크","테크 > 자동차","라이프 > 리빙","라이프 > 육아","라이프 > 생활건강","동물/펫",KW_CAT_CUSTOM];
-var S={step:1,channel:"",typeId:"",instaGrade:"",instaForm:"",options:{},kwCategory:"",kwCategoryCustom:"",apply:[],applyOn:false,
+var S={step:1,channel:"",typeId:"",instaGrade:"",instaForm:"",options:{},kwCategory:"",kwCategoryCustom:"",apply:[],applyOn:false,freeServiceOn:false,
  thumb:null,details:[],guide:null,guides:[],guideHas:"",guideLinks:[""],guideLinkOn:false,guideFileOn:false,submitting:false,submissionId:""};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -1255,9 +1270,13 @@ function kwUnion(tRaw,bRaw){var seen={},out=[];
  return out}
 function isUrl(s){return /^https?:\/\/.+/i.test(String(s||"").trim())}
 function people(){return parseInt(String($("people").value).replace(/[^0-9]/g,""),10)||0}
-function setFoot(msg,isWarn){var el=$("footMsg");if(!el)return;
- if(msg){el.textContent=msg;el.classList.toggle("alert",!!isWarn);el.classList.remove("hidden");}
- else{el.textContent="";el.classList.remove("alert");el.classList.add("hidden");}}
+/* 검증 실패 경고 — 하단 바 버튼 사이가 아니라 화면 중앙 플로팅 배너로 (2026-12-20 v27.18) */
+var FOOT_ALERT_TIMER=null;
+function setFoot(msg,isWarn){var el=$("footAlert");if(!el)return;
+ if(FOOT_ALERT_TIMER){clearTimeout(FOOT_ALERT_TIMER);FOOT_ALERT_TIMER=null}
+ if(msg){el.textContent=msg;el.classList.remove("hidden");void el.offsetWidth;el.classList.add("in");
+  if(isWarn)FOOT_ALERT_TIMER=setTimeout(function(){setFoot("")},3200);}
+ else{el.classList.remove("in");setTimeout(function(){if(el&&!el.classList.contains("in"))el.classList.add("hidden")},220);}}
 
 /* 진행바 — 내부 단계 키(n)는 1~5 그대로 두고, 화면에 보이는 번호(d)만 지금 보이는 단계 순서대로 01부터 매긴다.
    ⇒ 옵션·구매평 단계가 없는 유형(네이버 클립·유튜브 3형태·구매평 단독)은 01 유형 · 02 기본 정보 · 03 미션 · 04 제출 4단계 표시 (2026-12-19) */
@@ -1277,7 +1296,7 @@ function goStep(n){S.step=n;if(n===5)S.fromPreview=false;[1,2,3,4,5].forEach(fun
  $("nextBtn").classList.toggle("back-preview",n!==5&&S.fromPreview);
  $("nextBtn").classList.toggle("submit-purple",n===5);
  setFoot("");
- if(n===3)renderStep3(); if(n===4)renderStep4(); if(n===5){syncApplyToggle();renderApply();renderPreview()}
+ if(n===3)renderStep3(); if(n===4)renderStep4(); if(n===5){syncApplyToggle();renderApply();syncFreeCard();renderPreview()}
  renderProgress();window.scrollTo(0,0);saveDraft()}
 
 /* 1단계 */
@@ -1336,7 +1355,7 @@ function onTypeChange(){var t=T();$("err-type").classList.remove("show");
    +"</p>";
   $("condCard").innerHTML=h;$("condCard").classList.remove("hidden");
  }else $("condCard").classList.add("hidden");
- renderProgress();saveDraft()}
+ syncFreeCard();renderProgress();saveDraft()}
 
 /* 구매평 입력 */
 function purchaseFieldsHTML(){return '<div id="purchaseFields">'
@@ -1418,7 +1437,7 @@ function renderStep3(){var t=T(),c=$("step3Card");if(!t)return;
   var k=el.getAttribute("data-opt"),on=el.checked;
   saveInputs();S.options[k]=on;
   OPT_ANIM_FROM=OPT_TOTAL_LAST||0;
-  renderStep3();saveDraft()}});
+  renderStep3();syncFreeCard();saveDraft()}});
  Array.prototype.forEach.call(c.querySelectorAll("[data-kwcat]"),function(el){el.onclick=function(){
   saveInputs();S.kwCategory=el.getAttribute("data-kwcat");renderStep3();saveDraft()}});
  var cc=c.querySelector("#kwCategoryCustom");if(cc)cc.oninput=function(){S.kwCategoryCustom=this.value;saveInputs();saveDraft();showErr("kwCategoryCustom","");
@@ -1530,6 +1549,7 @@ function renderStep4(){var t=T();if(!t)return;
   c='';
  }
  $("channelArea").innerHTML=c;$("chCard").classList.toggle("hidden",S.typeId==="purchase-only");restoreInputs();if($("blogLinkRows"))renderBlogLinks();
+ syncChCardTitle();var pidEl=$("productId");if(pidEl)pidEl.addEventListener("input",syncChCardTitle);
  ["titleKw","bodyKw","hashtags"].forEach(function(id){var el=$(id);if(el)el.oninput=updateCounts});updateCounts()}
 function syncBlogLinks(){var h=$("blogLinks");if(!h)return;var arr=Array.prototype.map.call(document.querySelectorAll("[data-blink]"),function(el){return el.value});h.value=arr.map(function(x){return String(x||"").trim()}).filter(Boolean).join("\n")}
 function renderBlogLinks(arr){var box=$("blogLinkRows"),h=$("blogLinks");if(!box)return;
@@ -1558,6 +1578,15 @@ function updateCounts(){var g=$("kwTotal");
 function syncApplyToggle(){var cb=$("applyToggle");if(!cb)return;var on=!!S.applyOn;cb.checked=on;
  var st=$("applyToggleState");if(st){st.textContent=on?"ON":"OFF";st.classList.toggle("on",on)}
  var w=$("applyWrap");if(w)w.classList.toggle("hidden",!on)}
+/* 무료 서비스(스마트스토어 알림받기 & 찜하기) — 구매평 단독(typeId=purchase-only)과 구매평 결합 옵션 선택 시에는 제외 (2026-12-20 v27.18) */
+function isFreeServiceAllowed(){return !!T()&&S.typeId!=="purchase-only"&&!S.options.purchase}
+function syncFreeToggle(){var cb=$("freeToggle");if(!cb)return;var on=!!S.freeServiceOn;cb.checked=on;
+ var st=$("freeToggleState");if(st){st.textContent=on?"ON":"OFF";st.classList.toggle("on",on)}
+ var w=$("freeWrap");if(w)w.classList.toggle("hidden",!on)}
+function clearFreeService(){S.freeServiceOn=false;var a=$("freeNotifyLink"),b=$("freeWishLink");if(a)a.value="";if(b)b.value="";
+ if(savedInputs){delete savedInputs.freeNotifyLink;delete savedInputs.freeWishLink}}
+function syncFreeCard(){var c=$("freeCard");if(!c)return;var ok=isFreeServiceAllowed();
+ c.classList.toggle("hidden",!ok);if(!ok&&S.freeServiceOn)clearFreeService();syncFreeToggle()}
 function renderApply(){$("applyArea").innerHTML=S.apply.map(function(a,i){
  return '<div class="apply"><div style="display:flex;justify-content:space-between;align-items:center">'
   +'<span class="seg"><button type="button" data-kind="choice" data-i="'+i+'" class="'+(a.kind==="choice"?"sel":"")+'">선택형</button>'
@@ -1732,7 +1761,7 @@ function syncReplyDiff(focus){var rd=$("replyDiff"),w=$("replyWrap");if(!rd||!w)
  if(on&&focus)try{$("replyInfo").focus()}catch(e){}}
 function senderPayload(){var d=replyDiffOn();return{senderInfo:val("senderInfo"),replyDiff:d,replyInfo:d?val("replyInfo"):""}}
 /* 입력하는 즉시 빨간 에러·경고문을 지운다 (2026-12-18 도하님 피드백) */
-var ERR_FIELD_MAP={company:["company"],senderInfo:["senderInfo"],replyInfo:["replyInfo"],campaign:["campaign"],people:["people"],offer:["offer"],productLink:["productLink"],thumb:["thumbFile","thumbZip"],detail:["detailFiles","detailZip"],kwCategoryCustom:["kwCategoryCustom"],purchase:["buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],options:["kwWords","kwCategoryCustom","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],m1:["m1"],m2:["m2"],m3:["m3"],blogLinks:["blogLinks"],ytExamples:["ytExamples"],blogKw:["titleKw","bodyKw"],instaAccount:["instaAccount"],productId:["productId"],ytKw:["ytTitleKw","ytTags"],guideFile:["guideFile","guideImgFile"],agree:["agree"]};
+var ERR_FIELD_MAP={company:["company"],senderInfo:["senderInfo"],replyInfo:["replyInfo"],campaign:["campaign"],people:["people"],offer:["offer"],productLink:["productLink"],thumb:["thumbFile","thumbZip"],detail:["detailFiles","detailZip"],kwCategoryCustom:["kwCategoryCustom"],purchase:["buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],options:["kwWords","kwCategoryCustom","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],m1:["m1"],m2:["m2"],m3:["m3"],blogLinks:["blogLinks"],ytExamples:["ytExamples"],blogKw:["titleKw","bodyKw"],instaAccount:["instaAccount"],productId:["productId"],ytKw:["ytTitleKw","ytTags"],guideFile:["guideFile","guideImgFile"],freeService:["freeNotifyLink","freeWishLink"],agree:["agree"]};
 function errKeysFor(t){var ks=[];if(!t)return ks;
  if(t.id){Object.keys(ERR_FIELD_MAP).forEach(function(k){if(ERR_FIELD_MAP[k].indexOf(t.id)>=0)ks.push(k)})}
  if(t.getAttribute){if(t.hasAttribute("data-q")||t.hasAttribute("data-choices"))ks.push("apply");
@@ -1741,7 +1770,7 @@ function errKeysFor(t){var ks=[];if(!t)return ks;
 function bindLiveClear(){
  document.addEventListener("input",function(e){var ks=errKeysFor(e.target);if(!ks.length)return;
   ks.forEach(function(k){var el=document.querySelector('[data-err="'+k+'"]');if(el&&el.classList.contains("show"))showErr(k,"")});
-  var fm=$("footMsg");if(fm&&!fm.classList.contains("hidden")&&fm.classList.contains("alert"))setFoot("")});
+  var fm=$("footAlert");if(fm&&fm.classList.contains("in"))setFoot("")});
  document.addEventListener("change",function(e){var t=e.target;if(!t)return;
   if(t.id==="agree"&&t.checked)showErr("agree","");
   if(t.id==="thumbFile"||t.id==="thumbZip"){showErr("thumb","")}
@@ -1819,6 +1848,14 @@ function validate(step){var errs=[];
     else if(a.kind==="choice"&&splitList(a.choices).length<2)m5="신청옵션 "+(i+1)+"의 선택지를 2개 이상 입력해주세요."});
   }else S.apply=[];
   req(!m5,"apply",m5);
+  /* 무료 서비스 — 켠 경우 두 링크 중 하나 이상 필수, 입력된 링크는 http(s):// (2026-12-20 v27.18) */
+  if(isFreeServiceAllowed()&&S.freeServiceOn){
+   var fnl=val("freeNotifyLink"),fwl=val("freeWishLink"),mf="";
+   if(!fnl&&!fwl)mf="무료 서비스를 켜셨다면 스마트스토어 알림받기 링크나 찜하기 제품 링크 중 하나 이상 입력해주세요.";
+   else if(fnl&&!isUrl(fnl))mf="스마트스토어 알림받기 링크는 http(s):// 로 시작하는 주소여야 해요.";
+   else if(fwl&&!isUrl(fwl))mf="찜하기 제품 링크는 http(s):// 로 시작하는 주소여야 해요.";
+   req(!mf,"freeService",mf);
+  }else showErr("freeService","");
   /* 담당자 정보 — 마지막 제출 단계 (2026-12-19 추가 지시: 2단계 → 제출 단계로 이동) */
   var si=val("senderInfo");
   if(!si)req(false,"senderInfo","전달 주시는 분의 성함·연락처·이메일을 입력해주세요.");
@@ -1848,6 +1885,14 @@ function purchaseLines(){var c=purchaseCalc();
  return L}
 /* 제출 데이터용 제공내역 — 구매 링크는 productLink(구매 링크)로 따로 보내고 제공내역엔 항목·금액만 (2026-12-18) */
 function purchaseOfferLines(){return purchaseLines().slice(1)}
+/* 4단계 채널 항목 카드 · 제출 검토 팝업 카드 제목 — 채널에 맞게 (2026-12-20 v27.18)
+   인스타 '해시태그 · 계정태그' / 클립 '해시태그'(상품ID 있으면 '해시태그 · 상품ID') / 유튜브 '키워드 · 태그' / 블로그 '키워드' */
+function chCardTitle(){var t=T();if(!t)return"키워드";
+ if(t.ch==="인스타그램")return"해시태그 · 계정태그";
+ if(S.typeId==="clip")return val("productId")?"해시태그 · 상품ID":"해시태그";
+ if(t.ch==="유튜브")return"키워드 · 태그";
+ return"키워드"}
+function syncChCardTitle(){var c=$("chCard"),h=c&&c.querySelector("h2");if(h)h.textContent=chCardTitle()}
 function keywordSummary(){var t=T();if(!t)return"";
  if(S.options.keyword)return "키워드챌린지: "+kwCategoryName()+" / "+splitList(val("kwWords")).join(", ");
  if(t.ch==="블로그")return "제목키워드: "+splitList(val("titleKw")).join(", ")+" / 본문키워드: "+splitList(val("bodyKw")).join(", ");
@@ -1896,6 +1941,20 @@ function keywordBlocks(){var t=T();if(!t)return[];
   if(t.ch==="인스타그램")rows.push(["인스타그램 계정","@"+val("instaAccount").replace(/^@/,"")]);
   if(S.typeId==="clip"&&val("productId"))rows.push(["상품ID",val("productId")])}
  return rows.filter(function(r){return r[1]!==""})}
+/* 제출 검토 팝업 전용 키워드 행 — [해시태그]는 # 없이 쉼표로(협찬, a, B, C), 인스타 계정 라벨은 [계정태그] (2026-12-20 v27.18) */
+function keywordPreviewRows(){var t=T();if(!t)return[];
+ var rows=[];
+ if(S.options.keyword){rows.push({label:"키챌 카테고리",value:kwCategoryName()});
+  rows.push({label:"키워드챌린지 키워드",value:splitList(val("kwWords")).join(", ")})}
+ if(t.ch==="블로그"){rows.push({label:"제목키워드",value:splitList(val("titleKw")).join(", ")});
+  rows.push({label:"본문키워드",value:splitList(val("bodyKw")).join(", ")})}
+ else if(t.ch==="유튜브"){rows.push({label:"제목키워드",value:splitList(val("ytTitleKw")).join(", ")});
+  rows.push({label:"태그",value:splitList(val("ytTags")).join(", ")})}
+ else if(t.ch==="인스타그램"||S.typeId==="clip"){
+  rows.push({label:"해시태그",value:["협찬"].concat(hashList()).join(", ")});
+  if(t.ch==="인스타그램")rows.push({label:"계정태그",value:"@"+val("instaAccount").replace(/^@/,"")});
+  if(S.typeId==="clip"&&val("productId"))rows.push({label:"상품ID",value:val("productId")})}
+ return rows.filter(function(r){return r.value!==""})}
 /* 신청옵션 — 요약 문서·메일용 */
 function applyBlocks(){if(!S.applyOn)return[];syncApply();return S.apply.filter(function(a){return String(a.q||"").trim()}).map(function(a,i){
  return{no:i+1,kind:a.kind==="choice"?"선택형":"텍스트형",q:String(a.q||"").trim(),
@@ -1935,11 +1994,14 @@ function buildSummary(){var t=T();if(!t)return"";syncApply();
  if(!S.apply.length)L.push("   없음");
  S.apply.forEach(function(a,i){L.push("   "+(i+1)+". ["+(a.kind==="choice"?"선택형":"텍스트형")+"] "+a.q);
   if(a.kind==="choice")splitList(a.choices).forEach(function(x){L.push("      - "+x)})});
- var gls=guideLinksClean();
- if(gls.length||S.guides.length){L.push("11. 리뷰어 전달용 추가자료");
+ var gls=guideLinksClean(),seq=11;
+ if(isFreeServiceAllowed()&&S.freeServiceOn){L.push(seq+". 무료 서비스: 스마트스토어 알림받기 & 찜하기");seq++;
+  if(val("freeNotifyLink"))L.push("   알림받기 링크: "+val("freeNotifyLink"));
+  if(val("freeWishLink"))L.push("   찜하기 제품 링크: "+val("freeWishLink"));}
+ if(gls.length||S.guides.length){L.push(seq+". 리뷰어 전달용 추가자료");seq++;
   gls.forEach(function(u,i){L.push("   "+(gls.length>1?"링크 "+(i+1):"링크")+": "+u)});
   S.guides.forEach(function(g,i){L.push("   파일"+(S.guides.length>1?" "+(i+1):"")+": "+g.name+" (첨부 파일 확인)")})}
- L.push("12. 비고");
+ L.push(seq+". 비고");
  if(val("note"))val("note").split("\n").forEach(function(x){L.push("   "+x)});else L.push("   없음");
  return L.join("\n")}
 function collect(){var t=T();syncApply();saveInputs();
@@ -1953,12 +2015,13 @@ function collect(){var t=T();syncApply();saveInputs();
   hasOptions:hasAddOptions(),minGuarantee:t.guarantee.join(" · "),
   keyword:keywordSummary(),note:val("note"),guideLink:guideLinksClean().join("\n"),guideLinks:guideLinksClean(),guideHas:S.guideHas,
   missions:missionBlocks(),keywords:keywordBlocks(),apply:applyBlocks(),
+  freeServiceOn:(isFreeServiceAllowed()&&!!S.freeServiceOn),freeNotifyLink:(isFreeServiceAllowed()&&S.freeServiceOn)?val("freeNotifyLink"):"",freeWishLink:(isFreeServiceAllowed()&&S.freeServiceOn)?val("freeWishLink"):"",
   summary:buildSummary()}}
 
 /* 임시저장 (파일 제외) */
 var INPUT_IDS=["company","senderInfo","replyInfo","campaign","people","offer","productLink","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip",
  "kwWords","kwCategoryCustom","m1","m2","m3","blogLinks","ytExamples","titleKw","bodyKw","hashtags","instaAccount","productId",
- "ytTitleKw","ytTags","guideLink","note"];
+ "ytTitleKw","ytTags","guideLink","note","freeNotifyLink","freeWishLink"];
 var savedInputs={};
 function saveInputs(){INPUT_IDS.forEach(function(id){var el=$(id);if(el)savedInputs[id]=el.value})}
 function restoreInputs(){INPUT_IDS.forEach(function(id){var el=$(id);
@@ -1970,7 +2033,7 @@ function saveDraft(){if(AUTO_SAVE_PAUSED)return;try{localStorage.setItem(lsKey_(
 function draftState(){saveInputs();syncApply();
  return{channel:S.channel,typeId:S.typeId,instaGrade:S.instaGrade,instaForm:S.instaForm,
   options:S.options,kwCategory:S.kwCategory,kwCategoryCustom:S.kwCategoryCustom,
-  applyOn:S.applyOn,apply:S.apply,inputs:savedInputs,replyDiff:replyDiffOn(),guideHas:S.guideHas,guideLinks:(S.guideLinks||[]).slice(),guideLinkOn:S.guideLinkOn,guideFileOn:S.guideFileOn}}
+  freeServiceOn:S.freeServiceOn,applyOn:S.applyOn,apply:S.apply,inputs:savedInputs,replyDiff:replyDiffOn(),guideHas:S.guideHas,guideLinks:(S.guideLinks||[]).slice(),guideLinkOn:S.guideLinkOn,guideFileOn:S.guideFileOn}}
 /* 저장된 상태를 S·savedInputs에 반영 (화면은 호출한 쪽에서 다시 그린다) */
 function readDraft(d){S.channel=d.channel||"";S.typeId=TYPES[d.typeId]?d.typeId:"";
  S.instaGrade=d.instaGrade||"";S.instaForm=d.instaForm||"";
@@ -1978,6 +2041,7 @@ function readDraft(d){S.channel=d.channel||"";S.typeId=TYPES[d.typeId]?d.typeId:
  if(S.kwCategory&&KW_CATS.indexOf(S.kwCategory)<0)S.kwCategory="";
  S.apply=Array.isArray(d.apply)?d.apply.filter(function(a){return a&&String(a.q||"").trim()}):[];
  S.applyOn=d.applyOn!=null?!!d.applyOn:(S.apply.length>0);
+ S.freeServiceOn=!!d.freeServiceOn;
  savedInputs=d.inputs||{};
  /* 구버전 블로그 미션(어필 포인트 m2 + 텍스트 미션 m3) → 통합 '어필 · 텍스트 미션'으로 이어받기 (2026-12-19) */
  if(TYPES[S.typeId]&&TYPES[S.typeId].ch==="블로그"&&savedInputs.m3!=null){
@@ -2005,7 +2069,7 @@ function loadDraft(){var d=getSavedDraft();if(!d)return false;readDraft(d);retur
 function rerenderForm(){renderChannels();renderSub();restoreInputs();restoreReplyDiff();onTypeChange();
  if(savedInputs.people!==undefined&&$("people"))$("people").value=savedInputs.people;
  var c=$("campaign");if(c)c.dispatchEvent(new Event("input"));
- syncGuideMode();bindGuide();syncApplyToggle();renderProgress()}
+ syncGuideMode();bindGuide();syncApplyToggle();syncFreeCard();renderProgress()}
 /* 제출한 초안 파일 불러오기 — 1~5단계 입력값을 그대로 복원 */
 function applyDraftData(d){readDraft(d);rerenderForm();
  var f=d.files||{},need=[];
@@ -2061,8 +2125,9 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
  /* 4단계 — 미션 · 키워드 · 추가 전달자료를 각각 독립된 미리보기 카드로 분리 (수정 버튼은 4단계 해당 영역으로 스크롤) */
  var mission=missionBlocks().map(function(b){return "["+b.name+"]\n"+b.text}).join("\n\n");
  groups.push({step:4,sec:"missionCard",title:"미션",body:mission||"(미입력)"});
- var kw=keywordBlocks().map(function(r){return "["+r[0]+"]\n"+r[1]}).join("\n\n");
- if(S.typeId!=="purchase-only")groups.push({step:4,sec:"chCard",title:"키워드",body:kw||"없음"});
+ var kwRows=keywordPreviewRows(),kw=kwRows.map(function(r){return "["+r.label+"]\n"+r.value}).join("\n\n");
+ var kwHtml=kwRows.map(function(r){return "<b>["+esc(r.label)+"]</b>\n"+esc(r.value)}).join("\n\n");
+ if(S.typeId!=="purchase-only")groups.push({step:4,sec:"chCard",title:chCardTitle(),body:kw||"없음",html:kwHtml||"없음"});
  /* 추가 전달자료 — [링크] 1. ... / [파일] 1. ... (둘 다 있으면 빈 줄로 구분, 없으면 없음) */
  var gls=guideLinksClean(),gdBlocks=[];
  if(gls.length)gdBlocks.push("[링크]\n"+gls.map(function(u,i){return (i+1)+". "+u}).join("\n"));
@@ -2072,12 +2137,16 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
  var apply=applyBlocks().map(function(a){return a.no+". ["+a.kind+"] "+a.q+(a.choices.length?"\n   - "+a.choices.join("\n   - "):"")}).join("\n");
  var noteVal=val("note");
  groups.push({scroll:"applyCard",title:noteVal?"신청옵션·비고":"신청옵션",body:noteVal?["• 신청옵션: "+(apply||"없음"),"• 비고: "+noteVal].join("\n"):(apply||"없음")});
+ if(isFreeServiceAllowed()&&S.freeServiceOn){var fL=["• 스마트스토어 알림받기 & 찜하기 (무료)"];
+  if(val("freeNotifyLink"))fL.push("• 알림받기 링크: "+val("freeNotifyLink"));
+  if(val("freeWishLink"))fL.push("• 찜하기 제품 링크: "+val("freeWishLink"));
+  groups.push({scroll:"freeCard",title:"무료 서비스",body:fL.join("\n")})}
  groups.push({scroll:"contactCard",title:"담당자 정보",body:["• 전달 주시는 분: "+(senderInfoVal()||"-"),"• 회신드릴 곳: "+(replyInfoVal()||"-")].join("\n")});
  box.innerHTML=groups.map(function(g){
   var btn=g.scroll?'<button type="button" class="btn ghost preview-edit" data-scrollto="'+g.scroll+'">수정</button>'
    :(g.sec?'<button type="button" class="btn ghost preview-edit" data-gostep="'+g.step+'" data-gosec="'+g.sec+'">수정</button>'
    :'<button type="button" class="btn ghost preview-edit" data-gostep="'+g.step+'">수정</button>');
-  return '<div class="preview-group"><div class="preview-head"><b>'+esc(g.title)+'</b>'+btn+'</div><div class="preview-body">'+esc(g.body)+'</div></div>'}).join("");
+  return '<div class="preview-group"><div class="preview-head"><b>'+esc(g.title)+'</b>'+btn+'</div><div class="preview-body">'+(g.html!=null?g.html:esc(g.body))+'</div></div>'}).join("");
  Array.prototype.forEach.call(box.querySelectorAll("[data-gostep]"),function(el){el.onclick=function(){
   var n=parseInt(el.getAttribute("data-gostep"),10),sec=el.getAttribute("data-gosec");if(n<5)S.fromPreview=true;closeSubmitModal();goStep(n);
   if(sec){setTimeout(function(){var tgt=$(sec);if(tgt)try{tgt.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){tgt.scrollIntoView()}},80)}}});
@@ -2254,7 +2323,7 @@ function init(){
  $("preNotice").innerHTML=NOTICE.map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
  var hasDraft=!!getSavedDraft();
  if(hasDraft)AUTO_SAVE_PAUSED=true;
- bindHeaderSticky();restoreInputs();renderChannels();renderSub();onTypeChange();bindFiles();bindGuide();syncGuideMode();syncApplyToggle();
+ bindHeaderSticky();restoreInputs();renderChannels();renderSub();onTypeChange();bindFiles();bindGuide();syncGuideMode();syncApplyToggle();syncFreeCard();
  if(savedInputs.people)$("people").value=savedInputs.people;
  var campWarned=false;
  $("campaign").oninput=function(){if(this.value.length>40)this.value=this.value.slice(0,40);var n=this.value.trim().length,c=$("campCount"),w=$("campWarn");
@@ -2269,6 +2338,7 @@ function init(){
  $("addApply").onclick=function(){syncApply();if(S.apply.length>=10)return;
   S.apply.push({kind:"choice",q:"",choices:""});renderApply();saveDraft()};
  $("applyToggle").onchange=function(){S.applyOn=this.checked;if(!this.checked)S.apply=[];syncApplyToggle();renderApply();showErr("apply","");saveDraft();if(S.step===5)renderPreview()};
+ $("freeToggle").onchange=function(){S.freeServiceOn=this.checked;if(!this.checked){var a=$("freeNotifyLink"),b=$("freeWishLink");if(a)a.value="";if(b)b.value="";}syncFreeToggle();showErr("freeService","");saveDraft();if(S.step===5)renderPreview()};
  $("prevBtn").onclick=function(){var prev=S.step-1;if(prev===3&&!hasStep3())prev=2;goStep(Math.max(1,prev))};
  $("nextBtn").onclick=function(){if(S.submitting)return;
   var errs=validate(S.step);
