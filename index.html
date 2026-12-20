@@ -433,8 +433,6 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
   padding:11px 16px calc(11px + env(safe-area-inset-bottom));
 }
 .footer .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
-/* 모바일 웨일 브라우저 우측 하단 '맨 위로(↑)' 플로팅 버튼과 하단 버튼이 겹치지 않게 오른쪽 안전 여백 확보 (2026-12-20 v26) */
-@media(max-width:640px){html.ua-whale .footer{padding-right:calc(92px + env(safe-area-inset-right))}}
 .btn{
   border:0;border-radius:12px;padding:13px 20px;font:inherit;font-size:15px;font-weight:700;
   cursor:pointer;background:var(--sub);color:var(--ink);letter-spacing:-.01em;
@@ -854,6 +852,16 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 .qcard{border-color:rgba(201,163,95,.40)}
 
 </style>
+<style id="v27">
+/* v27 — 임시저장 안내 · 제출 검토 미리보기 팝업 · 가이드 사진/문서 분리 */
+.hd-sub .save-note{margin:-8px 0 12px;font-size:11.5px;line-height:1.45;color:inherit;opacity:.78;letter-spacing:-.01em;word-break:keep-all}
+.menu-note{margin:4px 0 0;padding:8px 12px 6px;border-top:1px solid var(--line);font-size:11px;line-height:1.45;color:var(--mut);letter-spacing:-.01em;word-break:keep-all}
+#applyCard,#missionCard,#chCard,#guideCard,#contactCard{scroll-margin-top:104px}
+#nextBtn.back-preview{font-size:12.5px;padding-left:10px;padding-right:10px;letter-spacing:-.02em}
+#nextBtn.back-preview:after{display:none}
+#submitModal #previewArea .preview-group:first-child{margin-top:2px}
+@media(max-width:360px){#nextBtn.back-preview{font-size:12px;padding-left:8px;padding-right:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -872,6 +880,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <button type="button" class="menu-item" id="importDraftBtn">재사용 파일 불러오기</button>
 <button type="button" class="menu-item" id="loadTempBtn">임시저장 불러오기</button>
 <button type="button" class="menu-item" id="menuSaveBtn">임시저장</button>
+<div class="menu-note">작성 내용만 임시저장돼요. 첨부파일은 불러온 뒤 다시 선택해 주세요.</div>
 </div>
 </div>
 </div>
@@ -879,6 +888,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </header>
 <div class="hd-sub">
 <p class="desc">양식을 제출해주시면 순차적으로 기획이 시작되며, 기획 완료 후 최소 2~3영업일 뒤부터 모집이 시작됩니다.</p>
+<p class="save-note">작성 내용만 임시저장돼요. 첨부파일은 불러온 뒤 다시 선택해 주세요.</p>
 <div class="progress" id="progress"></div>
 </div>
 
@@ -1003,10 +1013,12 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 <div class="garea hidden" id="guideFileWrap">
 <div class="gh"><b>파일로 전달</b><button type="button" class="qx" data-gclose="file" aria-label="파일로 전달 닫기">×</button></div>
-<p class="hint">이미지·PDF·PPT·DOCX·XLSX·HWP·ZIP 등 파일로 전달할 경우 이 곳에 첨부해주세요. 여러 개 추가할 수 있어요.</p>
+<p class="hint">사진은 <b>사진(앨범)에서 추가</b>, 문서는 <b>문서·ZIP 파일 선택</b>으로 나눠 첨부해주세요. 여러 개 추가할 수 있어요.</p>
 <div class="filebox">
-<input type="file" id="guideFile" class="file-input" accept=".jpg,.jpeg,.png,.gif,.pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.hwp,.hwpx,.zip" multiple>
-<label class="file-drop" for="guideFile"><span class="fico">📎</span><b>가이드 파일 선택</b><span>이미지 · PDF · PPT · DOCX · XLSX · HWP · ZIP / 여러 개 추가 가능</span></label>
+<input type="file" id="guideImgFile" class="file-input" accept="image/*" multiple>
+<label class="file-drop" for="guideImgFile"><span class="fico">📷</span><b>사진(앨범)에서 추가</b><span>JPG · JPEG · PNG · GIF / 여러 장 선택 가능</span></label>
+<label class="zip-link" for="guideFile">문서·ZIP 파일 선택</label>
+<input type="file" id="guideFile" class="file-input" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.hwp,.hwpx,.zip" multiple>
 <div class="file-chips hidden" id="guideChip"></div>
 <div class="preview" id="guidePrev"></div></div>
 <div class="err" data-err="guideFile"></div>
@@ -1017,7 +1029,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 
 <!-- 5단계 -->
 <section id="step5" class="hidden">
-<div class="card">
+<div class="card" id="applyCard">
 <div class="hrow"><h2>신청옵션 (선택)</h2><span class="toggle-ctl"><span class="toggle-state" id="applyToggleState">OFF</span><label class="switch"><input type="checkbox" id="applyToggle" aria-label="신청옵션 사용"><i></i></label></span></div>
 <p class="desc">리뷰어 신청 단계에서 받을 옵션이 있다면 적어주세요. 예) 컬러·사이즈 선택, 자녀 연령대, 신청 사유 등</p>
 <div id="applyWrap" class="hidden">
@@ -1030,12 +1042,6 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <h2>비고</h2>
 <p class="desc">담당자에게 따로 전달하실 내용이 있으면 적어주세요. 비워두셔도 돼요.</p>
 <textarea id="note" rows="1" placeholder="전달하실 내용이 있다면 자유롭게 적어주세요."></textarea>
-</div>
-<div class="card">
-<h2>미리보기</h2>
-<p class="desc">제출 전에 입력 내용을 확인해주세요. 수정이 필요한 부분은 각 항목의 수정 버튼을 눌러 고칠 수 있어요.</p>
-<div id="previewArea"></div>
-<p class="hint">알림톡·안내메일 추가 수신이 필요하시면 담당자에게 메일로 별도 요청 부탁드립니다.</p>
 </div>
 <div class="card" id="contactCard">
 <h2>담당자 정보</h2>
@@ -1054,8 +1060,6 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 <div class="card">
 <h2>제출 전 확인</h2>
-<button type="button" class="btn ghost" id="toggleSummary">작성 내용 요약 보기</button>
-<pre class="summary hidden" id="summaryBox"></pre>
 <h3>전체 평균 일정</h3>
 <div class="info">
 <p style="margin:0;font-weight:700">기획 2~3영업일 → 모집 약 5~7일 → 선정 1일 → 발표 1일 → 제품 발송 및 콘텐츠 등록 7~14일</p>
@@ -1064,17 +1068,17 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 <h3>사전 안내</h3>
 <div class="info"><ul id="preNotice"></ul></div>
-<p class="hint">하단 <b>제출 검토</b> 버튼을 누르면 사전 안내를 한 번 더 확인한 뒤 최종 제출할 수 있어요.</p>
+<p class="hint">하단 <b>제출 검토</b> 버튼을 누르면 작성한 핵심 항목을 한 번 더 확인한 뒤 최종 제출할 수 있어요.</p>
 <div class="err" data-err="submit"></div>
 </div>
 </section>
 
-<!-- 5단계 C안 — 사전 안내 확인 팝업 -->
+<!-- 5단계 — 제출 검토: 핵심 항목 미리보기 팝업 -->
 <div class="modal-bg sheet hidden" id="submitModal">
-<div class="modal sheet" role="dialog" aria-modal="true" aria-label="캠페인 진행 사전 안내">
-<div class="modal-head"><h3>캠페인 진행 사전 안내</h3><button type="button" class="qx" id="submitModalClose" aria-label="닫기">×</button></div>
+<div class="modal sheet" role="dialog" aria-modal="true" aria-label="제출 검토">
+<div class="modal-head"><h3>제출 검토</h3><button type="button" class="qx" id="submitModalClose" aria-label="닫기">×</button></div>
 <p class="desc" style="margin:0 0 10px">오픈 후 수정이 불가하니 마지막으로 확인해주세요.</p>
-<div class="info"><ul id="preNotice2"></ul></div>
+<div id="previewArea"></div>
 <label class="agree-row">
 <input type="checkbox" id="agree">
 <span class="t"><b>사전 안내를 확인했고, 위 내용으로 캠페인 진행을 요청합니다.</b>
@@ -1160,7 +1164,6 @@ function execUrl_(){if(CUSTOM_DEPLOY_ID)return"https://script.google.com/macros/
  var m=String(location.href||"").match(/script\.google\.com\/macros\/s\/([A-Za-z0-9_\-]+)/);
  if(m)return"https://script.google.com/macros/s/"+m[1]+"/exec";
  return DEFAULT_EXEC_URL}
-try{if(/Whale/i.test(navigator.userAgent||""))document.documentElement.classList.add("ua-whale")}catch(e){}
 var OPTIONS={
  review:{name:"원고검수",price:50000,desc:"콘텐츠가 올라가기 전에 먼저 검수 및 확인하고 수정이 필요한 부분이 있다면 직접 요청할 수 있는 옵션이에요.<span class=\"sline\">다만, 미션에 없었던 내용에 대해서는 수정이 불가해요!</span><span class=\"sline\">원고검수 진행 시 일정은 10~14일 추가될 수 있어요.</span><span class=\"sline\">(정확한 일정 및 프로세스는 담당자에게 문의주세요!)</span>"},
  keyword:{name:"키워드챌린지",price:50000,desc:"네이버 공식 인플루언서만 참여하는 키워드 검색 순위 경쟁이에요."},
@@ -1253,7 +1256,8 @@ function renderProgress(){$("progress").innerHTML=steps().map(function(s){
 function goStep(n){S.step=n;if(n===5)S.fromPreview=false;[1,2,3,4,5].forEach(function(i){$("step"+i).classList.toggle("hidden",i!==n)});
  $("done").classList.add("hidden");$("footer").classList.remove("hidden");
  $("prevBtn").classList.toggle("hidden",n===1);
- $("nextBtn").textContent=n===5?(S.submitting?"제출 중…":"제출 검토"):(S.fromPreview?"수정 완료 · 돌아가기":"다음");
+ $("nextBtn").textContent=n===5?(S.submitting?"제출 중…":"제출 검토"):(S.fromPreview?"수정 완료 · 제출 검토로 돌아가기":"다음");
+ $("nextBtn").classList.toggle("back-preview",n!==5&&S.fromPreview);
  $("nextBtn").classList.toggle("submit-purple",n===5);
  setFoot("");
  if(n===3)renderStep3(); if(n===4)renderStep4(); if(n===5){syncApplyToggle();renderApply();renderPreview()}
@@ -1630,10 +1634,10 @@ function bindFiles(){
   var e=checkSize(f);if(e){showErr("detail",e);this.value="";detailClearAll();return}
   if($("detailFiles"))$("detailFiles").value="";
   S.details=[fileInfo(f)];showErr("detail","");setChips("detailChip",S.details);previewInto($("detailPrev"),[])};
- $("guideFile").onchange=function(){var input=this,files=Array.prototype.slice.call(input.files||[]);input.value="";
-  if(!files.length)return;
-  var bad=files.filter(function(f){return !/\.(jpg|jpeg|png|gif|pdf|ppt|pptx|doc|docx|xls|xlsx|hwp|hwpx|zip)$/i.test(f.name)})[0];
-  if(bad){showErr("guideFile","가이드 파일은 이미지(JPG·PNG·GIF)·PDF·PPT·DOCX·XLSX·HWP·ZIP 파일만 첨부할 수 있어요.");return}
+ function addGuideFiles(fileList,source){var files=Array.prototype.slice.call(fileList||[]);if(!files.length)return;
+  var isImg=source==="img";
+  var bad=files.filter(function(f){return isImg?!/\.(jpg|jpeg|png|gif)$/i.test(f.name):!/\.(pdf|ppt|pptx|doc|docx|xls|xlsx|hwp|hwpx|zip)$/i.test(f.name)})[0];
+  if(bad){showErr("guideFile",isImg?"사진은 JPG·JPEG·PNG·GIF 이미지만 첨부할 수 있어요.":"문서·ZIP 파일은 PDF·PPT·DOCX·XLSX·HWP·ZIP 파일만 첨부할 수 있어요.");return}
   var big=files.map(checkSize).filter(Boolean)[0];
   if(big){showErr("guideFile",big);return}
   var seen={};S.guides.forEach(function(g){seen[g.name+"|"+g.size]=1});
@@ -1641,7 +1645,9 @@ function bindFiles(){
   var merged=S.guides.concat(fresh.map(fileInfo));
   var tot=merged.reduce(function(a,f){return a+f.size},0);
   if(tot>MAX_TOTAL){showErr("guideFile","첨부 파일 합계가 한도(35MB)를 넘어요. 용량 초과 시 구글 드라이브 링크로 전달하시거나 담당자 메일로 전달해주세요.");return}
-  S.guides=merged;showErr("guideFile","");setChips("guideChip",S.guides)}}
+  S.guides=merged;showErr("guideFile","");setChips("guideChip",S.guides)}
+ $("guideImgFile").onchange=function(){var input=this;addGuideFiles(input.files,"img");input.value=""};
+ $("guideFile").onchange=function(){var input=this;addGuideFiles(input.files,"doc");input.value=""}}
 
 /* 4단계 리뷰어 전달용 추가자료 — 없음/있음 먼저 선택 → 있음일 때 링크(복수)·파일(복수) 첨부 */
 function guideLinksClean(){return (S.guideLinks||[]).map(function(x){return String(x||"").trim()}).filter(Boolean)}
@@ -1665,12 +1671,12 @@ function syncGuideMode(){var cb=$("guideToggle");if(!cb)return;
 function setGuideHas(k){
  S.guideHas=k;
  if(k!=="yes"){S.guideLinkOn=false;S.guideFileOn=false;S.guideLinks=[""];S.guides=[];
-  if($("guideFile"))$("guideFile").value="";setChips("guideChip",[]);previewInto($("guidePrev"),[]);showErr("guideLink","");showErr("guideFile","")}
+  if($("guideFile"))$("guideFile").value="";if($("guideImgFile"))$("guideImgFile").value="";setChips("guideChip",[]);previewInto($("guidePrev"),[]);showErr("guideLink","");showErr("guideFile","")}
  syncGuideMode();saveDraft()}
 function setGuideMode(k,on){if(k==="link"){S.guideLinkOn=!!on;
   if(!on){S.guideLinks=[""];showErr("guideLink","")}}
  else{S.guideFileOn=!!on;
-  if(!on){$("guideFile").value="";S.guides=[];previewInto($("guidePrev"),[]);setChips("guideChip",[]);showErr("guideFile","")}}
+  if(!on){if($("guideFile"))$("guideFile").value="";if($("guideImgFile"))$("guideImgFile").value="";S.guides=[];previewInto($("guidePrev"),[]);setChips("guideChip",[]);showErr("guideFile","")}}
  syncGuideMode();saveDraft()}
 function bindGuide(){
  var gt=$("guideToggle");if(gt)gt.onchange=function(){setGuideHas(this.checked?"yes":"no")};
@@ -1698,7 +1704,7 @@ function syncReplyDiff(focus){var rd=$("replyDiff"),w=$("replyWrap");if(!rd||!w)
  if(on&&focus)try{$("replyInfo").focus()}catch(e){}}
 function senderPayload(){var d=replyDiffOn();return{senderInfo:val("senderInfo"),replyDiff:d,replyInfo:d?val("replyInfo"):""}}
 /* 입력하는 즉시 빨간 에러·경고문을 지운다 (2026-12-18 도하님 피드백) */
-var ERR_FIELD_MAP={company:["company"],senderInfo:["senderInfo"],replyInfo:["replyInfo"],campaign:["campaign"],people:["people"],offer:["offer"],productLink:["productLink"],thumb:["thumbFile","thumbZip"],detail:["detailFiles","detailZip"],kwCategoryCustom:["kwCategoryCustom"],purchase:["buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],options:["kwWords","kwCategoryCustom","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],m1:["m1"],m2:["m2"],m3:["m3"],blogLinks:["blogLinks"],ytExamples:["ytExamples"],blogKw:["titleKw","bodyKw"],instaAccount:["instaAccount"],productId:["productId"],ytKw:["ytTitleKw","ytTags"],guideFile:["guideFile"],agree:["agree"]};
+var ERR_FIELD_MAP={company:["company"],senderInfo:["senderInfo"],replyInfo:["replyInfo"],campaign:["campaign"],people:["people"],offer:["offer"],productLink:["productLink"],thumb:["thumbFile","thumbZip"],detail:["detailFiles","detailZip"],kwCategoryCustom:["kwCategoryCustom"],purchase:["buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],options:["kwWords","kwCategoryCustom","buyLink","buyItem","buyOption","buyQty","buyPrice","buyShip"],m1:["m1"],m2:["m2"],m3:["m3"],blogLinks:["blogLinks"],ytExamples:["ytExamples"],blogKw:["titleKw","bodyKw"],instaAccount:["instaAccount"],productId:["productId"],ytKw:["ytTitleKw","ytTags"],guideFile:["guideFile","guideImgFile"],agree:["agree"]};
 function errKeysFor(t){var ks=[];if(!t)return ks;
  if(t.id){Object.keys(ERR_FIELD_MAP).forEach(function(k){if(ERR_FIELD_MAP[k].indexOf(t.id)>=0)ks.push(k)})}
  if(t.getAttribute){if(t.hasAttribute("data-q")||t.hasAttribute("data-choices"))ks.push("apply");
@@ -1712,7 +1718,7 @@ function bindLiveClear(){
   if(t.id==="agree"&&t.checked)showErr("agree","");
   if(t.id==="thumbFile"||t.id==="thumbZip"){showErr("thumb","")}
   if(t.id==="detailFiles"||t.id==="detailZip"){showErr("detail","")}
-  if(t.id==="guideFile"){showErr("guideFile","")}});
+  if(t.id==="guideFile"||t.id==="guideImgFile"){showErr("guideFile","")}});
 }
 function validate(step){var errs=[];
  function req(cond,key,msg){if(!cond){errs.push(msg);showErr(key,msg)}else showErr(key,"")}
@@ -2010,13 +2016,13 @@ function exportDraft(){var d=draftState();
  catch(e){toast("초안 파일을 만들지 못했어요. 다시 시도해주세요.")}}
 /* 토스트 — 화면 아래에 작게 떠올랐다가 사라지는 알림 */
 var toastHost=null;
-function toast(msg){if(!msg)return;
+function toast(msg,ms){if(!msg)return;
  if(!toastHost||!toastHost.parentNode){toastHost=document.createElement("div");toastHost.id="toastHost";document.body.appendChild(toastHost)}
  while(toastHost.firstChild)toastHost.removeChild(toastHost.firstChild);   // 한 번에 하나만 — 알림이 쌓이지 않게
  var el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");
  el.textContent=msg;toastHost.appendChild(el);
  setTimeout(function(){el.classList.add("in")},10);
- setTimeout(function(){el.classList.remove("in");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},240)},2800)}
+ setTimeout(function(){el.classList.remove("in");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},240)},ms||2800)}
 
 /* 최종 제출 전 미리보기 — 단계별 요약 + 수정 버튼 (2026-12-20 v26: 미션·키워드·추가자료 독립 카드) */
 function circledNo(i){return String.fromCharCode(0x2460+i)}
@@ -2030,12 +2036,15 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
  groups.push({step:4,sec:"missionCard",title:"미션",body:mission||"(미입력)"});
  var kw=keywordBlocks().map(function(r){return "["+r[0]+"]\n"+r[1]}).join("\n\n");
  if(S.typeId!=="purchase-only")groups.push({step:4,sec:"chCard",title:"키워드",body:kw||"없음"});
- var gls=guideLinksClean(),gd=gls.map(function(u,i){return (gls.length>1?"추가자료 링크 "+(i+1):"추가자료 링크")+": "+u}).concat(S.guides.map(function(g,i){return (S.guides.length>1?"추가자료 파일 "+(i+1):"추가자료 파일")+": "+g.name})).map(function(x,i){return circledNo(i)+" "+x});
- if(S.guideHas==="yes")groups.push({step:4,sec:"guideCard",title:"추가 전달자료",body:gd.join("\n")||"없음"});
+ /* 추가 전달자료 — [링크] 1. ... / [파일] 1. ... (둘 다 있으면 빈 줄로 구분, 없으면 없음) */
+ var gls=guideLinksClean(),gdBlocks=[];
+ if(gls.length)gdBlocks.push("[링크]\n"+gls.map(function(u,i){return (i+1)+". "+u}).join("\n"));
+ if(S.guides.length)gdBlocks.push("[파일]\n"+S.guides.map(function(g,i){return (i+1)+". "+g.name}).join("\n"));
+ var gd=gdBlocks.join("\n\n");
+ if(S.guideHas==="yes")groups.push({step:4,sec:"guideCard",title:"추가 전달자료",body:gd||"없음"});
  var apply=applyBlocks().map(function(a){return a.no+". ["+a.kind+"] "+a.q+(a.choices.length?"\n   - "+a.choices.join("\n   - "):"")}).join("\n");
  var noteVal=val("note");
- groups.push({step:5,title:noteVal?"신청옵션·비고":"신청옵션",body:noteVal?["• 신청옵션: "+(apply||"없음"),"• 비고: "+noteVal].join("\n"):(apply||"없음")});
- /* 담당자 정보 — 마지막 제출 단계의 담당자 카드와 같은 화면이라 수정 버튼은 그 카드로 스크롤 (2026-12-19) */
+ groups.push({scroll:"applyCard",title:noteVal?"신청옵션·비고":"신청옵션",body:noteVal?["• 신청옵션: "+(apply||"없음"),"• 비고: "+noteVal].join("\n"):(apply||"없음")});
  groups.push({scroll:"contactCard",title:"담당자 정보",body:["• 전달 주시는 분: "+(senderInfoVal()||"-"),"• 회신드릴 곳: "+(replyInfoVal()||"-")].join("\n")});
  box.innerHTML=groups.map(function(g){
   var btn=g.scroll?'<button type="button" class="btn ghost preview-edit" data-scrollto="'+g.scroll+'">수정</button>'
@@ -2043,9 +2052,11 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
    :'<button type="button" class="btn ghost preview-edit" data-gostep="'+g.step+'">수정</button>');
   return '<div class="preview-group"><div class="preview-head"><b>'+esc(g.title)+'</b>'+btn+'</div><div class="preview-body">'+esc(g.body)+'</div></div>'}).join("");
  Array.prototype.forEach.call(box.querySelectorAll("[data-gostep]"),function(el){el.onclick=function(){
-  var n=parseInt(el.getAttribute("data-gostep"),10),sec=el.getAttribute("data-gosec");if(n<5)S.fromPreview=true;goStep(n);
+  var n=parseInt(el.getAttribute("data-gostep"),10),sec=el.getAttribute("data-gosec");if(n<5)S.fromPreview=true;closeSubmitModal();goStep(n);
   if(sec){setTimeout(function(){var tgt=$(sec);if(tgt)try{tgt.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){tgt.scrollIntoView()}},80)}}});
- Array.prototype.forEach.call(box.querySelectorAll("[data-scrollto]"),function(el){el.onclick=function(){var tgt=$(el.getAttribute("data-scrollto"));if(!tgt)return;try{tgt.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){tgt.scrollIntoView()}}})}
+ Array.prototype.forEach.call(box.querySelectorAll("[data-scrollto]"),function(el){el.onclick=function(){
+  closeSubmitModal();var tgt=$(el.getAttribute("data-scrollto"));if(!tgt)return;
+  setTimeout(function(){try{tgt.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){tgt.scrollIntoView()}},60)}})}
 /* 제출 */
 function readFileB64(it){return new Promise(function(res,rej){var r=new FileReader();
  r.onload=function(){res({name:it.name,mimeType:it.file.type||"application/octet-stream",
@@ -2053,8 +2064,7 @@ function readFileB64(it){return new Promise(function(res,rej){var r=new FileRead
  r.onerror=rej;r.readAsDataURL(it.file)})}
 function showSubmitOverlay(on){var o=$("submitOverlay");if(o)o.classList.toggle("hidden",!on)}
 function openSubmitModal(){var m=$("submitModal");if(!m)return;
- var p2=$("preNotice2");if(p2)p2.innerHTML=NOTICE.map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
- showErr("agree","");m.classList.remove("hidden");
+ showErr("agree","");renderPreview();m.classList.remove("hidden");
  var box=m.querySelector(".modal");if(box)box.scrollTop=0;
  var cb=$("agree");if(cb){try{cb.focus({preventScroll:true})}catch(e){}}}
 function closeSubmitModal(){var m=$("submitModal");if(m)m.classList.add("hidden")}
@@ -2227,14 +2237,13 @@ function init(){
  $("addApply").onclick=function(){syncApply();if(S.apply.length>=10)return;
   S.apply.push({kind:"choice",q:"",choices:""});renderApply();saveDraft()};
  $("applyToggle").onchange=function(){S.applyOn=this.checked;if(!this.checked)S.apply=[];syncApplyToggle();renderApply();showErr("apply","");saveDraft();if(S.step===5)renderPreview()};
- $("toggleSummary").onclick=function(){var b=$("summaryBox");b.textContent=buildSummary();b.classList.toggle("hidden")};
  $("prevBtn").onclick=function(){var prev=S.step-1;if(prev===3&&!hasStep3())prev=2;goStep(Math.max(1,prev))};
  $("nextBtn").onclick=function(){if(S.submitting)return;
   var errs=validate(S.step);
   if(errs.length){setFoot("확인이 필요한 항목이 "+errs.length+"개 있어요",true);return}
   setFoot("");
   if(S.step===5){openSubmitModal();return}
-  if(S.fromPreview){S.fromPreview=false;goStep(5);setTimeout(function(){var pa=$("previewArea");if(pa)try{pa.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){pa.scrollIntoView()}},80);return}
+  if(S.fromPreview){S.fromPreview=false;goStep(5);openSubmitModal();return}
   var next=S.step+1;if(next===3&&!hasStep3())next=4;goStep(next)};
  if($("submitModalClose"))$("submitModalClose").onclick=closeSubmitModal;
  if($("submitModalBack"))$("submitModalBack").onclick=closeSubmitModal;
@@ -2265,7 +2274,8 @@ function init(){
   AUTO_SAVE_PAUSED=false;
   var pr=$("draftPrompt");if(pr)pr.style.display="none";
   rerenderForm();
-  toast("임시저장한 내용을 불러왔어요.");
+  var box=$("draftInfo");if(box){box.innerHTML="<b>작성 내용을 불러왔어요.</b> 이전에 첨부한 파일은 다시 선택해 주세요.";box.classList.remove("hidden")}
+  toast("작성 내용을 불러왔어요. 이전에 첨부한 파일은 다시 선택해 주세요.",4200);
  }
  if(hasDraft&&$("draftPrompt")){
   $("draftPrompt").classList.remove("hidden");
@@ -2275,7 +2285,9 @@ function init(){
  $("importDraftBtn").onclick=function(){closeMenu();var fi=$("draftFile");if(!fi)return;fi.value="";fi.click()};
  if($("loadTempBtn"))$("loadTempBtn").onclick=function(){closeMenu();applyTempDraft()};
  $("draftFile").onchange=function(){var f=this.files&&this.files[0];importDraftFile(f)};
- function doTempSave(){closeMenu();AUTO_SAVE_PAUSED=false;saveDraft();var pr=$("draftPrompt");if(pr)pr.style.display="none";toast("임시저장 완료 · 이 기기에 저장했어요.")}
+ function doTempSave(){closeMenu();AUTO_SAVE_PAUSED=false;saveDraft();var pr=$("draftPrompt");if(pr)pr.style.display="none";
+  var box=$("draftInfo");if(box){box.innerHTML="<b>작성 내용만 임시저장돼요.</b> 첨부파일은 불러온 뒤 다시 선택해 주세요.";box.classList.remove("hidden")}
+  toast("작성 내용만 임시저장돼요. 첨부파일은 불러온 뒤 다시 선택해 주세요.",4200)}
  Array.prototype.forEach.call(document.querySelectorAll("[data-tempsave]"),function(b){b.onclick=doTempSave});
  if($("menuSaveBtn"))$("menuSaveBtn").onclick=doTempSave;
  if($("topSaveBtn"))$("topSaveBtn").onclick=doTempSave;
@@ -2363,7 +2375,7 @@ function renderDetailPreview(list){
 function deleteChipFile(chipId,i){
  if(chipId==="thumbChip"){S.thumb=null;if($("thumbFile"))$("thumbFile").value="";if($("thumbZip"))$("thumbZip").value="";previewInto($("thumbPrev"),[]);var tw=$("thumbWarn");if(tw)tw.classList.add("hidden");showErr("thumb","");setChips("thumbChip",[]);return}
  if(chipId==="detailChip"){if(!S.details[i])return;S.details.splice(i,1);if($("detailFiles"))$("detailFiles").value="";if(!S.details.length&&$("detailZip"))$("detailZip").value="";setChips("detailChip",S.details);renderDetailPreview(S.details);showErr("detail","");return}
- if(chipId==="guideChip"){if(!S.guides[i])return;S.guides.splice(i,1);if($("guideFile"))$("guideFile").value="";setChips("guideChip",S.guides);showErr("guideFile","");return}}
+ if(chipId==="guideChip"){if(!S.guides[i])return;S.guides.splice(i,1);if($("guideFile"))$("guideFile").value="";if($("guideImgFile"))$("guideImgFile").value="";setChips("guideChip",S.guides);showErr("guideFile","");return}}
 document.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
