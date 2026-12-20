@@ -492,6 +492,8 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 .toggle-state.on{color:var(--acc)}
 /* 비고 입력칸 1줄 */
 textarea#note{min-height:0;height:48px;padding:11px 15px;line-height:1.5;resize:none;overflow-y:auto}
+textarea#note::placeholder{font-size:14px;letter-spacing:-.02em}
+@media(max-width:340px){textarea#note::placeholder{font-size:12px}}
 /* 키워드 안내 박스 줄 간격 */
 #kwGuide .kwg-p{margin:0 0 3px}
 #kwGuide .note{margin:4px 0 0}
