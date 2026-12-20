@@ -1672,7 +1672,7 @@ function bindFiles(){
   gpm.onclick=function(e){if(e.target===gpm)gpm.classList.add("hidden")};
   var gpImg=$("guidePickImgBtn"),gpDoc=$("guidePickDocBtn");
   if(gpImg)gpImg.onclick=function(){gpm.classList.add("hidden")};
-  if(gpDoc)gpDoc.onclick=function(){gpm.classList.add("hidden")}}
+  if(gpDoc)gpDoc.onclick=function(){gpm.classList.add("hidden")}}}
 
 /* 4단계 리뷰어 전달용 추가자료 — 없음/있음 먼저 선택 → 있음일 때 링크(복수)·파일(복수) 첨부 */
 function guideLinksClean(){return (S.guideLinks||[]).map(function(x){return String(x||"").trim()}).filter(Boolean)}
