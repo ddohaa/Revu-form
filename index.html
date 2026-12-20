@@ -604,6 +604,10 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 .field input#hashtags{padding-right:56px}
 .field .unit.hashcount{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .field .unit.hashcount.over{color:var(--err);font-weight:800}
+.opt-desc-list{margin-top:6px}
+.opt-p{display:block;position:relative;padding-left:11px;font-size:12px;line-height:1.5;color:var(--mut)}
+.opt-p+.opt-p{margin-top:4px}
+.opt-p::before{content:"•";position:absolute;left:0;top:0;opacity:.65}
 /* 3단계 추가 옵션 비용 합계 박스 */
 .ok.optsum{padding:13px 14px;border-radius:12px}
 .optsum-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:-.01em}
@@ -1376,8 +1380,11 @@ function renderStep3(){var t=T(),c=$("step3Card");if(!t)return;
   restoreInputs();bindPurchase();return}
  var h="<h2>추가 옵션 (선택)</h2><p class='desc'>필요한 옵션만 선택해주세요. 선택하지 않아도 진행할 수 있어요. 옵션 비용은 패키지에서 차감돼요.<span class=\"sline\">(잔여금액이 부족할 경우 조정이 필요할 수 있습니다!)</span></p>";
  t.options.forEach(function(k){var o=OPTIONS[k],on=!!S.options[k];
+  var descHtml=o.desc.indexOf('class="sline"')>=0
+   ?'<div class="opt-desc-list">'+o.desc.split('<span class="sline">').map(function(s){return '<span class="opt-p">'+s.replace(/<\/span>$/,"")+"</span>"}).join("")+"</div>"
+   :'<p class="hint" style="margin-top:6px">'+o.desc+"</p>";
   h+='<div class="opt'+(on?" on":"")+'"><div class="row"><div class="otitle"><b>'+o.name+(on?"":" 1인 "+fmt(o.price)+"원")+'</b>'+(k==="purchase"?qb("purchase","구매평 결합 도움말"):"")+'</div><label class="switch"><input type="checkbox" data-opt="'+k+'"'+(on?" checked":"")+'><i></i></label></div>'
-   +'<p class="hint" style="margin-top:6px">'+o.desc+"</p>"
+   +descHtml
    +(on?'<p class="hint charge">1인 '+fmt(o.price)+"원 추가 차감</p>":"")
    +(k==="review"&&S.typeId==="insta-premier-multi"?'<div class="warn">멀티캠페인에서는 피드만 원고검수가 가능해요. 릴스는 원고검수를 할 수 없습니다!</div>':"");
   if(k==="keyword"&&on){
