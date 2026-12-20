@@ -2018,7 +2018,7 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
   {step:2,title:"기본 정보",body:["• 업체명: "+(val("company")||"-"),"• 캠페인명: "+(val("campaign")||"-"),"• 모집인원: "+people()+"명",S.typeId==="purchase-only"?"• 제공내역: 구매평 정보 단계 참조":"• 제공내역: "+(val("offer")||"-"),"• 썸네일: "+(S.thumb?"1건 첨부":"미첨부")+" · 상세페이지: "+(S.details.length?S.details.length+"건 첨부":"미첨부")].join("\n")}];
  if(hasStep3())groups.push({step:3,title:S.typeId==="purchase-only"?"구매평 정보":"추가 옵션",body:optionDetail()});
  /* 4단계 — 미션 · 키워드 · 추가 전달자료를 각각 독립된 미리보기 카드로 분리 (수정 버튼은 4단계 해당 영역으로 스크롤) */
- var mission=missionBlocks().map(function(b,i){return circledNo(i)+" ["+b.name+"]\n"+b.text}).join("\n\n");
+ var mission=missionBlocks().map(function(b){return "["+b.name+"]\n"+b.text}).join("\n\n");
  groups.push({step:4,sec:"missionCard",title:"미션",body:mission||"(미입력)"});
  var kw=keywordBlocks().map(function(r,i){return circledNo(i)+" "+r[0]+": "+r[1]}).join("\n");
  if(S.typeId!=="purchase-only")groups.push({step:4,sec:"chCard",title:"키워드",body:kw||"없음"});
