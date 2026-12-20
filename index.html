@@ -1250,10 +1250,10 @@ function renderProgress(){$("progress").innerHTML=steps().map(function(s){
  return '<div class="pstep '+cls+'" data-step="'+s.n+'"'+(s.n===S.step?' aria-current="step"':"")+'><div class="bar"></div><span class="pnum">0'+s.d+'</span><span class="plbl">'+s.label+"</span></div>"}).join("");
  Array.prototype.forEach.call(document.querySelectorAll(".pstep.done"),function(el){
   el.onclick=function(){goStep(parseInt(el.getAttribute("data-step"),10))}})}
-function goStep(n){S.step=n;[1,2,3,4,5].forEach(function(i){$("step"+i).classList.toggle("hidden",i!==n)});
+function goStep(n){S.step=n;if(n===5)S.fromPreview=false;[1,2,3,4,5].forEach(function(i){$("step"+i).classList.toggle("hidden",i!==n)});
  $("done").classList.add("hidden");$("footer").classList.remove("hidden");
  $("prevBtn").classList.toggle("hidden",n===1);
- $("nextBtn").textContent=n===5?(S.submitting?"제출 중…":"제출 검토"):"다음";
+ $("nextBtn").textContent=n===5?(S.submitting?"제출 중…":"제출 검토"):(S.fromPreview?"수정 완료 · 돌아가기":"다음");
  $("nextBtn").classList.toggle("submit-purple",n===5);
  setFoot("");
  if(n===3)renderStep3(); if(n===4)renderStep4(); if(n===5){syncApplyToggle();renderApply();renderPreview()}
@@ -2028,12 +2028,13 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
  /* 4단계 — 미션 · 키워드 · 추가 전달자료를 각각 독립된 미리보기 카드로 분리 (수정 버튼은 4단계 해당 영역으로 스크롤) */
  var mission=missionBlocks().map(function(b){return "["+b.name+"]\n"+b.text}).join("\n\n");
  groups.push({step:4,sec:"missionCard",title:"미션",body:mission||"(미입력)"});
- var kw=keywordBlocks().map(function(r,i){return circledNo(i)+" "+r[0]+": "+r[1]}).join("\n");
+ var kw=keywordBlocks().map(function(r){return "["+r[0]+"]\n"+r[1]}).join("\n\n");
  if(S.typeId!=="purchase-only")groups.push({step:4,sec:"chCard",title:"키워드",body:kw||"없음"});
  var gls=guideLinksClean(),gd=gls.map(function(u,i){return (gls.length>1?"추가자료 링크 "+(i+1):"추가자료 링크")+": "+u}).concat(S.guides.map(function(g,i){return (S.guides.length>1?"추가자료 파일 "+(i+1):"추가자료 파일")+": "+g.name})).map(function(x,i){return circledNo(i)+" "+x});
  if(S.guideHas==="yes")groups.push({step:4,sec:"guideCard",title:"추가 전달자료",body:gd.join("\n")||"없음"});
  var apply=applyBlocks().map(function(a){return a.no+". ["+a.kind+"] "+a.q+(a.choices.length?"\n   - "+a.choices.join("\n   - "):"")}).join("\n");
- groups.push({step:5,title:"신청옵션·비고",body:["• 신청옵션: "+(apply||"없음"),"• 비고: "+(val("note")||"없음")].join("\n")});
+ var noteVal=val("note");
+ groups.push({step:5,title:noteVal?"신청옵션·비고":"신청옵션",body:noteVal?["• 신청옵션: "+(apply||"없음"),"• 비고: "+noteVal].join("\n"):(apply||"없음")});
  /* 담당자 정보 — 마지막 제출 단계의 담당자 카드와 같은 화면이라 수정 버튼은 그 카드로 스크롤 (2026-12-19) */
  groups.push({scroll:"contactCard",title:"담당자 정보",body:["• 전달 주시는 분: "+(senderInfoVal()||"-"),"• 회신드릴 곳: "+(replyInfoVal()||"-")].join("\n")});
  box.innerHTML=groups.map(function(g){
@@ -2042,7 +2043,7 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
    :'<button type="button" class="btn ghost preview-edit" data-gostep="'+g.step+'">수정</button>');
   return '<div class="preview-group"><div class="preview-head"><b>'+esc(g.title)+'</b>'+btn+'</div><div class="preview-body">'+esc(g.body)+'</div></div>'}).join("");
  Array.prototype.forEach.call(box.querySelectorAll("[data-gostep]"),function(el){el.onclick=function(){
-  var n=parseInt(el.getAttribute("data-gostep"),10),sec=el.getAttribute("data-gosec");goStep(n);
+  var n=parseInt(el.getAttribute("data-gostep"),10),sec=el.getAttribute("data-gosec");if(n<5)S.fromPreview=true;goStep(n);
   if(sec){setTimeout(function(){var tgt=$(sec);if(tgt)try{tgt.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){tgt.scrollIntoView()}},80)}}});
  Array.prototype.forEach.call(box.querySelectorAll("[data-scrollto]"),function(el){el.onclick=function(){var tgt=$(el.getAttribute("data-scrollto"));if(!tgt)return;try{tgt.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){tgt.scrollIntoView()}}})}
 /* 제출 */
@@ -2233,6 +2234,7 @@ function init(){
   if(errs.length){setFoot("확인이 필요한 항목이 "+errs.length+"개 있어요",true);return}
   setFoot("");
   if(S.step===5){openSubmitModal();return}
+  if(S.fromPreview){S.fromPreview=false;goStep(5);setTimeout(function(){var pa=$("previewArea");if(pa)try{pa.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){pa.scrollIntoView()}},80);return}
   var next=S.step+1;if(next===3&&!hasStep3())next=4;goStep(next)};
  if($("submitModalClose"))$("submitModalClose").onclick=closeSubmitModal;
  if($("submitModalBack"))$("submitModalBack").onclick=closeSubmitModal;
