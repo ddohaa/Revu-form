@@ -1435,7 +1435,7 @@ function renderStep4(){var t=T();if(!t)return;
    +'<div class="err" data-err="'+s.id+'">'+s.name+josaEul(s.name)+" 입력해주세요.</div>"}).join("");
  if(t.ch==="블로그")h+='<label class="f frow"><span class="fn">블로그에 기재할 링크 (선택, 최대 2개)</span><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></label>'
   +'<p class="hint">레뷰 시스템에 등록할 검수용 링크예요. (최대 2개 등록 가능)<span class="sline">등록된 링크 중 최소 1개 이상 기재되며, 2개 모두 작성은 보장 불가해요.</span></p>'
-  +'<textarea id="blogLinks" rows="2" placeholder="https://"></textarea><div class="err" data-err="blogLinks"></div>';
+  +'<input type="hidden" id="blogLinks"><div id="blogLinkRows"></div><div class="err" data-err="blogLinks"></div>';
  if(t.ch==="유튜브")h+='<label class="f">예시영상 링크 (선택)</label>'
   +'<p class="hint">원하는 느낌의 레퍼런스 영상이 있으면 한 줄에 하나씩 적어주세요.</p>'
   +'<textarea id="ytExamples" rows="2" placeholder="https://"></textarea><div class="err" data-err="ytExamples"></div>';
@@ -1507,8 +1507,17 @@ function renderStep4(){var t=T();if(!t)return;
  }else if(S.typeId==="purchase-only"){
   c='';
  }
- $("channelArea").innerHTML=c;$("chCard").classList.toggle("hidden",S.typeId==="purchase-only");restoreInputs();
+ $("channelArea").innerHTML=c;$("chCard").classList.toggle("hidden",S.typeId==="purchase-only");restoreInputs();if($("blogLinkRows"))renderBlogLinks();
  ["titleKw","bodyKw","hashtags"].forEach(function(id){var el=$(id);if(el)el.oninput=updateCounts});updateCounts()}
+function syncBlogLinks(){var h=$("blogLinks");if(!h)return;var arr=Array.prototype.map.call(document.querySelectorAll("[data-blink]"),function(el){return el.value});h.value=arr.map(function(x){return String(x||"").trim()}).filter(Boolean).join("\n")}
+function renderBlogLinks(arr){var box=$("blogLinkRows"),h=$("blogLinks");if(!box)return;
+ var list=Array.isArray(arr)?arr:(h&&h.value?splitList(h.value):[""]);if(!list.length)list=[""];list=list.slice(0,2);
+ box.innerHTML=list.map(function(v,i){
+  var btn=list.length<2?'<button type="button" class="qx" id="addBlogLink" aria-label="링크 추가">+</button>':'<button type="button" class="qx" data-blink-del="'+i+'" aria-label="링크 삭제">×</button>';
+  return '<div class="glink-row" style="margin-bottom:8px"><input type="url" data-blink="'+i+'" placeholder="https://" value="'+esc(v)+'">'+btn+'</div>'}).join("");
+ Array.prototype.forEach.call(box.querySelectorAll("[data-blink]"),function(el){el.oninput=function(){syncBlogLinks();showErr("blogLinks","");if(!AUTO_SAVE_PAUSED)saveDraft()}});
+ var add=$("addBlogLink");if(add)add.onclick=function(){var cur=Array.prototype.map.call(box.querySelectorAll("[data-blink]"),function(el){return el.value});if(cur.length>=2)return;cur.push("");renderBlogLinks(cur);syncBlogLinks();saveDraft()};
+ Array.prototype.forEach.call(box.querySelectorAll("[data-blink-del]"),function(el){el.onclick=function(){var cur=Array.prototype.map.call(box.querySelectorAll("[data-blink]"),function(el2){return el2.value});cur.splice(+el.getAttribute("data-blink-del"),1);if(!cur.length)cur=[""];renderBlogLinks(cur);syncBlogLinks();saveDraft()}})}
 function hashList(){return splitList(($("hashtags")||{}).value).map(function(x){return x.replace(/^#/,"")}).filter(function(x){return x&&x!=="협찬"})}
 function updateCounts(){var g=$("kwTotal");
  if(g){var n=kwUnion(($("titleKw")||{}).value,($("bodyKw")||{}).value).length;
