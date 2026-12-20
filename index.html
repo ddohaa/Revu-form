@@ -1013,12 +1013,11 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 <div class="garea hidden" id="guideFileWrap">
 <div class="gh"><b>파일로 전달</b><button type="button" class="qx" data-gclose="file" aria-label="파일로 전달 닫기">×</button></div>
-<p class="hint">사진은 <b>사진(앨범)에서 추가</b>, 문서는 <b>문서·ZIP 파일 선택</b>으로 나눠 첨부해주세요. 여러 개 추가할 수 있어요.</p>
+<p class="hint">이미지·PDF·PPT·DOCX·XLSX·HWP·ZIP 등 파일로 전달할 경우 이곳에 첨부해주세요. 여러 개 추가할 수 있어요.</p>
 <div class="filebox">
 <input type="file" id="guideImgFile" class="file-input" accept="image/*" multiple>
-<label class="file-drop" for="guideImgFile"><span class="fico">📷</span><b>사진(앨범)에서 추가</b><span>JPG · JPEG · PNG · GIF / 여러 장 선택 가능</span></label>
-<label class="zip-link" for="guideFile">문서·ZIP 파일 선택</label>
 <input type="file" id="guideFile" class="file-input" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.hwp,.hwpx,.zip" multiple>
+<button type="button" class="file-drop" id="guidePickBtn" style="width:100%"><span class="fico">📎</span><b>가이드 파일 선택</b><span>이미지 · PDF · PPT · DOCX · XLSX · HWP · ZIP / 여러 개 추가 가능</span></button>
 <div class="file-chips hidden" id="guideChip"></div>
 <div class="preview" id="guidePrev"></div></div>
 <div class="err" data-err="guideFile"></div>
@@ -1026,6 +1025,17 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 </div>
 </section>
+
+<div class="modal-bg hidden" id="guidePickModal">
+<div class="modal" role="dialog" aria-modal="true" aria-label="파일 추가 방식 선택" style="max-width:340px">
+<div class="modal-head"><h3>어떤 파일을 추가할까요?</h3><button type="button" class="qx" id="guidePickClose" aria-label="닫기">×</button></div>
+<p class="desc" style="margin:0 0 12px">사진은 앨범이 바로 열리고, 문서는 파일 탐색기가 열려요.</p>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label class="btn primary" for="guideImgFile" id="guidePickImgBtn" style="justify-content:center;cursor:pointer">📷 사진(앨범)에서 추가</label>
+<label class="btn ghost" for="guideFile" id="guidePickDocBtn" style="justify-content:center;cursor:pointer">📄 문서·ZIP 파일 선택</label>
+</div>
+</div>
+</div>
 
 <!-- 5단계 -->
 <section id="step5" class="hidden">
@@ -1393,12 +1403,12 @@ function renderStep3(){var t=T(),c=$("step3Card");if(!t)return;
  h+='<div class="err" data-err="options"></div>';
  c.innerHTML=h;restoreInputs();bindPurchase();
  var animFrom=OPT_ANIM_FROM;OPT_ANIM_FROM=-1;
- if(total>0&&animFrom>=0&&animFrom<total)animateOptTotal(animFrom,total);
+ if(total>0&&animFrom>=0&&animFrom!==total)animateOptTotal(animFrom,total);
  OPT_TOTAL_LAST=total;
  Array.prototype.forEach.call(c.querySelectorAll("[data-opt]"),function(el){el.onchange=function(){
   var k=el.getAttribute("data-opt"),on=el.checked;
   saveInputs();S.options[k]=on;
-  OPT_ANIM_FROM=on?(OPT_TOTAL_LAST||0):-1;
+  OPT_ANIM_FROM=OPT_TOTAL_LAST||0;
   renderStep3();saveDraft()}});
  Array.prototype.forEach.call(c.querySelectorAll("[data-kwcat]"),function(el){el.onclick=function(){
   saveInputs();S.kwCategory=el.getAttribute("data-kwcat");renderStep3();saveDraft()}});
@@ -1647,7 +1657,15 @@ function bindFiles(){
   if(tot>MAX_TOTAL){showErr("guideFile","첨부 파일 합계가 한도(35MB)를 넘어요. 용량 초과 시 구글 드라이브 링크로 전달하시거나 담당자 메일로 전달해주세요.");return}
   S.guides=merged;showErr("guideFile","");setChips("guideChip",S.guides)}
  $("guideImgFile").onchange=function(){var input=this;addGuideFiles(input.files,"img");input.value=""};
- $("guideFile").onchange=function(){var input=this;addGuideFiles(input.files,"doc");input.value=""}}
+ $("guideFile").onchange=function(){var input=this;addGuideFiles(input.files,"doc");input.value=""};
+ var gpb=$("guidePickBtn"),gpm=$("guidePickModal"),gpc=$("guidePickClose");
+ if(gpb&&gpm){
+  gpb.onclick=function(){gpm.classList.remove("hidden")};
+  if(gpc)gpc.onclick=function(){gpm.classList.add("hidden")};
+  gpm.onclick=function(e){if(e.target===gpm)gpm.classList.add("hidden")};
+  var gpImg=$("guidePickImgBtn"),gpDoc=$("guidePickDocBtn");
+  if(gpImg)gpImg.onclick=function(){gpm.classList.add("hidden")};
+  if(gpDoc)gpDoc.onclick=function(){gpm.classList.add("hidden")}}
 
 /* 4단계 리뷰어 전달용 추가자료 — 없음/있음 먼저 선택 → 있음일 때 링크(복수)·파일(복수) 첨부 */
 function guideLinksClean(){return (S.guideLinks||[]).map(function(x){return String(x||"").trim()}).filter(Boolean)}
