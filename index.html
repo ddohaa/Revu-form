@@ -1452,8 +1452,8 @@ function renderStep4(){var t=T();if(!t)return;
   return '<label class="f">'+s.name+(s.req?' <span class="req">*</span>':" (선택)")+'</label><p class="hint">'+s.hint+'</p>'
    +'<textarea id="'+s.id+'" class="mta" rows="3" placeholder="'+(s.req?"1. \n2. \n3. ":"없으면 비워두셔도 돼요.")+'"></textarea>'
    +'<div class="err" data-err="'+s.id+'">'+s.name+josaEul(s.name)+" 입력해주세요.</div>"}).join("");
- if(t.ch==="블로그")h+='<label class="f frow"><span class="fn">블로그에 기재할 링크 (선택)</span><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></label>'
-  +'<p class="hint">레뷰 시스템에 등록할 검수용 링크예요.<span class="sline">등록된 링크 중 최소 1개 이상 기재되며, 여러 개 등록 시 모두 작성은 보장 불가해요.</span><span class="sline">2개 이상 작성할 경우 검수링크 시스템에는 등록되지 않습니다. 자세한 안내는 우측 [물음표 아이콘]에서 가이드를 참고해주세요.</span></p>'
+ if(t.ch==="블로그")h+='<label class="f frow"><span class="fn">블로그에 기재할 링크 (선택)</span><span class="kwg-help"><button type="button" class="q-bubble" onclick="var n=this.nextElementSibling;if(n)n.click();" aria-label="검수링크 가이드">검수링크 가이드</button><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></span></label>'
+  +'<p class="hint">레뷰 시스템에 등록할 검수용 링크예요.<span class="sline">등록된 링크 중 최소 1개 이상 기재되며, 여러 개 등록 시 모두 작성은 보장 불가해요.</span><span class="sline">3개 이상 작성할 경우 검수링크 시스템에는 등록되지 않습니다. 자세한 안내는 우측 [물음표 아이콘]에서 가이드를 참고해주세요.</span></p>'
   +'<input type="hidden" id="blogLinks"><div id="blogLinkRows"></div><div class="err" data-err="blogLinks"></div>';
  if(t.ch==="유튜브")h+='<label class="f">예시영상 링크 (선택)</label>'
   +'<p class="hint">원하는 느낌의 레퍼런스 영상이 있으면 한 줄에 하나씩 적어주세요.</p>'
@@ -2170,8 +2170,13 @@ var HELP={
   "옵션이 있는 상품은 ‘옵션 선택 시 주의사항’ 문구로 신청 옵션과 같은 옵션으로 주문하게 안내해요."
  ],bad:["의약용품·의료기기·성인용품은 진행할 수 없어요."],
   tip:"쿠폰·이용권을 지급하는 경우, 지급하는 방식과 지급할 때 필요한 정보를 함께 알려주세요. 발급이 늦어지면 리뷰 일정이 밀릴 수 있어요."},
- reviewlink:{t:"검수용 링크",groups:[
-  {t:"2개를 초과하는 링크가 있을 때",list:[
+ reviewlink:{t:"검수용 링크 가이드",groups:[
+  {t:"1) 레뷰 시스템 등록 기본 안내",list:[
+   "등록 가능한 검수용 링크는 최대 2개입니다.",
+   "리뷰어는 등록된 링크 중 최소 1개 이상을 리뷰에 기재하게 됩니다.",
+   "2개 모두 작성은 보장 불가합니다."
+  ]},
+  {t:"2) 2개를 초과하는 링크가 있을 때",list:[
    "2개를 초과하는 링크는 검수 옵션에 등록할 수 없고 미션으로만 기재·제안할 수 있습니다.",
    "제품별 개별 링크를 미션에 권장 형태로 넣을 수는 있으나, 검수 옵션에 등록되지 않아 누락될 수 있으므로 추천드리지 않습니다.",
    "위 경우 2~3회에 한해 수정 요청은 가능하지만 개런티(보장)는 불가합니다."
