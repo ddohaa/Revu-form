@@ -1354,8 +1354,7 @@ function purchaseFieldsHTML(){return '<div id="purchaseFields">'
    :"<li>리뷰어 페이백은 제품 금액의 100% 전액으로 진행돼요.</li>")
  +"<li>⚠️ 옵션에 따른 페이백 비용 차등 지급 불가. 캠페인 한 건에서의 페이백 비용은 통일되어야합니다.</li>"
  +"<li>제품가는 패키지에서 차감할 수 없고, 별도 계약·선결제 후 캠페인이 진행돼요.</li>"
- +"<li>캠페인 기간 동안 금액 변동이 없도록 해주세요. 금액 상승 시 리뷰어 부담, 금액 하락 시 광고주 부담</li>"
- +"<li>🚧 예외상황: 쿠팡으로 캐시백할 경우 (쿠팡 측에서의 임의 가격 변동, 판매자 의사 X)</li>"
+ +"<li>캠페인 기간 동안 금액 변동이 없도록 해주세요.<br>🚧예외상황🚧 쿠팡로켓배송으로 쿠팡 측에서의 임의 가격 변동 (판매자 의사 X / 금액 상승 시 리뷰어 부담, 금액 하락 시 광고주 부담)</li>"
  +"<li>플랫폼(쿠팡·무신사·카카오선물하기 등)의 자체 블라인드·삭제 조치 시 별도 보상은 어려워요. 이 점 감안 후 진행해주세요.</li></ul>"
  +'<div class="err" data-err="purchase"></div></div>'}
 function bindPurchase(){["buyPrice","buyShip"].forEach(function(id){var el=$(id);if(el)el.oninput=updatePayback});updatePayback()}
