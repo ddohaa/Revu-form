@@ -291,6 +291,12 @@ p.hint .q,p.desc .q,p.note .q,p.kwg-p .q{width:16px;height:16px;margin:0 0 0 4px
 .opt .hint.kwch{color:var(--ref-acc);background:var(--ref-bg);border-radius:8px;padding:7px 9px;margin:7px 0 0}
 /* 4단계 키워드 안내 — 합계 배지 + 입력 규칙 + 핵심 주의를 한 박스에 */
 .kwg-h{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 7px;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--ref-acc);letter-spacing:-.01em}
+.kwg-help{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+.kwg-help .q{margin:0}
+.q-bubble{position:relative;display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#FFFFFF;border:1px solid var(--ref-acc);color:var(--ref-acc);font:inherit;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:-.01em;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);-webkit-tap-highlight-color:transparent;transition:background-color .15s ease}
+.q-bubble::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid var(--ref-acc)}
+.q-bubble::before{content:"";position:absolute;right:-3.5px;top:50%;transform:translateY(-50%);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:4.5px solid #FFFFFF;z-index:1}
+.q-bubble:hover{background:var(--ref-bg)}
 /* 키워드 합계 카운터 바 — 본문키워드 입력란 바로 아래(15개 초과 시 로즈) */
 .kwcount{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:9px 0 0;padding:8px 11px;border-radius:10px;background:#18181B;border:1px solid #18181B;font-size:12.5px;line-height:1.5;font-weight:700;color:#FFFFFF;letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(24,24,27,.20)}
 .kwcount b{font-weight:800;color:#FFFFFF}
@@ -1437,12 +1443,11 @@ function renderStep4(){var t=T();if(!t)return;
  var c="";
  if(t.ch==="블로그"){
   c='<div class="info kwg" id="kwGuide">'
-   +'<div class="kwg-h">키워드<button type="button" class="q" data-help="keyword" aria-expanded="false" aria-label="키워드 도움말">?</button></div>'
+   +'<div class="kwg-h">참고사항<span class="kwg-help"><button type="button" class="q-bubble" onclick="var n=this.nextElementSibling;if(n)n.click();" aria-label="키워드 예시보기">예시보기</button><button type="button" class="q" data-help="keyword" aria-expanded="false" aria-label="키워드 도움말">?</button></span></div>'
    +'<p class="kwg-p"><span class="nw">제목키워드+본문키워드</span> 합쳐 최대 15개까지 제시할 수 있어요. (중복 제외)</p>'
    +'<p class="kwg-p">가급적 문장이 아닌 단어(합성어)로 제시해 주세요.</p>'
    +'<p class="kwg-p">블로그에 작성할 때 제시해주신 키워드 워딩을 그대로 작성합니다.</p>'
    +'<p class="note">제시된 키워드가 모두 들어가지는 않아요.</p>'
-   +'<p class="kwg-p kwg-tail">자세한 예시는 물음표 아이콘을 클릭 후 &lt;도움말&gt;을 참고해주세요.</p>'
    +'</div>'
    +'<label class="f">제목키워드 <span class="req">*</span> <span class="fsub">(굵직한 키워드 3~5개 권장, 쉼표로 구분)</span></label>'
    +'<p class="hint" id="titleKwHint">리뷰어는 제시된 제목키워드 중 1개 이상을 선택해 제목을 작성해요.</p>'
