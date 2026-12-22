@@ -13,7 +13,7 @@
   --ink:#1B1A21; --mut:#52525B; --mut2:#7A7688; --line:#EAE7F2; --line2:#D9D4E6; --ph:#A8A4B4;
   /* 역할별 텍스트 — 선택할 것 / 부가설명 / 광고주 참고안내·기준 / 핵심 주의
      (원본 워드 진행양식의 파랑·주황·빨강·회색 문법을 모던 톤으로) */
-  --label:#111827; --note:#64748B; --ref:#475569;
+  --label:#111827; --note:#57647A; --ref:#475569;
   --ref-acc:#4338CA; --ref-bg:#EEF0FB;
   --amber:#92400E; --amber-bg:#FFFBEB; --amber-line:#FCD34D;
   --caution:#BE123C; --caution-ink:#9F1239; --caution-bg:#FEF2F2; --caution-line:#FECDD3;
@@ -71,7 +71,7 @@ button,input,textarea,select{letter-spacing:-.01em;font-kerning:normal;text-rend
 .card .card{margin-bottom:0}
 .card.done{text-align:center;padding:48px 20px}
 .card.done .check{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:var(--acc-soft);color:var(--acc);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
-#done:not(.hidden) .check{animation:popCheck .48s cubic-bezier(.22,1.3,.36,1) both}
+#done:not(.hidden) .check{animation:popCheck .48s cubic-bezier(.22,1,.36,1) both}
 .card.done p{color:var(--mut);font-size:12px;line-height:1.5}
 .card.done .btn{margin:6px 3px 0}
 .done-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
@@ -119,7 +119,7 @@ button,input,textarea,select{letter-spacing:-.01em;font-kerning:normal;text-rend
 
 /* 단계 진행바 */
 .progress{display:flex;gap:5px;margin:18px 0 18px}
-.pstep{flex:1;text-align:center;font-size:10.5px;line-height:1.35;color:var(--mut2);font-weight:600;letter-spacing:-.01em;cursor:default;white-space:nowrap;transition:color .2s}
+.pstep{flex:1;text-align:center;font-size:11.5px;line-height:1.35;color:var(--mut2);font-weight:600;letter-spacing:-.01em;cursor:default;white-space:nowrap;transition:color .2s}
 .pstep .bar{height:4px;border-radius:999px;background:var(--sub);margin-bottom:7px;transition:background .25s,box-shadow .25s}
 .pstep.on{color:var(--acc);font-weight:700}
 .pstep.on .bar{background:var(--acc);box-shadow:0 2px 8px var(--ring)}
@@ -209,17 +209,17 @@ label.f.frow .q{margin:0;flex:none}
 .hint{color:var(--note);font-size:12px;line-height:1.38;font-weight:400;margin:4px 0 8px;letter-spacing:-.01em}
 /* ? 도움말 — 라벨 옆 작은 원형 버튼 + 라벨 바로 아래 인라인 가이드 카드 (원본 진행양식 말풍선 이식)
    선택 UI는 블랙, 참고 안내는 레뷰 명함 퍼플 엣지(--ref-acc / --ref-bg) 규칙을 그대로 따른다. */
-.q{display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px;margin:0 0 0 5px;padding:0;
-  border:1.5px solid var(--line2);border-radius:50%;background:#FFFFFF;color:var(--ref-acc);
-  font:inherit;font-size:11px;line-height:1;font-weight:800;letter-spacing:0;vertical-align:1px;
+.q{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;margin:0 0 0 5px;padding:0;
+  border:1.5px solid #C9A35F;border-radius:50%;background:#1D1C20;color:#E7D3A3;
+  font:inherit;font-size:12.5px;line-height:1;font-weight:800;letter-spacing:0;vertical-align:1px;
   cursor:pointer;-webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;
   transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .08s ease,box-shadow .12s ease}
-.q:hover{background:var(--ref-bg);border-color:var(--ref-acc);box-shadow:0 1px 4px rgba(86,71,154,.18)}
+.q:hover{background:#2A282E;border-color:#D9B76C;color:#F3E6C4;box-shadow:0 2px 6px rgba(29,28,32,.22)}
 .q:active{transform:translateY(1px) scale(.94)}
-.q.on{background:var(--ref-acc);border-color:var(--ref-acc);color:#FFFFFF;box-shadow:0 1px 5px rgba(86,71,154,.28)}
-.q:focus-visible{outline:0;box-shadow:0 0 0 3px var(--ring)}
-.qcard{margin:9px 0 12px;padding:12px 13px 11px;border:1px solid var(--line);border-left:3px solid var(--ref-acc);
-  border-radius:0 12px 12px 0;background:var(--ref-bg);overflow-wrap:anywhere;
+.q.on{background:#C9A35F;border-color:#D9B76C;color:#1D1C20;box-shadow:0 1px 5px rgba(166,133,63,.35)}
+.q:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(201,163,95,.38)}
+.qcard{margin:9px 0 12px;padding:12px 13px 11px;border:1px solid var(--line);
+  border-radius:12px;background:var(--ref-bg);overflow-wrap:anywhere;
   animation:qin .16s ease-out}
 @keyframes qin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.qcard{animation:none}}
@@ -280,23 +280,24 @@ select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.o
 /* 오류·안내 박스 */
 .err{color:var(--caution);font-size:12.5px;line-height:1.5;font-weight:600;margin-top:6px;display:none;letter-spacing:-.01em}
 .err.show{display:block}
-.warn{background:var(--caution-bg);color:var(--caution-ink);border-radius:0 12px 12px 0;border-left:3px solid var(--caution);padding:11px 14px;margin:10px 0;font-size:12px;line-height:1.4;letter-spacing:-.01em}
+.warn{background:var(--caution-bg);color:var(--caution-ink);border:1px solid var(--caution-line);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:12px;line-height:1.4;letter-spacing:-.01em}
 .ok{background:var(--ok-bg);color:var(--ok-ink);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
 /* 안내 박스 본문 — ul/li도 같은 12px/1.55로 상속시킨다 */
-.info{background:var(--ref-bg);color:var(--ref);border-radius:0 12px 12px 0;border-left:3px solid var(--ref-acc);padding:11px 14px;margin:10px 0;font-size:12px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.info{background:var(--ref-bg);color:var(--ref);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:12px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
 .info li,.warn li,.ok li,#purchaseFields li{font-size:12px;line-height:1.4}
 /* 라벨 옆 권장 개수 — 선택할 것(라벨)과 구분해 부가설명 톤으로 작게 */
 .fsub{font-size:12px;font-weight:400;color:var(--note);letter-spacing:-.01em}
-p.hint .q,p.desc .q,p.note .q,p.kwg-p .q{width:16px;height:16px;margin:0 0 0 4px;font-size:10px;vertical-align:-2px}
+p.hint .q,p.desc .q,p.note .q,p.kwg-p .q{width:22px;height:22px;margin:0 0 0 4px;font-size:11.5px;vertical-align:-5px}
 .opt .hint.kwch{color:var(--ref-acc);background:var(--ref-bg);border-radius:8px;padding:7px 9px;margin:7px 0 0}
 /* 4단계 키워드 안내 — 합계 배지 + 입력 규칙 + 핵심 주의를 한 박스에 */
 .kwg-h{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 7px;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--ref-acc);letter-spacing:-.01em}
-.kwg-help{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+.kwg-help{position:relative;display:inline-flex;align-items:center;gap:7px;margin-left:auto}
 .kwg-help .q{margin:0}
-.q-bubble{position:relative;display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#FFFFFF;border:1px solid var(--ref-acc);color:var(--ref-acc);font:inherit;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:-.01em;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);-webkit-tap-highlight-color:transparent;transition:background-color .15s ease}
-.q-bubble::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid var(--ref-acc)}
-.q-bubble::before{content:"";position:absolute;right:-3.5px;top:50%;transform:translateY(-50%);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:4.5px solid #FFFFFF;z-index:1}
-.q-bubble:hover{background:var(--ref-bg)}
+@keyframes qFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.q-bubble{position:absolute;right:-2px;bottom:calc(100% + 7px);display:inline-flex;align-items:center;white-space:nowrap;padding:5px 10px;border-radius:10px;background:#1D1C20;border:1px solid #C9A35F;color:#E7D3A3;font:inherit;font-size:11.5px;line-height:1.2;font-weight:600;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.16);-webkit-tap-highlight-color:transparent;animation:qFloat 2.6s ease-in-out infinite}
+.q-bubble::after{content:"";position:absolute;right:9px;top:calc(100% - 1px);border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1D1C20}
+.q-bubble:hover{background:#2A282E;border-color:#D9B76C;color:#F3E6C4}
+@media (prefers-reduced-motion:reduce){.q-bubble{animation:none}}
 /* 키워드 합계 카운터 바 — 본문키워드 입력란 바로 아래(15개 초과 시 로즈) */
 .kwcount{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:9px 0 0;padding:8px 11px;border-radius:10px;background:#18181B;border:1px solid #18181B;font-size:12.5px;line-height:1.5;font-weight:700;color:#FFFFFF;letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(24,24,27,.20)}
 .kwcount b{font-weight:800;color:#FFFFFF}
@@ -329,7 +330,7 @@ p.hint .q,p.desc .q,p.note .q,p.kwg-p .q{width:16px;height:16px;margin:0 0 0 4px
 .kwx-sent{margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--ink);letter-spacing:-.01em}
 .kwx-sent b{font-weight:700;color:#3F3F46;background:#E4E4E7;border-radius:4px;padding:0 2px}
 .kwx-cnt{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line2);font-size:12px;line-height:1.4;color:var(--mut2);font-weight:600;letter-spacing:-.01em}
-.kwx-tip{margin:9px 0 0;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;background:var(--acc-soft);padding:9px 12px;font-size:12px;line-height:1.4;color:var(--acc-deep);font-weight:500;letter-spacing:-.01em}
+.kwx-tip{margin:9px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--acc-soft);padding:9px 12px;font-size:12px;line-height:1.4;color:var(--acc-deep);font-weight:500;letter-spacing:-.01em}
 .kwx-tip b{font-weight:800}
 .kwx-tip .kwx-hl{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:2px;text-decoration-color:var(--acc)}
 .gchip{display:inline-block;background:#F5F4F8;border:1px solid #E2DFEA;color:#3D374B;border-radius:8px;padding:5px 10px;margin:3px 3px 3px 0;font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
@@ -390,7 +391,7 @@ p.hint .q,p.desc .q,p.note .q,p.kwg-p .q{width:16px;height:16px;margin:0 0 0 4px
 .file-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 .file-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:var(--acc-soft);border-radius:8px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--acc);letter-spacing:-.01em}
 .file-chip b{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-.file-chip span{color:var(--mut2);font-weight:600;font-size:11px}
+.file-chip span{color:var(--mut);font-weight:600;font-size:11.5px}
 .preview{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px}
 .preview figure{margin:0;text-align:center;font-size:11.5px;color:var(--mut2);max-width:96px;letter-spacing:-.01em}
 .preview figcaption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -408,7 +409,7 @@ li::marker{color:var(--mut2)}
 .seg button{border:0;background:transparent;color:var(--mut);padding:8px 14px;font:inherit;font-size:13px;font-weight:600;border-radius:9px;cursor:pointer;letter-spacing:-.01em;transition:transform .08s ease,box-shadow .12s ease,background-color .15s ease,color .15s ease}
 .seg button:active{transform:translateY(1px) scale(.97)}
 .seg button.sel{background:var(--acc);color:var(--acc-text);box-shadow:inset 0 2px 4px rgba(0,0,0,.14), 0 3px 10px var(--ring)}
-.gradebar{background:var(--ref-bg);border-radius:0 12px 12px 0;border-left:3px solid var(--ref-acc);padding:11px 14px;margin:10px 0;font-size:12px;line-height:1.4;letter-spacing:-.01em}
+.gradebar{background:var(--ref-bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:12px;line-height:1.4;letter-spacing:-.01em}
 .gradebar b{color:var(--ref-acc);font-size:12px;font-weight:700;letter-spacing:-.01em}
 .gradebar span{display:block;color:var(--ref);font-size:12px;font-weight:500;margin-top:2px;line-height:1.4;letter-spacing:-.01em}
 a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
@@ -488,10 +489,10 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0}
 .toggle-row .tl{font-size:14px;font-weight:700;color:var(--label);letter-spacing:-.01em;min-width:0}
 .toggle-ctl{display:inline-flex;align-items:center;gap:8px;flex:none}
-.toggle-state{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--mut2);min-width:26px;text-align:right;font-variant-numeric:tabular-nums}
+.toggle-state{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--mut);min-width:26px;text-align:right;font-variant-numeric:tabular-nums}
 .toggle-state.on{color:var(--acc)}
 /* 무료 서비스 '무료' 배지 · 검증 실패 중앙 경고 배너 (2026-12-20 v27.18) */
-.fbadge{display:inline-block;margin-left:5px;padding:1px 7px 2px;border-radius:999px;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line2);font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:0;vertical-align:1px;white-space:nowrap}
+.fbadge{display:inline-block;margin-left:5px;padding:1px 7px 2px;border-radius:999px;background:var(--acc-soft);color:var(--acc);border:1px solid var(--line2);font-size:11.5px;font-weight:700;line-height:1.35;letter-spacing:0;vertical-align:1px;white-space:nowrap}
 /* 무료 서비스 카드 컴팩트 — 중복 서브헤딩 제거·간결 안내 (2026-12-20 v27.19) */
 #freeCard{padding:14px 15px}
 #freeCard .hrow{margin:0 0 3px}
@@ -499,7 +500,7 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 #freeCard #freeWrap{margin-top:6px}
 #freeCard #freeWrap label.f{font-size:13px;line-height:1.3;margin:8px 0 2px}
 #freeCard #freeWrap label.f:first-child{margin-top:0}
-#freeCard #freeWrap .hint{font-size:11px;line-height:1.35;margin:0 0 4px}
+#freeCard #freeWrap .hint{font-size:11.5px;line-height:1.35;margin:0 0 4px}
 #freeCard #freeWrap .hint .sline{margin-top:2px}
 #freeCard #freeWrap input[type=url]{padding:9px 12px;font-size:14px}
 #freeCard #freeWrap .err{margin-top:5px}
@@ -514,6 +515,15 @@ textarea#note{min-height:0;height:48px;padding:11px 15px;line-height:1.5;resize:
 textarea#note::placeholder{font-size:14px;letter-spacing:-.02em}
 @media(max-width:340px){textarea#note::placeholder{font-size:12px}}
 /* 키워드 안내 박스 줄 간격 */
+/* v28 — 떠 있는 말풍선(.q-bubble)이 ? 위로 ~33px 뜨므로 위 내용과 겹치지 않게 자리 확보 */
+#kwGuide{padding-top:16px}
+label.f.frow.has-bubble{margin-top:22px}
+/* v28 — 여러 줄 안내 문장 불릿 + hanging indent (참고사항 박스·여러 줄 hint) */
+#kwGuide .kwg-p{position:relative;padding-left:12px;margin:0 0 3px}
+#kwGuide .kwg-p::before{content:"•";position:absolute;left:1px;top:0;color:var(--ref-acc);font-weight:700;line-height:inherit}
+.hint-bul .bli{position:relative;display:block;padding-left:12px;margin-top:6px}
+.hint-bul .bli:first-child{margin-top:0}
+.hint-bul .bli::before{content:"•";position:absolute;left:1px;top:0;color:var(--ref-acc);font-weight:700;line-height:inherit}
 #kwGuide .kwg-p{margin:0 0 3px}
 #kwGuide .note{margin:4px 0 0}
 #kwGuide .kwg-tail{margin:4px 0 0}
@@ -565,8 +575,11 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 .chip.sel,.chip.sel:hover{background:#18181B;border-color:#18181B;box-shadow:inset 0 2px 5px rgba(0,0,0,.22), 0 0 0 3px rgba(24,24,27,.10)}
 .chip.sel:active{background:#000;box-shadow:inset 0 2px 5px rgba(0,0,0,.30), 0 0 0 2px rgba(24,24,27,.10)}
 /* 4단계 키워드 안내 속 '핵심 팁'도 참고 안내 영역 — 좌측 바·음영만 명함 퍼플로 (접기 토글은 블랙 유지) */
-.kwx-tip{border-left-color:var(--ref-acc);background:var(--ref-bg);color:#44377E}
+.kwx-tip{border-color:rgba(201,163,95,.42);background:var(--ref-bg);color:#44377E}
 .kwx-tip .kwx-hl{text-decoration-color:var(--ref-acc)}
+.qcard{border-color:rgba(201,163,95,.40)}
+.gradebar{border-color:rgba(201,163,95,.42)}
+.info{border-color:rgba(201,163,95,.34)}
 </style>
 <!--theme:end-->
 <!--motion:start-->
@@ -689,7 +702,7 @@ header.hd .menu-wrap{position:relative;flex:none}
 header.hd .menu-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#FFFFFF;box-shadow:none}
 header.hd .menu-btn:hover{background:rgba(255,255,255,.18);border-color:#C9A35F;color:#FFFFFF}
 .hd-sub .progress{margin:0;gap:6px;padding:0 0 14px}
-.hd-sub .pstep{color:#988FB2;font-size:11px;font-weight:600;padding:9px 2px 0;border-top:2px solid rgba(255,255,255,.16);white-space:normal;transition:color .2s,border-color .2s}
+.hd-sub .pstep{color:#988FB2;font-size:11.5px;font-weight:600;padding:9px 2px 0;border-top:2px solid rgba(255,255,255,.16);white-space:normal;transition:color .2s,border-color .2s}
 .hd-sub .pstep .bar{display:none}
 .hd-sub .pstep .pnum{display:block;font-size:9.5px;letter-spacing:.1em;font-weight:800;color:#8B80A8;margin:0 0 2px;font-variant-numeric:tabular-nums}
 .hd-sub .pstep .plbl{display:block;line-height:1.25}
@@ -727,7 +740,7 @@ h3.segl{font-size:13px;font-weight:700;color:var(--label);margin:18px 0 8px;lett
 /* 진행 조건 — 화이트 카드 + 골드 테두리 박스 (배경 노란기 제거: 크림 바탕 → 화이트) */
 #condCard{background:#FFFFFF;border:1px solid #D8C193;border-radius:6px;box-shadow:none;padding:16px 18px}
 #step1 #condCard h2{font-size:14.5px;line-height:1.35;color:#231340}
-#condCard .gradebar{background:transparent;border-left:0;padding:0;margin:2px 0 8px}
+#condCard .gradebar{background:transparent;border:0;padding:0;margin:2px 0 8px}
 #condCard .gradebar b{color:#9A7A3C;font-size:12px}
 #condCard .gradebar span{color:#5E596B;font-size:12px;line-height:1.4}
 #condCard h3{color:#9A7A3C;font-size:11.5px;font-weight:800;letter-spacing:.02em;margin:12px 0 4px}
@@ -865,9 +878,11 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 .btn.primary.submit-purple:hover,.btn.submit-purple:hover{background:#D2AE6C;box-shadow:0 4px 0 #A6853F, 0 10px 22px rgba(201,163,95,.4)}
 .btn.primary.submit-purple:active,.btn.submit-purple:active{background:#B8924F;box-shadow:0 0 0 #A6853F, 0 2px 6px rgba(201,163,95,.25)}
 /* 참고 안내 영역 — 골드 톤 유지, 보라 잔재(포커스 링 등) 제거 */
-.kwx-tip{border-left-color:var(--ref-acc);background:var(--ref-bg);color:#5A4A22}
+.kwx-tip{border-color:rgba(201,163,95,.42);background:var(--ref-bg);color:#5A4A22}
 .kwx-tip .kwx-hl{text-decoration-color:var(--ref-acc)}
 .qcard{border-color:rgba(201,163,95,.40)}
+.gradebar{border-color:rgba(201,163,95,.42)}
+.info{border-color:rgba(201,163,95,.34)}
 
 </style>
 <style id="v27">
@@ -959,7 +974,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="err" data-err="people"></div>
 <div id="offerWrap">
 <label class="f frow"><span class="fn">제공내역 <span class="req">*</span></span><button type="button" class="q" data-help="offer" aria-expanded="false" aria-label="제공내역 작성 도움말">?</button></label>
-<p class="hint">리뷰어 1인에게 제공하는 제품과 수량을 자세히 작성해주세요.<span class="sline">세트인 경우, 세트 구성을 모두 적어주세요.</span><span class="sline">신청 시 회원이 참고할 내용이 있다면 함께 적어주시면 좋아요!</span><span class="sline">(ex. 아기 개월수, 신청 가능한 휴대폰 기종 등)</span></p>
+<p class="hint hint-bul"><span class="bli">리뷰어 1인에게 제공하는 제품과 수량을 자세히 작성해주세요.</span><span class="bli">세트인 경우, 세트 구성을 모두 적어주세요.</span><span class="bli">신청 시 회원이 참고할 내용이 있다면 함께 적어주시면 좋아요!</span><span class="bli">(ex. 아기 개월수, 신청 가능한 휴대폰 기종 등)</span></p>
 <textarea id="offer" rows="3" placeholder="예) 수분 크림 50ml 본품 1개"></textarea>
 <div class="err" data-err="offer">제공내역을 입력해주세요.</div>
 <label class="f frow"><span class="fn">제품링크 (1개만 가능)</span><button type="button" class="q" data-help="link" aria-expanded="false" aria-label="제품링크 작성 도움말">?</button></label>
@@ -970,7 +985,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 <div class="card">
 <h2>캠페인 이미지</h2>
-<p class="desc">캠페인의 [모집 페이지]에 세팅될 이미지예요. <span style="white-space:nowrap">(리뷰에 사용되는 이미지 X)</span><span class="sline">캠페인에는 썸네일과 상세페이지가 각 1장씩 사용됩니다.</span><span class="sline">JPG·JPEG·PNG·ZIP으로 첨부 가능 (PNG는 JPG로 자동 변환) / GIF·영상(mp4 포함) 첨부 불가</span><span class="sline">리뷰에 사용해야 할 이미지가 있다면 리뷰어 전달용 추가자료로 첨부해주셔야해요!</span></p>
+<p class="desc hint-bul"><span class="bli">캠페인의 [모집 페이지]에 세팅될 이미지예요. <span style="white-space:nowrap">(리뷰에 사용되는 이미지 X)</span></span><span class="bli">캠페인에는 썸네일과 상세페이지가 각 1장씩 사용됩니다.</span><span class="bli">JPG·JPEG·PNG·ZIP으로 첨부 가능 (PNG는 JPG로 자동 변환) / GIF·영상(mp4 포함) 첨부 불가</span><span class="bli">리뷰에 사용해야 할 이미지가 있다면 리뷰어 전달용 추가자료로 첨부해주셔야해요!</span></p>
 <label class="f frow"><span class="fn">썸네일 이미지 (선택)</span><button type="button" class="q" data-help="thumb" aria-expanded="false" aria-label="썸네일 이미지 도움말">?</button></label>
 <p class="hint">텍스트·로고 없는 제품컷 1장<span class="sline">제한 규격: 가로×세로 = 1:1 · 최소 400px 이상 <span style="white-space:nowrap">(작으면 픽셀·화질이 깨져요!)</span></span></p>
 <div class="filebox">
@@ -982,7 +997,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="preview" id="thumbPrev"></div><div class="warn hidden" id="thumbWarn"></div></div>
 <div class="err" data-err="thumb"></div>
 <label class="f frow"><span class="fn">상세페이지 이미지 (선택)</span><button type="button" class="q" data-help="detail" aria-expanded="false" aria-label="상세페이지 이미지 도움말">?</button></label>
-<p class="hint">회원이 제품의 정보를 미리 확인할 수 있는 이미지를 전달해주세요.<span class="sline">여러 장일 경우 순서대로 번호를 붙여주시면 1장으로 합본해드릴게요. 넘버링이 되어있지 않으면 순서가 섞일 수 있어요.</span><span class="sline">제한 규격: 가로 최소 800px 이상 × 세로 최대 30,000px 이하 <span style="white-space:nowrap">(작으면 픽셀·화질이 깨져요!)</span></span></p>
+<p class="hint hint-bul"><span class="bli">회원이 제품의 정보를 미리 확인할 수 있는 이미지를 전달해주세요.</span><span class="bli">여러 장일 경우 순서대로 번호를 붙여주시면 1장으로 합본해드릴게요. 넘버링이 되어있지 않으면 순서가 섞일 수 있어요.</span><span class="bli">제한 규격: 가로 최소 800px 이상 × 세로 최대 30,000px 이하 <span style="white-space:nowrap">(작으면 픽셀·화질이 깨져요!)</span></span></p>
 <div class="filebox">
 <input type="file" id="detailFiles" class="file-input" accept="image/*" multiple>
 <label class="file-drop" for="detailFiles"><span class="fico">📷</span><b>상세페이지 이미지 선택</b><span>JPG · JPEG · PNG / 여러 장 선택 가능</span></label>
@@ -1078,8 +1093,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="hrow"><h2>무료 서비스 (선택)<span class="fbadge">무료</span></h2><span class="toggle-ctl"><span class="toggle-state" id="freeToggleState">OFF</span><label class="switch"><input type="checkbox" id="freeToggle" aria-label="스마트스토어 알림받기 &amp; 찜하기 무료 서비스 사용"><i></i></label></span></div>
 <p class="desc free-intro">미작성 시 자동 미진행돼요. (원하시는 경우에만 켜주세요)</p>
 <div id="freeWrap" class="hidden">
-<label class="f" for="freeNotifyLink">스마트스토어 알림받기 링크</label>
-<p class="hint">스마트스토어만 가능해요.</p>
+<label class="f" for="freeNotifyLink">스마트스토어 알림받기 링크 <span style="font-size:11.5px;font-weight:400;color:var(--note);letter-spacing:-.01em">(스마트스토어만 가능)</span></label>
 <input type="url" id="freeNotifyLink" placeholder="https://">
 <label class="f" for="freeWishLink">찜하기 링크</label>
 <p class="hint">캠페인을 진행하는 제품과 동일한 제품의 링크로 작성해주세요.<span class="sline">스마트스토어, 자사몰 등 찜하기 기능이 있다면 모두 가능해요. (장바구니 불가)</span></p>
@@ -1496,8 +1510,8 @@ function renderStep4(){var t=T();if(!t)return;
   return '<label class="f">'+s.name+(s.req?' <span class="req">*</span>':" (선택)")+'</label><p class="hint">'+s.hint+'</p>'
    +'<textarea id="'+s.id+'" class="mta" rows="3" placeholder="'+(s.req?"1. \n2. \n3. ":"없으면 비워두셔도 돼요.")+'"></textarea>'
    +'<div class="err" data-err="'+s.id+'">'+s.name+josaEul(s.name)+" 입력해주세요.</div>"}).join("");
- if(t.ch==="블로그")h+='<label class="f frow"><span class="fn">블로그에 기재할 링크 (선택)</span><span class="kwg-help"><button type="button" class="q-bubble" onclick="var n=this.nextElementSibling;if(n)n.click();" aria-label="검수링크 가이드">검수링크 가이드</button><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></span></label>'
-  +'<p class="hint">레뷰 시스템에 등록할 검수용 링크예요.<span class="sline">등록된 링크 중 최소 1개 이상 기재되며, 여러 개 등록 시 모두 작성은 보장 불가해요.</span><span class="sline">3개 이상 작성할 경우 검수링크 시스템에는 등록되지 않습니다. 자세한 안내는 우측 [물음표 아이콘]에서 가이드를 참고해주세요.</span></p>'
+ if(t.ch==="블로그")h+='<label class="f frow has-bubble"><span class="fn">블로그에 기재할 링크 (선택)</span><span class="kwg-help"><button type="button" class="q-bubble" onclick="var n=this.nextElementSibling;if(n)n.click();" aria-label="검수링크 가이드">검수링크 가이드</button><button type="button" class="q" data-help="reviewlink" aria-expanded="false" aria-label="검수용 링크 도움말">?</button></span></label>'
+  +'<p class="hint hint-bul"><span class="bli">레뷰 시스템에 등록할 검수용 링크예요.</span><span class="bli">등록된 링크 중 최소 1개 이상 기재되며, 여러 개 등록 시 모두 작성은 보장 불가해요.</span><span class="bli">3개 이상 작성할 경우 검수링크 시스템에는 등록되지 않습니다. 자세한 안내는 우측 [물음표 아이콘]에서 가이드를 참고해주세요.</span></p>'
   +'<input type="hidden" id="blogLinks"><div id="blogLinkRows"></div><div class="err" data-err="blogLinks"></div>';
  if(t.ch==="유튜브")h+='<label class="f">예시영상 링크 (선택)</label>'
   +'<p class="hint">원하는 느낌의 레퍼런스 영상이 있으면 한 줄에 하나씩 적어주세요.</p>'
@@ -1552,20 +1566,20 @@ function renderStep4(){var t=T();if(!t)return;
    +'</div></details>'
    +'<div class="err" data-err="blogKw"></div>';
  }else if(t.ch==="인스타그램"||S.typeId==="clip"){
-  c='<label class="f frow"><span class="fn">해시태그 (선택)</span><button type="button" class="q" data-help="hashtag" aria-expanded="false" aria-label="해시태그 도움말">?</button></label><p class="hint" id="hashHint"><span id="hashHintText">#협찬은 고정으로 들어가요. 직접 설정은 최대 4개까지, # 없이 쉼표로 구분해주세요.</span> <span id="hashHintCount">(최대 4개 중 / 현재 0개)</span></p>'
+  c='<label class="f frow"><span class="fn">해시태그 (선택)</span><button type="button" class="q" data-help="hashtag" aria-expanded="false" aria-label="해시태그 도움말">?</button></label><p class="hint hint-bul" id="hashHint"><span class="bli">#협찬은 고정으로 들어가요.</span><span class="bli">직접 설정은 최대 4개까지, # 없이 쉼표로 구분해주세요. <span id="hashHintCount">(최대 4개 중 / 현재 0개)</span></span></p>'
    +'<div style="display:flex;gap:8px;align-items:center"><span class="gchip hashchip">#협찬</span><div class="field" style="flex:1;min-width:0"><input type="text" id="hashtags" placeholder="예) 수분크림, 데일리케어"><span class="unit hashcount" id="hashCount">0/4</span></div></div>'
    +'<div class="err" data-err="hashtags"></div>';
   if(t.ch==="인스타그램")c+='<label class="f">인스타그램 계정 <span class="req">*</span></label>'
-   +'<p class="hint">텍스트 또는 콘텐츠 중 계정 태그 1회가 들어가요.<span class="sline">태그의 위치 지정은 불가능해요. 원하는 태그 위치가 있다면 미션에 적어주세요. (권장이며, 보장은 불가)</span></p>'
+   +'<p class="hint hint-bul"><span class="bli">텍스트 또는 콘텐츠 중 계정 태그 1회가 들어가요.</span><span class="bli">태그의 위치 지정은 불가능해요. 원하는 태그 위치가 있다면 미션에 적어주세요. (권장이며, 보장은 불가)</span></p>'
    +'<div style="display:flex;gap:8px;align-items:center"><span>@</span><input type="text" id="instaAccount" placeholder="revu.brand.official"></div>'
    +'<div class="err" data-err="instaAccount">태그할 인스타그램 계정을 입력해주세요.</div>';
   else c+='<label class="f">상품ID (선택)</label>'
-   +'<p class="hint">스마트스토어 판매자 광고주만 적어주세요. 제품링크 뒷자리 번호예요. 쇼핑스티커에 사용돼요. 예) brand.naver.com/revu/products/1234567800 → 1234567800</p>'
+   +'<p class="hint hint-bul"><span class="bli">스마트스토어 판매자 광고주만 적어주세요.</span><span class="bli">제품링크 뒷자리 번호예요. 쇼핑스티커에 사용돼요. 예) brand.naver.com/revu/products/1234567800 → 1234567800</span></p>'
    +'<input type="text" id="productId" placeholder="숫자만 입력"><div class="err" data-err="productId">상품ID는 숫자만 입력해주세요.</div>';
  }else if(t.ch==="유튜브"){
-  c='<label class="f frow"><span class="fn">제목키워드 (최대 3개) <span class="req">*</span></span><button type="button" class="q" data-help="keyword" aria-expanded="false" aria-label="키워드 도움말">?</button></label><p class="hint">쉼표로 구분해주세요. 유료광고 표기는 필수로 포함돼요.</p>'
+  c='<label class="f frow"><span class="fn">제목키워드 (최대 3개) <span class="req">*</span></span><button type="button" class="q" data-help="keyword" aria-expanded="false" aria-label="키워드 도움말">?</button></label><p class="hint hint-bul"><span class="bli">쉼표로 구분해주세요.</span><span class="bli">유료광고 표기는 필수로 포함돼요.</span></p>'
    +'<input type="text" id="ytTitleKw" placeholder="예) 수분크림, 겨울스킨케어">'
-   +'<label class="f">태그 (최대 10개) (선택)</label><p class="hint">해시태그가 아니에요. 해시태그가 필요하면 미션에 적어주세요.</p>'
+   +'<label class="f">태그 (최대 10개) (선택)</label><p class="hint hint-bul"><span class="bli">해시태그가 아니에요.</span><span class="bli">해시태그가 필요하면 미션에 적어주세요.</span></p>'
    +'<input type="text" id="ytTags" placeholder="예) 스킨케어, 보습, 데일리루틴"><div class="err" data-err="ytKw"></div>';
  }else if(S.typeId==="purchase-only"){
   c='';
