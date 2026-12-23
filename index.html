@@ -510,9 +510,9 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 #footAlert::before{content:"⚠";flex:none;font-size:16px;line-height:1;color:var(--caution)}
 #footAlert.in{opacity:1;transform:translateY(-50%) scale(1)}
 @media (prefers-reduced-motion:reduce){#footAlert{transition:opacity .01s linear;transform:translateY(-50%)}}
-/* 비고 입력칸 1줄 */
-textarea#note{min-height:0;height:48px;padding:11px 15px;line-height:1.5;resize:none;overflow-y:auto}
-textarea#note::placeholder{font-size:14px;letter-spacing:-.02em}
+/* 비고 입력칸 — 예시 2건 placeholder 전체 표시 (2026-12-23) */
+textarea#note{min-height:124px;height:auto;padding:11px 15px;line-height:1.5;resize:none;overflow-y:auto}
+textarea#note::placeholder{font-size:13px;line-height:1.5;letter-spacing:-.02em}
 @media(max-width:340px){textarea#note::placeholder{font-size:12px}}
 /* 키워드 안내 박스 줄 간격 */
 /* v28 — 떠 있는 말풍선(.q-bubble)이 ? 위로 ~33px 뜨므로 위 내용과 겹치지 않게 자리 확보 */
@@ -1112,7 +1112,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="card">
 <h2>비고</h2>
 <p class="desc">담당자에게 따로 전달하실 내용이 있으면 적어주세요. 비워두셔도 돼요.</p>
-<textarea id="note" rows="1" placeholder="전달하실 내용이 있다면 자유롭게 적어주세요."></textarea>
+<textarea id="note" rows="4" placeholder="[예시 1] 2월 5일 출고 불가해요!&#10;&#10;[예시 2] 12월에 진행했던 10차 A제품 00명 캠페인과 동일한 내용으로 부탁드려요! (썸네일, 상세이미지 동일)"></textarea>
 </div>
 <div class="card" id="contactCard">
 <h2>담당자 정보</h2>
