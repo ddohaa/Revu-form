@@ -643,6 +643,9 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 /* v28.4 — 네이버 클립: 해시태그는 미션 카드 안으로, 상품ID 카드는 제목 아래 3줄 안내 */
 #missionHashArea .err{margin-top:6px}
 #pidHint .bli{overflow-wrap:anywhere}
+/* v28.5 — 상품ID 예시: '예) URL' 한 줄 + '→ 번호' 다음 줄 (360px 12px / 355px 이하 10.5px) */
+#pidHint .bli:nth-child(3){font-size:12px}
+@media(max-width:355px){#pidHint .bli:nth-child(3){font-size:10.5px}}
 .opt-desc-list{margin-top:6px}
 .opt-p{display:block;position:relative;padding-left:11px;font-size:12px;line-height:1.5;color:var(--mut)}
 .opt-p+.opt-p{margin-top:4px}
@@ -1639,7 +1642,7 @@ function renderStep4(){var t=T();if(!t)return;
     +'<div class="err" data-err="instaAccount">태그할 인스타그램 계정을 입력해주세요.</div>';
   }else{
    mh=hashtagBlockHTML();
-   c='<p class="hint hint-bul" id="pidHint"><span class="bli">쇼핑스티커에 사용돼요.</span><span class="bli">제품링크 뒷자리 번호예요.(스마트스토어만 가능)</span><span class="bli">예) brand.naver.com/revu/products/1234567800 → 1234567800</span></p>'
+   c='<p class="hint hint-bul" id="pidHint"><span class="bli">쇼핑스티커에 사용돼요.</span><span class="bli">제품링크 뒷자리 번호예요.(스마트스토어만 가능)</span><span class="bli">예) brand.naver.com/revu/<wbr>products/<wbr>1234567800 <br>→ 1234567800</span></p>'
     +'<input type="text" id="productId" placeholder="숫자만 입력"><div class="err" data-err="productId">상품ID는 숫자만 입력해주세요.</div>';
   }
  }else if(t.ch==="유튜브"){
