@@ -510,9 +510,9 @@ a{color:var(--acc);text-decoration:underline;text-underline-offset:2px;text-deco
 #footAlert::before{content:"⚠";flex:none;font-size:16px;line-height:1;color:var(--caution)}
 #footAlert.in{opacity:1;transform:translateY(-50%) scale(1)}
 @media (prefers-reduced-motion:reduce){#footAlert{transition:opacity .01s linear;transform:translateY(-50%)}}
-/* 비고 입력칸 — 예시 2건 placeholder 전체 표시 (2026-12-23) */
-textarea#note{min-height:124px;height:auto;padding:11px 15px;line-height:1.5;resize:none;overflow-y:auto}
-textarea#note::placeholder{font-size:13px;line-height:1.5;letter-spacing:-.02em}
+/* 비고 입력칸 — 약 3.5줄 높이 + 예시 2건 placeholder 전체 표시 (2026-12-24 v28.4) */
+textarea#note{min-height:102px;height:auto;padding:8px 15px;line-height:1.5;resize:none;overflow-y:auto}
+textarea#note::placeholder{font-size:13px;line-height:1.25;letter-spacing:-.02em}
 @media(max-width:340px){textarea#note::placeholder{font-size:12px}}
 /* 키워드 안내 박스 줄 간격 */
 /* v28 — 떠 있는 말풍선(.q-bubble)이 ? 위로 ~33px 뜨므로 위 내용과 겹치지 않게 자리 확보 */
@@ -640,6 +640,9 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 .field input#hashtags{padding-right:56px}
 .field .unit.hashcount{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .field .unit.hashcount.over{color:var(--err);font-weight:800}
+/* v28.4 — 네이버 클립: 해시태그는 미션 카드 안으로, 상품ID 카드는 제목 아래 3줄 안내 */
+#missionHashArea .err{margin-top:6px}
+#pidHint .bli{overflow-wrap:anywhere}
 .opt-desc-list{margin-top:6px}
 .opt-p{display:block;position:relative;padding-left:11px;font-size:12px;line-height:1.5;color:var(--mut)}
 .opt-p+.opt-p{margin-top:4px}
@@ -1069,6 +1072,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 </div>
 <p class="desc" id="missionDesc"><span class="sline">너무 긴 미션은 비슷한 리뷰가 작성될 수 있어서 추천하지 않아요. 3~5가지로 간결하게 적어주시면 좋아요.</span><span class="sline">중요한 미션은 ★ 표시를 붙여주세요.</span></p>
 <div id="missionArea"></div>
+<div id="missionHashArea" class="hidden"></div>
 </div>
 <div class="card" id="chCard"><h2>키워드</h2><div id="channelArea"></div></div>
 <div class="card" id="guideCard">
@@ -1145,7 +1149,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <div class="card">
 <h2>비고</h2>
 <p class="desc">담당자에게 따로 전달하실 내용이 있으면 적어주세요. 비워두셔도 돼요.</p>
-<textarea id="note" rows="4" placeholder="[예시 1] 2월 5일 출고 불가해요!&#10;&#10;[예시 2] 12월에 진행했던 10차 A제품 00명 캠페인과 동일한 내용으로 부탁드려요! (썸네일, 상세이미지 동일)"></textarea>
+<textarea id="note" rows="3" placeholder="[예시 1] 2월 5일 출고 불가해요!&#10;&#10;[예시 2] 12월에 진행했던 10차 A제품 00명 캠페인과 동일한 내용으로 부탁드려요! (썸네일, 상세이미지 동일)"></textarea>
 </div>
 <div class="card" id="contactCard">
 <h2>담당자 정보</h2>
@@ -1163,8 +1167,8 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <p class="hint">캠페인 기획 중 확인이 필요한 부분이 있다면 별도 연락을 드릴 수 있습니다.</p>
 <div class="privacy" id="privacyNote"><b>개인정보 수집·이용 안내</b>
 <span class="prow"><em>수집 항목</em>담당자 성함·연락처·이메일</span>
-<span class="prow"><em>수집 목적</em>캠페인 진행 안내 및 회신</span>
-<span class="prow"><em>보유 기간</em>목적 달성 시까지 (목적 달성 후 지체 없이 파기)</span>
+<span class="prow"><em>수집 목적</em>캠페인 진행 안내·회신 및 사후 문의 대응</span>
+<span class="prow"><em>보유 기간</em>삭제 요청 시까지 (요청 시 지체 없이 파기)</span>
 <span class="prow"><em>안내</em>입력하신 정보는 위 목적 외에는 사용되지 않습니다.</span>
 </div>
 </div>
@@ -1197,7 +1201,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 <input type="checkbox" id="agree">
 <span class="t"><b>사전 안내를 확인했고, 위 내용으로 캠페인 진행을 요청합니다.</b>
 <span class="sub">제출 후 수정이 어려우니 작성 내용을 한 번 더 확인해주세요.</span></span></label>
-<p class="privacy-inline" id="privacySubmitNote">담당자 성함·연락처·이메일은 캠페인 진행 안내 및 회신 목적으로 수집·이용되며, 목적 달성 시까지 보관합니다.</p>
+<p class="privacy-inline" id="privacySubmitNote">담당자 성함·연락처·이메일은 캠페인 진행 안내·회신 및 사후 문의 대응 목적으로 수집·이용되며, 삭제 요청 시 지체 없이 파기합니다.</p>
 <div class="err" data-err="agree">사전 안내 확인에 동의해주세요.</div>
 </div>
 <div class="sheet-foot">
@@ -1556,6 +1560,10 @@ function missionSections(){var id=S.typeId,t=T();
  if(t.ch==="유튜브"){var yShort=(t.form==="쇼츠");
   return[{id:"m1",name:yShort?"쇼츠 미션":"영상 미션",req:0,hint:(yShort?"쇼츠":"영상")+" 구성·어필 포인트를 적어주세요."}]}
  return[{id:"m1",name:"구매평 미션",req:0,hint:"배송·포장 상태, 사용감, 재구매 의향처럼 구매평에서 꼭 봤으면 하는 점을 적어주세요."}]}
+/* 해시태그 입력 블록 — 인스타그램은 키워드 카드, 네이버 클립은 미션 카드 안 #missionHashArea에 둔다 (2026-12-24 v28.4) */
+function hashtagBlockHTML(){return '<label class="f frow"><span class="fn">해시태그 (선택)</span><button type="button" class="q" data-help="hashtag" aria-expanded="false" aria-label="해시태그 도움말">?</button></label><p class="hint hint-bul" id="hashHint"><span class="bli">#협찬은 고정으로 들어가요.</span><span class="bli">직접 설정은 최대 4개까지, # 없이 쉼표로 구분해주세요. <span id="hashHintCount">(최대 4개 중 / 현재 0개)</span></span></p>'
+ +'<div style="display:flex;gap:8px;align-items:center"><span class="gchip hashchip">#협찬</span><div class="field" style="flex:1;min-width:0"><input type="text" id="hashtags" placeholder="예) 수분크림, 데일리케어"><span class="unit hashcount" id="hashCount">0/4</span></div></div>'
+ +'<div class="err" data-err="hashtags"></div>'}
 function renderStep4(){var t=T();if(!t)return;
  $("missionGuarantee").innerHTML=t.guarantee.map(esc).join(" · ")+(t.check&&t.check.length?'<span class="gcheck">'+t.check.map(esc).join(" · ")+"</span>":"");
  var secs=missionSections();
@@ -1573,7 +1581,7 @@ function renderStep4(){var t=T();if(!t)return;
   +'<p class="hint">원하는 느낌의 레퍼런스 영상이 있으면 한 줄에 하나씩 적어주세요.</p>'
   +'<textarea id="ytExamples" rows="2" placeholder="https://"></textarea><div class="err" data-err="ytExamples"></div>';
  $("missionArea").innerHTML=h;
- var c="";
+ var c="",mh="";
  if(t.ch==="블로그"){
   c='<div class="info kwg" id="kwGuide">'
    +'<div class="kwg-h">참고사항<span class="kwg-help"><button type="button" class="q-bubble" onclick="var n=this.nextElementSibling;if(n)n.click();" aria-label="키워드 예시보기">예시보기</button><button type="button" class="q" data-help="keyword" aria-expanded="false" aria-label="키워드 도움말">?</button></span></div>'
@@ -1622,16 +1630,18 @@ function renderStep4(){var t=T();if(!t)return;
    +'</div></details>'
    +'<div class="err" data-err="blogKw"></div>';
  }else if(t.ch==="인스타그램"||S.typeId==="clip"){
-  c='<label class="f frow"><span class="fn">해시태그 (선택)</span><button type="button" class="q" data-help="hashtag" aria-expanded="false" aria-label="해시태그 도움말">?</button></label><p class="hint hint-bul" id="hashHint"><span class="bli">#협찬은 고정으로 들어가요.</span><span class="bli">직접 설정은 최대 4개까지, # 없이 쉼표로 구분해주세요. <span id="hashHintCount">(최대 4개 중 / 현재 0개)</span></span></p>'
-   +'<div style="display:flex;gap:8px;align-items:center"><span class="gchip hashchip">#협찬</span><div class="field" style="flex:1;min-width:0"><input type="text" id="hashtags" placeholder="예) 수분크림, 데일리케어"><span class="unit hashcount" id="hashCount">0/4</span></div></div>'
-   +'<div class="err" data-err="hashtags"></div>';
-  if(t.ch==="인스타그램")c+='<label class="f">인스타그램 계정 <span class="req">*</span></label>'
-   +'<p class="hint hint-bul"><span class="bli">텍스트 또는 콘텐츠 중 계정 태그 1회가 들어가요.</span><span class="bli">태그의 위치 지정은 불가능해요. 원하는 태그 위치가 있다면 미션에 적어주세요. (권장이며, 보장은 불가)</span></p>'
-   +'<div style="display:flex;gap:8px;align-items:center"><span>@</span><input type="text" id="instaAccount" placeholder="revu.brand.official"></div>'
-   +'<div class="err" data-err="instaAccount">태그할 인스타그램 계정을 입력해주세요.</div>';
-  else c+='<label class="f">상품ID (선택)</label>'
-   +'<p class="hint hint-bul"><span class="bli">스마트스토어 판매자 광고주만 적어주세요.</span><span class="bli">제품링크 뒷자리 번호예요. 쇼핑스티커에 사용돼요. 예) brand.naver.com/revu/products/1234567800 → 1234567800</span></p>'
-   +'<input type="text" id="productId" placeholder="숫자만 입력"><div class="err" data-err="productId">상품ID는 숫자만 입력해주세요.</div>';
+  /* 인스타그램: 해시태그 + 계정태그. 네이버 클립은 해시태그를 미션 카드(#missionHashArea)로 통합하고 키워드 카드는 상품ID만 (2026-12-24 v28.4) */
+  if(t.ch==="인스타그램"){
+   c=hashtagBlockHTML()
+    +'<label class="f">인스타그램 계정 <span class="req">*</span></label>'
+    +'<p class="hint hint-bul"><span class="bli">텍스트 또는 콘텐츠 중 계정 태그 1회가 들어가요.</span><span class="bli">태그의 위치 지정은 불가능해요. 원하는 태그 위치가 있다면 미션에 적어주세요. (권장이며, 보장은 불가)</span></p>'
+    +'<div style="display:flex;gap:8px;align-items:center"><span>@</span><input type="text" id="instaAccount" placeholder="revu.brand.official"></div>'
+    +'<div class="err" data-err="instaAccount">태그할 인스타그램 계정을 입력해주세요.</div>';
+  }else{
+   mh=hashtagBlockHTML();
+   c='<p class="hint hint-bul" id="pidHint"><span class="bli">쇼핑스티커에 사용돼요.</span><span class="bli">제품링크 뒷자리 번호예요.(스마트스토어만 가능)</span><span class="bli">예) brand.naver.com/revu/products/1234567800 → 1234567800</span></p>'
+    +'<input type="text" id="productId" placeholder="숫자만 입력"><div class="err" data-err="productId">상품ID는 숫자만 입력해주세요.</div>';
+  }
  }else if(t.ch==="유튜브"){
   c='<label class="f frow"><span class="fn">제목키워드 (최대 3개) <span class="req">*</span></span><button type="button" class="q" data-help="keyword" aria-expanded="false" aria-label="키워드 도움말">?</button></label><p class="hint hint-bul"><span class="bli">쉼표로 구분해주세요.</span><span class="bli">유료광고 표기는 필수로 포함돼요.</span></p>'
    +'<input type="text" id="ytTitleKw" placeholder="예) 수분크림, 겨울스킨케어">'
@@ -1640,8 +1650,9 @@ function renderStep4(){var t=T();if(!t)return;
  }else if(S.typeId==="purchase-only"){
   c='';
  }
+ $("missionHashArea").innerHTML=mh;$("missionHashArea").classList.toggle("hidden",!mh);
  $("channelArea").innerHTML=c;$("chCard").classList.toggle("hidden",S.typeId==="purchase-only");restoreInputs();if($("blogLinkRows"))renderBlogLinks();if($("ytDescLinkRows"))renderYtDescLinks();
- syncChCardTitle();var pidEl=$("productId");if(pidEl)pidEl.addEventListener("input",syncChCardTitle);
+ syncMissionCardTitle();syncChCardTitle();var pidEl=$("productId");if(pidEl)pidEl.addEventListener("input",syncChCardTitle);
  ["titleKw","bodyKw","hashtags"].forEach(function(id){var el=$(id);if(el)el.oninput=updateCounts});updateCounts()}
 function syncBlogLinks(){var h=$("blogLinks");if(!h)return;var arr=Array.prototype.map.call(document.querySelectorAll("[data-blink]"),function(el){return el.value});h.value=arr.map(function(x){return String(x||"").trim()}).filter(Boolean).join("\n")}
 function renderBlogLinks(arr){var box=$("blogLinkRows"),h=$("blogLinks");if(!box)return;
@@ -1993,11 +2004,14 @@ function purchaseLines(){var c=purchaseCalc();
  return L}
 /* 제출 데이터용 제공내역 — 구매 링크는 productLink(구매 링크)로 따로 보내고 제공내역엔 항목·금액만 (2026-12-18) */
 function purchaseOfferLines(){return purchaseLines().slice(1)}
-/* 4단계 채널 항목 카드 · 제출 검토 팝업 카드 제목 — 채널에 맞게 (2026-12-20 v27.18)
-   인스타 '해시태그 · 계정태그' / 클립 '해시태그'(상품ID 있으면 '해시태그 · 상품ID') / 유튜브 '키워드 · 태그' / 블로그 '키워드' */
+/* 4단계 카드 제목 — 네이버 클립은 미션 카드 '미션 · 해시태그', 키워드 카드 '상품ID (선택)' 고정 (2026-12-24 v28.4) */
+function missionCardTitle(){return S.typeId==="clip"?"미션 · 해시태그":"미션"}
+function syncMissionCardTitle(){var c=$("missionCard"),h=c&&c.querySelector("h2");if(h)h.textContent=missionCardTitle()}
+/* 4단계 채널 항목 카드 · 제출 검토 팝업 카드 제목 — 채널에 맞게 (2026-12-20 v27.18, 2026-12-24 v28.4)
+   인스타 '해시태그 · 계정태그' / 클립 '상품ID (선택)'(해시태그는 미션 카드로 이동) / 유튜브 '키워드 · 태그' / 블로그 '키워드' */
 function chCardTitle(){var t=T();if(!t)return"키워드";
  if(t.ch==="인스타그램")return"해시태그 · 계정태그";
- if(S.typeId==="clip")return val("productId")?"해시태그 · 상품ID":"해시태그";
+ if(S.typeId==="clip")return"상품ID (선택)";
  if(t.ch==="유튜브")return"키워드 · 태그";
  return"키워드"}
 function syncChCardTitle(){var c=$("chCard"),h=c&&c.querySelector("h2");if(h)h.textContent=chCardTitle()}
@@ -2050,7 +2064,9 @@ function keywordBlocks(){var t=T();if(!t)return[];
   if(t.ch==="인스타그램")rows.push(["인스타그램 계정","@"+val("instaAccount").replace(/^@/,"")]);
   if(S.typeId==="clip"&&val("productId"))rows.push(["상품ID",val("productId")])}
  return rows.filter(function(r){return r[1]!==""})}
-/* 제출 검토 팝업 전용 키워드 행 — [해시태그]는 # 없이 쉼표로(협찬, a, B, C), 인스타 계정 라벨은 [계정태그] (2026-12-20 v27.18) */
+/* 제출 검토 팝업 전용 키워드 행 — [해시태그]는 # 없이 쉼표로(협찬, a, B, C), 인스타 계정 라벨은 [계정태그] (2026-12-20 v27.18)
+   네이버 클립은 해시태그가 미션 카드로 합쳐져 키워드 카드에는 [상품ID]만 (2026-12-24 v28.4) */
+function previewHashtagRow(){return {label:"해시태그",value:["협찬"].concat(hashList()).join(", ")}}
 function keywordPreviewRows(){var t=T();if(!t)return[];
  var rows=[];
  if(S.options.keyword){rows.push({label:"키챌 카테고리",value:kwCategoryName()});
@@ -2060,9 +2076,9 @@ function keywordPreviewRows(){var t=T();if(!t)return[];
  else if(t.ch==="유튜브"){rows.push({label:"제목키워드",value:splitList(val("ytTitleKw")).join(", ")});
   rows.push({label:"태그",value:splitList(val("ytTags")).join(", ")})}
  else if(t.ch==="인스타그램"||S.typeId==="clip"){
-  rows.push({label:"해시태그",value:["협찬"].concat(hashList()).join(", ")});
-  if(t.ch==="인스타그램")rows.push({label:"계정태그",value:"@"+val("instaAccount").replace(/^@/,"")});
-  if(S.typeId==="clip"&&val("productId"))rows.push({label:"상품ID",value:val("productId")})}
+  if(t.ch==="인스타그램"){rows.push(previewHashtagRow());
+   rows.push({label:"계정태그",value:"@"+val("instaAccount").replace(/^@/,"")})}
+  else if(val("productId"))rows.push({label:"상품ID",value:val("productId")})}
  return rows.filter(function(r){return r.value!==""})}
 /* 신청옵션 — 요약 문서·메일용 */
 function applyBlocks(){if(!S.applyOn)return[];syncApply();return S.apply.filter(function(a){return String(a.q||"").trim()}).map(function(a,i){
@@ -2202,7 +2218,7 @@ function resetForLoad(){
  setChips("thumbChip",[]);setChips("detailChip",[]);setChips("guideChip",[]);
  ["thumbWarn","detailWarn"].forEach(function(id){var el=$(id);if(el)el.classList.add("hidden")});
  ["thumb","detail","guideFile","guideLink"].forEach(function(k){showErr(k,"")});
- ["missionArea","channelArea","step3Card","applyArea"].forEach(function(id){var el=$(id);if(el)el.innerHTML=""})}
+ ["missionArea","missionHashArea","channelArea","step3Card","applyArea"].forEach(function(id){var el=$(id);if(el)el.innerHTML=""})}
 /* 제출한 초안 파일 불러오기 — 1~5단계 입력값을 그대로 복원 */
 function applyDraftData(d){if(!confirmOverwriteLoad())return false;
  resetForLoad();readDraft(d);rerenderForm();
@@ -2261,7 +2277,9 @@ function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
  if(hasStep3())groups.push({step:3,title:S.typeId==="purchase-only"?"구매평 정보":"추가 옵션",body:optionDetail()});
  /* 4단계 — 미션 · 키워드 · 추가 전달자료를 각각 독립된 미리보기 카드로 분리 (수정 버튼은 4단계 해당 영역으로 스크롤) */
  var mission=missionBlocks().map(function(b){return "["+b.name+"]\n"+b.text}).join("\n\n");
- groups.push({step:4,sec:"missionCard",title:"미션",body:mission||"(미입력)"});
+ var missionTitle="미션",missionBody=mission||"(미입력)";
+ if(S.typeId==="clip"){var hr=previewHashtagRow();missionTitle="미션 · 해시태그";missionBody=(mission?mission+"\n\n":"")+"["+hr.label+"]\n"+hr.value}
+ groups.push({step:4,sec:"missionCard",title:missionTitle,body:missionBody});
  var kwRows=keywordPreviewRows(),kw=kwRows.map(function(r){return "["+r.label+"]\n"+r.value}).join("\n\n");
  var kwHtml=kwRows.map(function(r){return "<b>["+esc(r.label)+"]</b>\n"+esc(r.value)}).join('<span class="kw-sep" aria-hidden="true"></span>');
  if(S.typeId!=="purchase-only")groups.push({step:4,sec:"chCard",title:chCardTitle(),body:kw||"없음",html:kwHtml||"없음"});
