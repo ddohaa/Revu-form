@@ -1041,7 +1041,9 @@ details.done-more .done-row{padding:9px}
 <style id="v292">
 /* v29.2 (2027-01-01) — UX 개선 01~06 반영 (07 전화번호 키패드는 제외)
    02 긴 텍스트 한 줄 말줄임 · 03 검증은 blur/제출 때(아래 스타일 변화 없음) · 04 버튼 로딩 스피너 대비
-   05 이미지 영역 사전 고정 · 06 작은 아이콘·보조 버튼 터치 영역 44px (보이는 크기는 O안 유지) */
+   05 이미지 영역 사전 고정 · 06 작은 아이콘·보조 버튼 터치 영역 44px (보이는 크기는 O안 유지)
+   v29.2.1 (2027-01-01) — 06 보정: min-height:44px로 시각 높이가 부풀었던 작은·보조 버튼(임시저장 배너 불러오기/아니오 등)은
+   v29.1 높이로 되돌리고, 보이지 않는 ::before/::after 레이어로만 상하 히트 영역 44px을 확보한다 */
 /* 02 — 지난 제출 목록 모달: 긴 캠페인명·요약을 한 줄 말줄임 (여러 줄로 밀리지 않게) */
 .hist-item{min-width:0}
 .hist-item b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1065,19 +1067,37 @@ details.done-more .done-row{padding:9px}
 .file-chip .chip-x{position:relative}
 .file-chip .chip-x::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
 .q-bubble::before{content:"";position:absolute;left:-8px;right:-8px;top:-10px;bottom:-10px;border-radius:12px}
-.kwx>summary{min-height:44px}
-.switch input[type=checkbox],.opt .row .switch input[type=checkbox]{left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
-.hd-sub .pstep{min-height:44px}
-.btn{min-height:44px}
-.btn.ghost.preview-edit{position:relative;min-height:0}
+/* 06 (v29.2.1 보정) — 보이는 크기·높이는 v29.1 그대로 두고 히트 영역만 상하로 확장 (좌우로는 넓히지 않아
+   나란한 버튼끼리 히트 영역이 겹치지 않게 한다) */
+.switch input[type=checkbox],.opt .row .switch input[type=checkbox]{left:0;top:50%;width:100%;height:44px;transform:translateY(-50%)}
+/* 버튼 — v29.1 높이 그대로. ::after는 투명 히트 레이어, ::before는 로딩 스피너(04)라 건드리지 않는다.
+   #nextBtn(하단 큰 CTA, 높이 49px+)은 ::after를 화살표로 쓰므로 제외 */
+.btn{position:relative}
+.btn:not(#nextBtn)::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 .btn.ghost.preview-edit::before{content:"";position:absolute;left:50%;top:50%;width:100%;min-width:44px;height:44px;transform:translate(-50%,-50%)}
-.seg-pill{min-height:44px}
-.seg button{min-height:44px}
-.menu-item{min-height:44px}
-.done-more>summary{min-height:44px}
-.ckrow{min-height:44px;margin:2px 0 0}
-.zip-link{padding:13px 0;margin:0}
-.tlink{display:inline-block;padding:12px 0}
+.seg-pill{position:relative}
+.seg-pill::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.seg button{position:relative}
+.seg button::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.menu-item{position:relative}
+.menu-item::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.hd-sub .pstep{position:relative}
+.hd-sub .pstep::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* 기타 저장·공유 — 접힌 상태에서도 44px 히트가 되도록 details의 overflow 제한만 푼다 */
+details.done-more{overflow:visible}
+.done-more>summary{position:relative}
+.done-more>summary::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.ckrow{position:relative}
+.ckrow::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* 압축파일(ZIP)로 올리기 — 원래 여백(위 8px·아래 여백) 안에서 위로 8px 올려 44px 확보.
+   첨부 칩이 이미 붙어 있으면 칩을 가리지 않게 37px까지만 */
+.zip-link{position:relative}
+.zip-link::before{content:"";position:absolute;left:0;right:0;top:-8px;height:44px;border-radius:10px}
+.filebox:has(.file-chips:not(.hidden)) .zip-link::before{height:37px}
+.tlink{position:relative}
+.tlink::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+.kwx>summary{position:relative}
+/* .kwx>summary는 원래 높이 43px(44px과 1px 차)라 확장 없음 */
 </style>
 </head>
 <body>
