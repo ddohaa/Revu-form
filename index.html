@@ -537,8 +537,8 @@ label.f.frow.has-bubble{margin-top:22px}
 #purchaseFields .pnote li b{color:#18181B;font-weight:700}
 /* 미리보기 수정 버튼 슬림 */
 .btn.ghost.preview-edit{flex:none;padding:4px 11px;font-size:11.5px;font-weight:700;line-height:1.3;min-height:0;border-radius:999px;box-shadow:0 1px 0 var(--line2)}
-/* 스크롤 이동할 때 고정 헤더에 가리지 않게 */
-#missionCard,#chCard,#guideCard,#freeCard,#contactCard{scroll-margin-top:104px}
+/* v29.4.1 — 헤더 고정 해제: 섹션으로 스크롤 이동할 때 위 여백만 남긴다(고정 헤더용 104px 제거) */
+#missionCard,#chCard,#guideCard,#freeCard,#contactCard{scroll-margin-top:12px}
 </style>
 <!--font:start-->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -642,10 +642,9 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 .field .unit.hashcount.over{color:var(--err);font-weight:800}
 /* v28.4 — 네이버 클립: 해시태그는 미션 카드 안으로, 상품ID 카드는 제목 아래 3줄 안내 */
 #missionHashArea .err{margin-top:6px}
-#pidHint .bli{overflow-wrap:anywhere}
-/* v28.5 — 상품ID 예시: '예) URL' 한 줄 + '→ 번호' 다음 줄 (360px 12px / 355px 이하 10.5px) */
-#pidHint .bli:nth-child(3){font-size:12px}
-@media(max-width:355px){#pidHint .bli:nth-child(3){font-size:10.5px}}
+#pidHint .bli,#pidHint .bsub{overflow-wrap:anywhere}
+/* v29.4.1 — 상품ID 예시는 예시 보조 줄(.bsub)로: 불릿 없음 · --ink-3 · 한 단계 작게(1em−1px, 10.5px) · 이탤릭 없음 */
+#pidHint .bsub{font-size:calc(1em - 1px)}
 .opt-desc-list{margin-top:6px}
 .opt-p{display:block;position:relative;padding-left:11px;font-size:12px;line-height:1.5;color:var(--mut)}
 .opt-p+.opt-p{margin-top:4px}
@@ -702,9 +701,9 @@ h1,h2,h3,strong,b{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-
 body{background:#F5F4F6}
 .wrap{padding-top:0}
 /* 딥퍼플 헤더 + REVU 골드 로고 + 골드 라인 */
-/* 상단 검은 헤더 — 상단 줄(REVU·진행양식 작성·임시저장·☰)은 스크롤해도 상단에 고정(sticky), 설명·진행바는 이어서 스크롤 (2026-12-20 v26) */
-header.hd{position:sticky;top:0;z-index:55;margin:0 -16px;padding:20px 22px 10px;background:#231340;color:#FFFFFF}
-header.hd.stuck{border-bottom:1px solid rgba(201,163,95,.55);box-shadow:0 4px 16px rgba(0,0,0,.22)}
+/* 상단 검은 헤더 — v29.4.1(2027-01-01): 상단 고정 해제(v26 sticky 제거). REVU·진행양식 작성·임시저장·☰ 모두 본문과 함께 스크롤된다.
+   .hd-actions가 absolute이므로 기준점이 될 position:relative만 남긴다(붙지 않음) */
+header.hd{position:relative;margin:0 -16px;padding:20px 22px 10px;background:#231340;color:#FFFFFF}
 .hd-sub{margin:0 -16px 18px;padding:0 22px 4px;background:#231340;color:#FFFFFF;border-bottom:2px solid #C9A35F}
 header.hd .hd-brand{font-size:12px;font-weight:800;letter-spacing:.34em;color:#D9B76C;margin:0 0 10px;line-height:1}
 header.hd h1{color:#FFFFFF;font-size:26px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px;white-space:nowrap}
@@ -821,7 +820,6 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 body{background:#F5F4F6;color:#18181B}
 /* 헤더 — 다크 차콜 블랙 + 골드 */
 header.hd{background:#1C1C1E;color:#FFFFFF}
-header.hd.stuck{border-bottom:1px solid rgba(201,163,95,.55);box-shadow:0 4px 16px rgba(0,0,0,.22)}
 .hd-sub{background:#1C1C1E;color:#FFFFFF;border-bottom:2px solid #C9A35F}
 header.hd .hd-brand{color:#D9B76C}
 header.hd h1{color:#FFFFFF}
@@ -903,7 +901,7 @@ input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type
 /* v27 — 임시저장 안내 · 제출 검토 미리보기 팝업 · 가이드 사진/문서 분리 */
 .hd-sub .save-note{margin:-8px 0 12px;font-size:11.5px;line-height:1.45;color:inherit;opacity:.78;letter-spacing:-.01em;word-break:keep-all}
 .menu-note{margin:4px 0 0;padding:8px 12px 6px;border-top:1px solid var(--line);font-size:11px;line-height:1.45;color:var(--mut);letter-spacing:-.01em;word-break:keep-all}
-#applyCard,#missionCard,#chCard,#guideCard,#freeCard,#contactCard{scroll-margin-top:104px}
+#applyCard,#missionCard,#chCard,#guideCard,#freeCard,#contactCard{scroll-margin-top:12px}
 #nextBtn.back-preview{font-size:12.5px;padding-left:10px;padding-right:10px;letter-spacing:-.02em}
 #nextBtn.back-preview:after{display:none}
 #submitModal #previewArea .preview-group:first-child{margin-top:2px}
@@ -1343,13 +1341,6 @@ h3.segl{margin:24px 0 8px}
 .ds-cell .ds-v{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .ds-grid .ds-cell+.ds-cell{border-left:1px solid var(--line)}
 .ds-wide{border-top:1px solid var(--line)}
-.sum-strip{margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--field);overflow:hidden}
-.ss-main{padding:16px;background:var(--surface)}
-.ss-main .ss-v{display:block;margin-top:2px;font-size:15px;font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
-.ss-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-top:1px solid var(--line)}
-.ss-cell{min-width:0;padding:16px}
-.ss-cell+.ss-cell{border-left:1px solid var(--line)}
-.ss-cell .ss-v{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4;word-break:keep-all}
 
 /* ───────── ③ SEIJAKU — 완료 화면 순차 등장 + 정돈 ───────── */
 @keyframes doneRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -1385,7 +1376,7 @@ h3.segl{margin:24px 0 8px}
   .loaderr{padding:24px 16px 16px}
   .card.done{padding:32px 16px 24px}
   .ds-hero .ds-v{font-size:22px}
-  .ds-cell,.ss-cell{padding:16px}
+  .ds-cell{padding:16px}
   .modal{padding:24px 16px}
 }
 </style>
@@ -1416,6 +1407,50 @@ h3.segl{margin:24px 0 8px}
 .apply [data-del] svg{display:block;width:16px;height:16px}
 .kwx>summary .kwx-ttl{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .kwx>summary .kwx-ttl svg{flex:none;display:block;width:16px;height:16px;color:var(--ink-2)}
+</style>
+<style id="v2941">
+/* ===== v29.4.1 (2027-01-01) =====
+   ① 상단 헤더 고정 해제 — 위쪽 header.hd의 v26 sticky 규칙을 position:relative로 바꾸고 stuck(스크롤 그림자)·스크롤 리스너 제거, scroll-margin-top 104→12px
+   ② aria-invalid="true" 오류 칸에 빨간 테두리 — 오류 문구(.err)와 같은 빨강 토큰 --caution(#BE123C).
+      해소(aria-invalid 제거)되면 원래 회색 테두리(--line-2)·포커스 테두리(--ink)로 그대로 복귀한다
+   ③ 캠페인명 권장 25→20자 내외(안내·도움말·blur 경고·토스트), 안내에 '30자 초과 시 임의 수정' 추가 (maxlength=30·최대 30자 검증 유지)
+   ④⑧ 예시 보조 줄(.bsub) 공통 — '(ex. ...)'·'예) ...'는 독립 불릿에서 빼 윗 항목에 붙는 보조 줄로: 불릿 없음 · 한 단계 연한 회색(--ink-3 #6E6E78) · 1px 작게 · 이탤릭 금지
+   ⑤ 캠페인 이미지 첫 불릿 — '(리뷰에 사용되는 이미지 X)' 삭제, '캠페인의 [모집 페이지]에 세팅될 이미지예요.'로 짧게
+   ⑥⑧ 전 단계 설명 불릿 목록 통일 — 항목 간격 4px · 줄높이 1.45 (hint-bul·kwGuide·구매평 주의사항·옵션 설명·도움말 카드·사전 안내·개인정보)
+   ⑦ 썸네일 이미지 안내 — 2줄을 캠페인 이미지·상세페이지와 같은 불릿 목록(.hint-bul)으로 ('400px보다 작으면 깨져요!' 강조 유지)
+   ⑨ 리뷰어 전달용 추가자료 설명 2줄 → 불릿 목록
+   ⑩ 안드로이드 기본 하늘색 탭 하이라이트 제거(-webkit-tap-highlight-color:transparent) — :focus-visible 유지
+   ⑪ 제출 검토 모달의 중복 요약(#submitSummary·.sum-strip·renderSubmitSummary) 제거 — 바로 아래 [수정] 카드와 100% 중복. 완료 화면 요약 카드(.done-summary)는 유지 */
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--caution);box-shadow:0 0 0 3px rgba(190,18,60,.13)}
+input[aria-invalid="true"]:hover,textarea[aria-invalid="true"]:hover,select[aria-invalid="true"]:hover{border-color:var(--caution);box-shadow:0 0 0 3px rgba(190,18,60,.13)}
+input[aria-invalid="true"]:focus,textarea[aria-invalid="true"]:focus,select[aria-invalid="true"]:focus{border-color:var(--caution);box-shadow:0 0 0 4px rgba(190,18,60,.22)}
+/* 숨겨진 파일 입력 오류는 눌러야 하는 보이는 드롭존 박스에 빨간 테두리 */
+.file-input[aria-invalid="true"] + .file-drop{border-color:var(--caution);box-shadow:0 0 0 3px rgba(190,18,60,.13)}
+/* 동의 체크는 오류 박스(.agree-row.attn)가 이미 빨간 테두리 — 체크박스 자체에는 링을 그리지 않는다 */
+input[type=checkbox][aria-invalid="true"]{box-shadow:none}
+/* ④⑧ 예시 보조 줄 — 불릿(•) 없음 · --ink-3 · 한 단계 작게(1em−1px) · 이탤릭 금지 · 윗 항목과 같은 들여쓰기 */
+.hint-bul .bli .bsub{display:block;color:var(--ink-3);font-size:calc(1em - 1px);font-style:normal;font-weight:inherit;letter-spacing:-.01em}
+/* ⑥⑧ 설명 불릿 목록 공통 — 항목 간격 4px · 줄높이 1.45 (목록 내부만, 카드 여백 유지) */
+.hint-bul .bli{margin-top:4px;line-height:1.45}
+.hint-bul .bli:first-child{margin-top:0}
+#kwGuide .kwg-p{margin:0 0 4px;line-height:1.45}
+#kwGuide .kwg-p:last-child{margin-bottom:0}
+#purchaseFields .pnote li{margin:0 0 4px;line-height:1.45}
+.opt-p{line-height:1.45}
+.ql li{margin:0 0 4px;line-height:1.45}
+.ql li:last-child{margin-bottom:0}
+#preNotice li{margin:0 0 4px;line-height:1.45}
+#preNotice li:last-child{margin-bottom:0}
+.privacy .prow{line-height:1.45}
+/* 도움말 카드 안에서 예시만 단독으로 든 항목('입력 예) ...')도 점 없이 보조 줄로 */
+.ql li.exsub{padding-left:12px;color:var(--ink-3);font-size:calc(1em - 1px);font-weight:500}
+.ql li.exsub::before{display:none}
+/* ⑩ 안드로이드 크롬·삼성인터넷 기본 하늘색 탭 하이라이트 사각형 제거 — 탭 가능한 요소 전체.
+   키보드 포커스(:focus-visible) 아웃라인은 위 v29.4 규칙 그대로 유지한다 */
+*,*::before,*::after{ -webkit-tap-highlight-color:transparent; }
+html,body,button,a,label,input,select,textarea,summary,details,[role="button"],
+.switch,.switch input,.chan,.chip,.seg-pill,.pstep,.opt,.menu-item,.menu-btn,.hd-save,.q,.qx,.q-bubble,
+.file-drop,.zip-link,.tlink,.agree-row,.ckrow,.gchip,.lb-close,.chip-x,.kwx>summary,.done-more>summary{-webkit-tap-highlight-color:transparent}
 </style>
 
 </head>
@@ -1493,7 +1528,7 @@ h3.segl{margin:24px 0 8px}
 <input type="text" id="company" placeholder="예) (주)레뷰코퍼레이션">
 <div class="err" aria-live="polite" data-err="company">업체명을 입력해주세요.</div>
 <label class="f frow" for="campaign"><span class="fn">캠페인명 <span class="req">*</span></span><button type="button" class="q" data-help="campaign" aria-expanded="false" aria-label="캠페인명 작성 도움말">?</button></label>
-<p class="hint">브랜드명·대괄호·띄어쓰기 포함 <span class="hl-em">권장 25자 내외 (최대 30자)</span></p>
+<p class="hint">브랜드명·대괄호·띄어쓰기 포함 <span class="hl-em">권장 20자 내외 (최대 30자 · 초과 시 임의 수정)</span></p>
 <div class="field"><input type="text" id="campaign" placeholder="[브랜드명] 제품명" maxlength="30"><span class="unit campcount" id="campCount">0/30</span></div>
 <div class="warn hidden" id="campWarn"></div>
 <div class="err" aria-live="polite" data-err="campaign"></div>
@@ -1503,7 +1538,7 @@ h3.segl{margin:24px 0 8px}
 <div class="err" aria-live="polite" data-err="people"></div>
 <div id="offerWrap">
 <label class="f frow" for="offer"><span class="fn">제공내역 <span class="req">*</span></span><button type="button" class="q" data-help="offer" aria-expanded="false" aria-label="제공내역 작성 도움말">?</button></label>
-<p class="hint hint-bul"><span class="bli">리뷰어 1인에게 제공하는 제품과 수량을 자세히 작성해주세요.</span><span class="bli">세트인 경우, 세트 구성을 모두 적어주세요.</span><span class="bli">신청 시 회원이 참고할 내용이 있다면 함께 적어주시면 좋아요!</span><span class="bli">(ex. 아기 개월수, 신청 가능한 휴대폰 기종 등)</span></p>
+<p class="hint hint-bul"><span class="bli">리뷰어 1인에게 제공하는 제품과 수량을 자세히 작성해주세요.</span><span class="bli">세트인 경우, 세트 구성을 모두 적어주세요.</span><span class="bli">신청 시 회원이 참고할 내용이 있다면 함께 적어주시면 좋아요!<span class="bsub">(ex. 아기 개월수, 신청 가능한 휴대폰 기종 등)</span></span></p>
 <textarea id="offer" rows="3" placeholder="예) 수분 크림 50ml 본품 1개"></textarea>
 <div class="err" aria-live="polite" data-err="offer">제공내역을 입력해주세요.</div>
 <label class="f frow" for="productLink"><span class="fn">제품링크 (1개만 가능)</span><button type="button" class="q" data-help="link" aria-expanded="false" aria-label="제품링크 작성 도움말">?</button></label>
@@ -1514,9 +1549,9 @@ h3.segl{margin:24px 0 8px}
 </div>
 <div class="card">
 <h2>캠페인 이미지</h2>
-<p class="desc hint-bul"><span class="bli">캠페인의 [모집 페이지]에 세팅될 이미지예요. <span style="white-space:nowrap">(<span class="hl-gold">리뷰에 사용되는 이미지 X</span>)</span></span><span class="bli">캠페인에는 썸네일과 상세페이지가 각 1장씩 사용됩니다.</span><span class="bli">JPG·JPEG·PNG·ZIP으로 첨부 가능 (PNG는 JPG로 자동 변환) / GIF·영상(mp4 포함) 첨부 불가</span><span class="bli">리뷰에 사용해야 할 이미지가 있다면 리뷰어 전달용 추가자료로 첨부해주셔야해요!</span></p>
+<p class="desc hint-bul"><span class="bli">캠페인의 [모집 페이지]에 세팅될 이미지예요.</span><span class="bli">캠페인에는 썸네일과 상세페이지가 각 1장씩 사용됩니다.</span><span class="bli">JPG·JPEG·PNG·ZIP으로 첨부 가능 (PNG는 JPG로 자동 변환) / GIF·영상(mp4 포함) 첨부 불가</span><span class="bli">리뷰에 사용해야 할 이미지가 있다면 리뷰어 전달용 추가자료로 첨부해주셔야해요!</span></p>
 <label class="f frow" for="thumbFile"><span class="fn">썸네일 이미지 (선택)</span><button type="button" class="q" data-help="thumb" aria-expanded="false" aria-label="썸네일 이미지 도움말">?</button></label>
-<p class="hint">텍스트·로고 없는 제품컷 1장<span class="sline">제한 규격: 가로×세로 = 1:1 · <span class="hl-em">최소 400px 이상</span> <span style="white-space:nowrap">(<span class="hl-gold">400px보다 작으면 깨져요!</span>)</span></span></p>
+<p class="hint hint-bul"><span class="bli">텍스트·로고 없는 제품컷 1장</span><span class="bli">제한 규격: 가로×세로 = 1:1 · <span class="hl-em">최소 400px 이상</span> <span style="white-space:nowrap">(<span class="hl-gold">400px보다 작으면 깨져요!</span>)</span></span></p>
 <div class="filebox">
 <input type="file" id="thumbFile" class="file-input" accept="image/*">
 <label class="file-drop" for="thumbFile"><span class="fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><b>썸네일 이미지 선택</b><span>JPG · JPEG · PNG (앨범에서 선택)</span></label>
@@ -1562,7 +1597,7 @@ h3.segl{margin:24px 0 8px}
 <div class="card" id="chCard"><h2>키워드</h2><div id="channelArea"></div></div>
 <div class="card" id="guideCard">
 <h2>리뷰어 전달용 추가자료 (선택)</h2>
-<p class="desc">리뷰어에게 별도로 전달할 자료가 있다면 링크나 파일로 전달해주세요.<span class="sline">담당자 메일로 별도 전달주셔도 좋아요.</span></p>
+<p class="desc hint-bul"><span class="bli">리뷰어에게 별도로 전달할 자료가 있다면 링크나 파일로 전달해주세요.</span><span class="bli">담당자 메일로 별도 전달주셔도 좋아요.</span></p>
 <p class="note">가이드 역시 캠페인 오픈 후 수정하시면 안됩니다!</p>
 <div class="toggle-row">
 <span class="tl">전달할 추가자료가 있나요?</span>
@@ -1661,7 +1696,7 @@ h3.segl{margin:24px 0 8px}
 <h2>제출 전 확인</h2>
 <h3>평균 진행 일정 프로세스</h3>
 <div class="info">
-<div style="font-weight:700;line-height:1.55">
+<div style="font-weight:700;line-height:1.45">
 <div style="position:relative;padding-left:12px"><span style="position:absolute;left:0;top:0">•</span>기획 완료 후 최소 2~3 영업일 후 모집 시작</div>
 <div style="position:relative;padding-left:12px;margin-top:4px"><span style="position:absolute;left:0;top:0">•</span>모집기간 약 5~7일 → 선정일 하루 → 발표일 하루 → 콘텐츠 등록기간 7~10일</div>
 </div>
@@ -1680,7 +1715,6 @@ h3.segl{margin:24px 0 8px}
 <div class="modal sheet" role="dialog" aria-modal="true" aria-label="제출 검토">
 <div class="modal-head"><h3>제출 검토</h3><button type="button" class="qx" id="submitModalClose" aria-label="닫기">×</button></div>
 <div class="sheet-body" id="submitBody">
-<div class="sum-strip" id="submitSummary" aria-label="제출 핵심 요약"></div>
 <p class="desc" style="margin:0 0 16px">오픈 후 수정이 불가하니 마지막으로 확인해주세요.</p>
 <div id="previewArea"></div>
 <label class="agree-row">
@@ -2153,7 +2187,7 @@ function renderStep4(){var t=T();if(!t)return;
     +'<div class="err" aria-live="polite" data-err="instaAccount">태그할 인스타그램 계정을 입력해주세요.</div>';
   }else{
    mh=hashtagBlockHTML();
-   c='<p class="hint hint-bul" id="pidHint"><span class="bli">쇼핑스티커에 사용돼요.</span><span class="bli">제품링크 뒷자리 번호예요.(스마트스토어만 가능)</span><span class="bli">예) brand.naver.com/revu/<wbr>products/<wbr>1234567800 <br>→ 1234567800</span></p>'
+   c='<p class="hint hint-bul" id="pidHint"><span class="bli">쇼핑스티커에 사용돼요.</span><span class="bli">제품링크 뒷자리 번호예요.(스마트스토어만 가능)<span class="bsub" id="pidEx">예) brand.naver.com/revu/<wbr>products/<wbr>1234567800 <br>→ 1234567800</span></span></p>'
     +'<input type="text" id="productId" placeholder="숫자만 입력"><div class="err" aria-live="polite" data-err="productId">상품ID는 숫자만 입력해주세요.</div>';
   }
  }else if(t.ch==="유튜브"){
@@ -2455,8 +2489,8 @@ function errKeysFor(t){var ks=[];if(!t)return ks;
 function fieldBlurCheck(el){
  if(!el||S.submitting)return;var t=T(),id=el.id||"";
  function campWarnNow(){var n=val("campaign").length,w=$("campWarn");if(!w)return;
-  if(n>25){w.textContent="권장 25자 내외를 넘었어요. 최대 30자까지 입력할 수 있어요. (현재 "+n+"자)";w.classList.remove("hidden");
-   if(!window.__campWarned){window.__campWarned=true;toast("캠페인명이 권장 25자 내외를 넘었어요. 최대 30자까지 입력할 수 있어요.")}}
+  if(n>20){w.textContent="권장 20자 내외를 넘었어요. 최대 30자까지 입력할 수 있어요. (현재 "+n+"자)";w.classList.remove("hidden");
+   if(!window.__campWarned){window.__campWarned=true;toast("캠페인명이 권장 20자 내외를 넘었어요. 최대 30자까지 입력할 수 있어요.")}}
   else{w.classList.add("hidden");window.__campWarned=false}}
  if(id==="company"){showErr("company",val("company")?"":"업체명을 입력해주세요.");return}
  if(id==="campaign"){var cv=val("campaign");campWarnNow();
@@ -2891,14 +2925,7 @@ function toast(msg,ms){if(!msg)return;
 
 /* 최종 제출 전 미리보기 — 단계별 요약 + 수정 버튼 (2026-12-20 v26: 미션·키워드·추가자료 독립 카드) */
 function circledNo(i){return String.fromCharCode(0x2460+i)}
-function renderSubmitSummary(){
- var sm=$("submitSummary");if(!sm)return;
- var cp=val("campaign")||"(미입력)",ty=typeName()||"(미선택)",pp=people();
- sm.innerHTML='<div class="ss-main"><span class="ds-k">캠페인</span><b class="ss-v">'+esc(cp)+'</b></div>'
-  +'<div class="ss-grid"><div class="ss-cell"><span class="ds-k">채널 · 유형</span><b class="ss-v">'+esc(ty)+'</b></div>'
-  +'<div class="ss-cell"><span class="ds-k">모집인원</span><b class="ss-v">'+esc(pp?pp+"명":"-")+'</b></div></div>';
-}
-function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();renderSubmitSummary();
+function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
  var infoLines=["• 업체명: "+(val("company")||"-"),"• 캠페인명: "+(val("campaign")||"-"),"• 모집인원: "+people()+"명",S.typeId==="purchase-only"?"• 제공내역: 구매평 정보 단계 참조":"• 제공내역: "+(val("offer")||"-")];
  if(S.typeId!=="purchase-only")infoLines.push("• 제품링크: "+(val("productLink")||"-"));/* 검토 화면 제품링크 표시 (2026-12-23 v28.3) */
  infoLines.push("• 썸네일: "+(S.thumb?"1건 첨부":"미첨부")+" · 상세페이지: "+(S.details.length?S.details.length+"건 첨부":"미첨부"));
@@ -3163,7 +3190,7 @@ var HELP={
  ],tip:"앱 서비스는 썸네일과 같은 로고 이미지를 상세페이지에도 쓰기도 해요. 여러 장은 <b>ZIP</b>으로 한 번에 보내면 합본이 빠르고 누락이 없어요."},
  campaign:{t:"캠페인명",list:[
   "괄호 열고 + 브랜드명 + 괄호 닫고 + 제품명 순서로 적어주세요.",
-  "브랜드명·대괄호·띄어쓰기 포함 권장 25자 내외, 최대 30자까지 입력할 수 있어요."
+  "브랜드명·대괄호·띄어쓰기 포함 권장 20자 내외, 최대 30자까지 입력할 수 있어요. 30자 초과 시 임의 수정될 수 있어요."
  ],ex:["제품형 예시) <b>[다이슨] 공기청정기 V4</b>","기자단 예시) <b>[기자단] 챗지피티 pro 이용권</b>"]},
  offer:{t:"제공내역",list:[
   "특이사항 예) 유아용은 1~5세만 사용 가능 / 앱은 안드로이드만, iOS 불가",
@@ -3218,14 +3245,15 @@ var HELP={
   "질병명·질환명, 효능·효과, 근거 없는 최상급, 연예인·방송명, 타 브랜드명은 사용할 수 없어요."
  ]}
 };
+function helpCardList_(arr){return arr.map(function(x){return (/^(?:입력 )?예\)/.test(x)?'<li class="exsub">':'<li>')+x+"</li>"}).join("")}
 function helpCardHTML(key){var h=HELP[key];if(!h)return"";
  var s='<div class="qcard" role="region" aria-label="'+esc(h.t)+' 가이드" data-qcard="'+key+'">'
   +'<div class="qh"><b>'+esc(h.t)+' 가이드</b><button type="button" class="qx" aria-label="가이드 닫기">×</button></div>'
-  +(h.list&&h.list.length?'<ul class="ql">'+h.list.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>":"");
+  +(h.list&&h.list.length?'<ul class="ql">'+helpCardList_(h.list)+"</ul>":"");
  (h.groups||[]).forEach(function(g){s+='<p class="qsec">'+g.t+"</p>"
-  +'<ul class="ql">'+g.list.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"});
+  +'<ul class="ql">'+helpCardList_(g.list)+"</ul>"});
  if(h.bad&&h.bad.length)s+='<p class="qsub">진행할 수 없는 것</p><ul class="ql bad">'+
-  h.bad.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>";
+  helpCardList_(h.bad)+"</ul>";
  if(h.ex&&h.ex.length)s+='<p class="qex">'+h.ex.map(function(x){return"<span>"+x+"</span>"}).join("")+"</p>";
  if(h.tip)s+='<p class="qtip">'+h.tip+"</p>";
  return s+"</div>"}
@@ -3296,24 +3324,19 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Tab"&&topDialog())dlgTrapTab(e);
 });
 
-/* 상단 헤더 고정 상태 — 스크롤하면 여백·그림자를 더해 콘텐츠와 구분 (2026-12-20 v26) */
-function bindHeaderSticky(){var hd=document.querySelector("header.hd");if(!hd)return;
- function upd(){var y=window.pageYOffset||document.documentElement.scrollTop||0;hd.classList.toggle("stuck",y>4)}
- window.addEventListener("scroll",upd,{passive:true});upd()}
-
 /* 초기화 */
 function init(){
  $("preNotice").innerHTML=NOTICE.map(function(x){return"<li>"+esc(x)+"</li>"}).join("");
  var hasDraft=!!getSavedDraft();
  if(hasDraft)AUTO_SAVE_PAUSED=true;
- bindHeaderSticky();restoreInputs();renderChannels();renderSub();onTypeChange();bindFiles();bindGuide();syncGuideMode();syncApplyToggle();syncFreeCard();
+ restoreInputs();renderChannels();renderSub();onTypeChange();bindFiles();bindGuide();syncGuideMode();syncApplyToggle();syncFreeCard();
  if(savedInputs.people)$("people").value=savedInputs.people;
  var campWarned=false;
  $("campaign").oninput=function(){if(this.value.length>30)this.value=this.value.slice(0,30);var n=this.value.trim().length,c=$("campCount"),w=$("campWarn");
   c.textContent=n+"/30";c.classList.toggle("over",n>30);
-  /* v29.2 (03) — 글자수 카운터만 입력 중 실시간. 권장 25자 초과 경고·토스트는 칸을 벗어날 때(blur) 표시하고, 25자 이하로 줄면 바로 숨긴다 */
-  if(w&&n<=25)w.classList.add("hidden");
-  if(n<=25)campWarned=false;
+  /* v29.2 (03) — 글자수 카운터만 입력 중 실시간. 권장 20자 초과 경고·토스트는 칸을 벗어날 때(blur) 표시하고, 20자 이하로 줄면 바로 숨긴다 (v29.4.1: 25→20) */
+  if(w&&n<=20)w.classList.add("hidden");
+  if(n<=20)campWarned=false;
   showErr("campaign","");
   if(!AUTO_SAVE_PAUSED)saveDraft()};
  $("campaign").dispatchEvent(new Event("input"));
