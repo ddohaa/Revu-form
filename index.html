@@ -1099,6 +1099,297 @@ details.done-more{overflow:visible}
 .kwx>summary{position:relative}
 /* .kwx>summary는 원래 높이 43px(44px과 1px 차)라 확장 없음 */
 </style>
+<style id="v293">
+/* ===== v29.3 (2027-01-01) — 인스타 레퍼런스 3건 원칙을 O안(블랙+골드) 톤 위에 반영 =====
+   ① 컬러 60·30·10 & SHIBUI — 토큰 정리(--bg 60 / --ink 30 / --gold 10), 장식 강조 절제
+   ② KANSO · SHIZEN + 8px 배수 간격 — 그림자·테두리 덜어내고 여백 중심
+   ③ SEIJAKU — 완료 화면 체크 → 문구·접수 요약 → 액션 순차 등장 (140ms 간격)
+   ④ DATSUZOKU — 완료 화면·제출 검토 상단 핵심 요약 카드
+   ⑤ 예외 상태(빈 목록 · 불러오기 오류 · 로딩) 톤 통일
+   유지: 07 전화번호 숫자 키패드 미변경 / v29.2.1 슬림 버튼 높이·투명 44px 히트 영역 그대로 */
+:root{
+  /* 60 배경 · 30 주조 · 10 강조 */
+  --bg:#F5F4F6;
+  --surface:#FFFFFF;
+  --field:#FAFAFB;
+  --sub:#EFEFF1;
+  --ink:#1C1C1E;
+  --ink-2:#52525B;
+  --ink-3:#8A8A93;
+  --ink-4:#A8A8B0;
+  --line:#E5E5E9;
+  --line-soft:#ECECEF;
+  --line-2:#D6D6DC;
+  --gold:#C5A059;
+  --gold-deep:#A98545;
+  --gold-light:#D9B76C;
+  --gold-soft:#FBF7EE;
+  --gold-line:#E4D8BF;
+  --gold-ink:#7A5F28;
+  /* 이전 규칙 호환 별칭 */
+  --acc:#1C1C1E; --acc-deep:#000000; --acc-soft:#F0EFF2; --acc-text:#FFFFFF;
+  --mut:#52525B; --mut2:#8A8A93; --ph:#A8A8B0;
+  --ref-acc:#9A7A3C; --ref-bg:#FBF7EE;
+  --ring:rgba(28,28,30,.14); --foot-bg:rgba(245,244,246,.94);
+  /* 8px 배수 간격 토큰 */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px;
+  --r-card:20px; --r-ctl:16px;
+}
+body{background:var(--bg);color:var(--ink)}
+.wrap{padding:0 16px 144px}
+
+/* ───────── 헤더 · 진행바 ───────── */
+header.hd{background:var(--ink);padding:24px 24px 8px}
+.hd-sub{margin:0 -16px 16px;padding:0 24px 8px;background:var(--ink);border-bottom:2px solid var(--gold)}
+header.hd .hd-brand{color:var(--gold-light);margin:0 0 8px}
+.hd-actions{top:24px;right:24px;gap:8px}
+.hd-sub .desc{margin:0 0 16px}
+.hd-sub .save-note{margin:-8px 0 16px}
+.hd-sub .progress{gap:8px;padding:0 0 16px}
+.hd-sub .pstep.on .pnum{color:var(--gold-light)}
+.hd-sub .pstep.done .pnum{color:rgba(217,183,108,.72)}
+
+/* ───────── 카드 · 여백 (SHIZEN) ───────── */
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-card);padding:24px;margin-bottom:16px;box-shadow:none}
+.card .card{margin-bottom:0}
+h2{margin:0 0 8px}
+h3{margin:24px 0 8px}
+p{margin:0 0 8px}
+.desc{margin:0 0 16px;color:var(--ink-2)}
+.hint{margin:0 0 8px}
+.note{margin:8px 0 0}
+.err{margin-top:8px}
+.hrow{margin:0 0 8px}
+.step1-lead{color:var(--ink-2);margin:0 0 8px}
+.save-row{margin:8px 0 24px}
+#step1 > .card:not(#condCard){padding:8px 0 0}
+#step1 .card h2{font-size:20px;letter-spacing:-.02em}
+#condCard,#guarCard{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-card);box-shadow:none;padding:24px}
+#step1 #condCard h2,#guarCard h2{font-size:16px;line-height:1.4;color:var(--ink);letter-spacing:-.02em;margin:0 0 8px}
+#condCard .gradebar{margin:0 0 8px;padding:0}
+#condCard h3{color:var(--gold-ink);font-size:11.5px;font-weight:700;letter-spacing:.06em;margin:24px 0 8px}
+#condCard .optnote{color:var(--ink-3)}
+#condCard > p{color:var(--ink-2);font-size:12.5px;line-height:1.5;margin:0 0 8px}
+#guarCard .ghint{color:var(--ink-2);margin:0 0 16px}
+#condCard .gradebar b{color:var(--gold-ink)}
+#condCard .gradebar span{color:var(--ink-2)}
+.gchip{display:inline-block;background:var(--field);border:1px solid var(--line);color:#3F3F46;border-radius:8px;padding:4px 8px;margin:0 4px 8px 0;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.5}
+#condCard .gchip,#guarCard .gchip{background:var(--field);border-color:var(--line);color:#3F3F46}
+.gchip.chk{background:var(--field);border-color:var(--line);color:#3F3F46}
+.gradebar{background:var(--ref-bg);border:1px solid var(--gold-line);border-radius:12px;padding:16px;margin:8px 0}
+
+/* ───────── 입력 · 선택 컨트롤 ───────── */
+label.f{margin:24px 0 8px}
+label.f.frow.has-bubble{margin-top:24px}
+input[type=text],input[type=url],input[type=number],input[type=email],textarea,select{
+  border:1px solid var(--line-2);border-radius:12px;padding:12px 16px;
+  background:var(--surface);color:var(--ink);
+  box-shadow:none;
+}
+input[type=text]:hover,input[type=url]:hover,input[type=number]:hover,input[type=email]:hover,textarea:hover,select:hover{border-color:var(--ink-4);box-shadow:none}
+input[type=text]:focus,input[type=url]:focus,input[type=number]:focus,input[type=email]:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(28,28,30,.08)}
+.field .unit{right:16px}
+.field input{padding-right:48px}
+.field input#campaign{padding-right:64px}
+.field .campcount{right:16px}
+textarea#note{padding:8px 16px}
+#missionArea textarea.mta{min-height:102px}
+select{padding-right:48px}
+
+/* 1단계 채널·세그먼트 */
+#channels{gap:8px}
+.chan{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--surface);box-shadow:none}
+.chan:hover{background:var(--field);border-color:var(--line-2);box-shadow:none}
+.chan:active{background:var(--sub);box-shadow:none;transform:translateY(1px) scale(.99)}
+.chan b{color:var(--ink);font-size:15.5px;font-weight:700}
+.chan.sel{background:var(--acc-soft);border:2px solid var(--ink);padding:11px 15px;box-shadow:none}
+.chan.sel:hover{background:var(--acc-soft);border-color:var(--ink);box-shadow:none;transform:none}
+.chan.sel:active{background:#E7E7EA;box-shadow:none}
+.chan.sel b{color:var(--ink);font-weight:800}
+.chan.sel::after{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){
+  .chan:not(.sel):hover,.chip:not(.sel):hover{transform:none;border-color:var(--line-2);box-shadow:none}
+  .opt:not(.on):hover,.apply:hover{transform:none;border-color:var(--line-2);box-shadow:none}
+  .agree-row:hover{transform:none;border-color:var(--line-2);box-shadow:none}
+  .file-drop:hover{transform:none}
+}
+h3.segl{margin:24px 0 8px}
+.seg-track{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg-pill{color:var(--ink-2)}
+.seg-pill.sel{background:var(--ink);color:#FFFFFF;box-shadow:none}
+.seg-desc{color:var(--ink-2);margin:8px 0 0}
+
+/* 세부 칩 · 옵션 · 동의 · 파일 */
+.chip{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--surface);box-shadow:none}
+.chip:hover{background:var(--field);border-color:var(--line-2);box-shadow:none}
+.chip:active{background:var(--sub);box-shadow:none;transform:translateY(1px) scale(.995)}
+.chip.sel,.chip.sel:hover{background:var(--ink);border-color:var(--ink);box-shadow:none}
+.chip.sel:active{background:#000000;box-shadow:none}
+.chips.grid2 .chip.sel,.chips.grid2 .chip.sel:hover,.chips.grid2 .chip.sel:active{box-shadow:none}
+.chips.grid2{gap:8px}
+.opt,.apply{border:1px solid var(--line);background:var(--field);border-radius:16px;padding:16px;margin-bottom:8px;box-shadow:none}
+.opt:active{background:var(--sub);box-shadow:none;transform:none}
+.opt.on,.apply.on{border-color:var(--ink);background:var(--acc-soft);box-shadow:none}
+.agree-row{padding:16px;border-radius:12px;background:var(--field);border:1px solid var(--line);box-shadow:none}
+.agree-row:active{background:var(--sub);box-shadow:none;transform:none}
+.agree-row:has(input:checked){border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 3px rgba(28,28,30,.08)}
+.filebox{margin:0 0 8px}
+.file-drop{border:1px dashed var(--line-2);border-radius:16px;background:var(--field);padding:24px 16px;box-shadow:none}
+.file-drop:hover{border-color:var(--ink-3);background:var(--field)}
+.file-drop:active{box-shadow:none;border-color:var(--ink);background:var(--sub)}
+.file-chip{background:var(--sub);color:var(--ink);border-radius:8px}
+.file-chip .chip-x:hover{background:var(--ink);color:#FFFFFF}
+.preview{gap:8px;margin-top:8px}
+.warn,.ok,.info{padding:16px;border-radius:12px;margin:8px 0}
+.warn{background:var(--caution-bg);color:var(--caution-ink);border:1px solid var(--caution-line)}
+.info{background:var(--field);border:1px solid var(--line);color:var(--ink-2)}
+#step5 .info,#submitModal .info{background:var(--field)}
+.privacy{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink-2)}
+.privacy b{color:var(--ink-2)}
+.draftinfo{margin:0 0 16px;padding:16px;border-radius:0 12px 12px 0}
+.draftnote{margin:0 0 16px}
+.toggle-row{margin:16px 0 0}
+.ghas-panel{margin-top:16px}
+.gmode{margin:8px 0 0}
+.garea{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--field);box-shadow:none}
+.kwx{margin:16px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.kwx-body{padding:16px}
+.kwx-tip{border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold-ink)}
+
+/* ───────── 버튼 — 크기·높이는 v29.2.1 그대로, 색·그림자만 정돈 ───────── */
+.btn,.btn:hover,.btn:active{box-shadow:none}
+.btn.ghost,.btn.ghost:hover,.btn.ghost:active{box-shadow:none}
+#draftPrompt .btn.ghost,#draftPrompt .btn.ghost:hover,#draftPrompt .btn.ghost:active{box-shadow:none}
+.btn.primary{background:var(--ink);box-shadow:0 6px 16px rgba(28,28,30,.16)}
+.btn.primary:hover{background:#2A2A2E;box-shadow:0 8px 18px rgba(28,28,30,.18)}
+.btn.primary:active{background:#000000;box-shadow:0 2px 8px rgba(28,28,30,.16);transform:translateY(1px) scale(.99)}
+.btn.ghost:hover{background:var(--acc-soft);border-color:var(--ink);color:var(--ink)}
+.btn.pill{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn.pill:hover{background:var(--acc-soft);border-color:var(--ink);color:var(--ink)}
+.btn.primary.submit-purple,.btn.submit-purple{background:var(--gold);color:var(--ink);box-shadow:0 6px 16px rgba(197,160,89,.30)}
+.btn.primary.submit-purple:hover,.btn.submit-purple:hover{background:#CFAC66;color:var(--ink);box-shadow:0 8px 18px rgba(197,160,89,.34)}
+.btn.primary.submit-purple:active,.btn.submit-purple:active{background:var(--gold-deep);color:#FFFFFF;box-shadow:0 2px 8px rgba(197,160,89,.26)}
+#prevBtn{background:var(--surface);border-color:var(--line)}
+#prevBtn:hover{background:var(--acc-soft);border-color:var(--line-2);color:var(--ink)}
+.btn.foot-save{border-color:var(--line);color:var(--ink-2)}
+.card-save{border:1px solid var(--line);color:var(--ink-2)}
+.card-save:hover{background:var(--acc-soft);border-color:var(--ink);color:var(--ink)}
+.footer{padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.footer .in{gap:8px}
+
+/* ───────── SHIBUI: 흩어져 있던 장식 강조 톤다운 ───────── */
+.q{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-3);font-weight:700;box-shadow:none}
+.q:hover{background:var(--field);border-color:var(--ink-4);color:var(--ink);box-shadow:none}
+.q.on{background:var(--ink);border-color:var(--ink);color:#FFFFFF;box-shadow:none}
+.q-bubble{background:var(--surface);border:1px solid var(--gold-line);color:var(--gold-ink);box-shadow:0 4px 12px rgba(28,28,30,.10)}
+.q-bubble::after{border-top-color:var(--surface)}
+.q-bubble:hover{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
+.kwcount{background:var(--sub);border:1px solid var(--line);color:var(--ink);box-shadow:none;padding:8px 12px}
+.kwcount b,.kwcount em{color:var(--ink)}
+.kwcount.over{background:var(--caution);border-color:var(--caution);color:#FFFFFF;box-shadow:none}
+.fbadge{background:var(--sub);color:var(--ink-2);border:1px solid var(--line)}
+.optsum-tag{color:var(--ink-2);border-color:var(--line)}
+.menu-btn{background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:none}
+.menu-btn:hover{background:var(--field);border-color:var(--ink-4);color:var(--ink)}
+.menu-pop{border-radius:16px;padding:8px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(28,28,30,.12)}
+.menu-item:hover{background:var(--field);color:var(--ink)}
+
+/* ───────── 예외 상태 ① — 지난 제출 목록 빈 상태 ───────── */
+.modal-bg{background:rgba(28,28,30,.44);padding:16px}
+.modal{border-radius:var(--r-card);padding:24px;box-shadow:0 20px 44px rgba(28,28,30,.18)}
+.modal-head{margin-bottom:16px}
+.hist-list{gap:8px}
+.hist-item{padding:16px;border:1px solid var(--line);background:var(--field);border-radius:12px}
+.hist-item:hover{background:var(--acc-soft);border-color:var(--ink)}
+.hist-empty{padding:8px 8px 8px;text-align:center;color:var(--ink-2);font-size:13px;line-height:1.6}
+.hist-empty .he-ico{width:48px;height:48px;margin:0 auto 16px;border-radius:16px;background:var(--field);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.hist-empty .he-t{display:block;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.4;margin:0 0 8px;word-break:keep-all}
+.hist-empty .he-s{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.6;margin:0 0 16px;word-break:keep-all}
+.hist-empty .he-btn{margin:0 auto}
+
+/* ───────── 예외 상태 ② — ?load= 불러오기 오류 카드 · 배너 ───────── */
+.loadbanner{background:var(--ink);border:1px solid rgba(255,255,255,.10);border-left:0;border-radius:16px;padding:16px 48px 16px 24px;margin:0 0 16px;box-shadow:none}
+.loadbanner .lb-tag{color:var(--gold-light);margin-bottom:8px}
+.loadbanner .lb-title{font-size:14px;line-height:1.5}
+.loadbanner .lb-sub{color:#C7C7CE;margin-top:8px}
+.loadbanner .lb-close{top:8px;right:8px}
+.loaderr{background:var(--surface);border:1px solid var(--line);border-left:0;border-radius:var(--r-card);padding:24px;margin:0 0 16px;box-shadow:none}
+.loaderr .le-tag{color:var(--gold-ink);letter-spacing:.08em;margin-bottom:8px}
+.loaderr .le-title{font-size:16px;line-height:1.4;letter-spacing:-.02em}
+.loaderr .le-msg{color:var(--ink-2);margin-top:8px}
+.loaderr .le-btn{margin-top:16px}
+.histtip{background:var(--surface);border:1px solid var(--line);border-left:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.histtip .ht-main{color:var(--ink);font-size:12.5px;font-weight:700}
+.histtip .ht-sub{color:var(--ink-3);margin-top:4px}
+.histtip .ht-sub .ht-camp{color:var(--ink-2);font-weight:700}
+.histtip .ht-go{border:1px solid var(--line);color:var(--ink-2);background:var(--surface)}
+.histtip:hover{border-color:var(--line-2);background:var(--field)}
+.file-chip.old{background:var(--gold-soft);border:1px solid var(--gold-line);color:#3F3F46}
+.file-chip .chip-old{color:var(--gold-ink);background:var(--surface);border-color:var(--gold-line)}
+
+/* ───────── 예외 상태 ③ — 로딩 오버레이 ───────── */
+.overlay{background:rgba(28,28,30,.40);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.overlay-box{background:var(--surface);border-radius:24px;padding:24px 32px;gap:16px;box-shadow:0 16px 40px rgba(28,28,30,.20);font-size:14px;font-weight:700;color:var(--ink)}
+.overlay-spin{width:36px;height:36px;border:3px solid var(--sub);border-top-color:var(--ink);border-radius:50%}
+
+/* ───────── ④ DATSUZOKU — 완료 화면 요약 카드 + 제출 검토 요약 ───────── */
+.done-summary{margin:16px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--field);overflow:hidden;text-align:left}
+.ds-hero{background:var(--surface);padding:16px}
+.ds-k{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:.01em;line-height:1.35}
+.ds-hero .ds-v{display:block;margin-top:4px;font-size:26px;font-weight:800;letter-spacing:.03em;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.ds-time{display:block;margin-top:8px;font-size:11.5px;color:var(--ink-3);line-height:1.4}
+.ds-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.ds-cell{min-width:0;padding:16px}
+.ds-cell .ds-v{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.ds-grid .ds-cell+.ds-cell{border-left:1px solid var(--line)}
+.ds-wide{border-top:1px solid var(--line)}
+.sum-strip{margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--field);overflow:hidden}
+.ss-main{padding:16px;background:var(--surface)}
+.ss-main .ss-v{display:block;margin-top:2px;font-size:15px;font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.ss-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.ss-cell{min-width:0;padding:16px}
+.ss-cell+.ss-cell{border-left:1px solid var(--line)}
+.ss-cell .ss-v{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4;word-break:keep-all}
+
+/* ───────── ③ SEIJAKU — 완료 화면 순차 등장 + 정돈 ───────── */
+@keyframes doneRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card.done{padding:32px 16px 24px}
+.card.done .check{width:56px;height:56px;margin:0 auto 16px;border-radius:18px;background:var(--acc-soft);color:var(--ink);font-size:26px}
+.card.done h2{color:var(--ink);font-size:21px;letter-spacing:-.02em;margin:0 0 4px}
+#done:not(.hidden) .done-head{animation:doneRise .5s cubic-bezier(.22,1,.36,1) .14s both}
+#done:not(.hidden) .done-summary{animation:doneRise .5s cubic-bezier(.22,1,.36,1) .14s both}
+#done:not(.hidden) .done-mail,#done:not(.hidden) .done-notes{animation:doneRise .5s cubic-bezier(.22,1,.36,1) .28s both}
+#done:not(.hidden) .done-actions{animation:doneRise .5s cubic-bezier(.22,1,.36,1) .28s both}
+@media (prefers-reduced-motion:reduce){
+  #done:not(.hidden) .check,
+  #done:not(.hidden) .done-head,#done:not(.hidden) .done-summary,#done:not(.hidden) .done-mail,#done:not(.hidden) .done-notes,#done:not(.hidden) .done-actions{animation:none}
+}
+.card.done .done-mail{margin:16px auto 0 !important;font-size:11.5px !important;line-height:1.55;color:var(--ink-2) !important;background:var(--gold-soft);border:0;border-radius:12px;padding:8px 16px;display:inline-block;text-align:center;max-width:100%;word-break:keep-all}
+.card.done .done-mail b{color:var(--gold-ink);font-weight:800}
+.card.done .done-notes{margin:16px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 16px}
+.card.done .done-extra{margin:8px 4px 0}
+.done-groups{gap:16px;margin-top:16px}
+.done-glabel{margin:0 0 8px}
+.done-row{gap:8px}
+.done-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.done-more>summary{padding:16px}
+.done-more .done-row{padding:8px}
+.reuse-link{margin:0;padding:8px 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--field)}
+.done-group .reuse-lead{margin:0 0 8px}
+#reuseGroup .done-row{margin-top:8px}
+
+/* ───────── 작은 화면 미세 보정 ───────── */
+@media(max-width:340px){
+  .loadbanner{padding:16px 44px 16px 16px}
+  .loadbanner .lb-title{font-size:13px}
+  .loaderr{padding:24px 16px 16px}
+  .card.done{padding:32px 16px 24px}
+  .ds-hero .ds-v{font-size:22px}
+  .ds-cell,.ss-cell{padding:16px}
+  .modal{padding:24px 16px}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -1361,7 +1652,8 @@ details.done-more{overflow:visible}
 <div class="modal sheet" role="dialog" aria-modal="true" aria-label="제출 검토">
 <div class="modal-head"><h3>제출 검토</h3><button type="button" class="qx" id="submitModalClose" aria-label="닫기">×</button></div>
 <div class="sheet-body" id="submitBody">
-<p class="desc" style="margin:0 0 10px">오픈 후 수정이 불가하니 마지막으로 확인해주세요.</p>
+<div class="sum-strip" id="submitSummary" aria-label="제출 핵심 요약"></div>
+<p class="desc" style="margin:0 0 16px">오픈 후 수정이 불가하니 마지막으로 확인해주세요.</p>
 <div id="previewArea"></div>
 <label class="agree-row">
 <input type="checkbox" id="agree">
@@ -1381,9 +1673,18 @@ details.done-more{overflow:visible}
 
 <!-- 완료 -->
 <section id="done" class="hidden"><div class="card done">
-<div class="check">✓</div><h2>접수가 완료됐어요</h2>
-<p id="doneReceipt" class="receipt hidden"></p>
-<p id="doneInfo"></p>
+<div class="check">✓</div>
+<div class="done-head"><h2>접수가 완료됐어요</h2></div>
+<!-- v29.3 DATSUZOKU — 상단 핵심 요약 (접수번호 대표 카드 + 채널·유형 · 모집인원 · 캠페인) -->
+<div class="done-summary" id="doneSummary">
+<div class="ds-hero"><span class="ds-k">접수번호</span><b class="ds-v" id="doneReceipt"></b><span class="ds-time" id="doneTime"></span></div>
+<div class="ds-grid">
+<div class="ds-cell"><span class="ds-k">채널 · 유형</span><b class="ds-v" id="doneType"></b></div>
+<div class="ds-cell"><span class="ds-k">모집인원</span><b class="ds-v" id="donePeople"></b></div>
+</div>
+<div class="ds-cell ds-wide"><span class="ds-k">캠페인</span><b class="ds-v" id="doneCamp"></b></div>
+</div>
+<p id="doneInfo" class="hidden"></p>
 <p id="doneMailNote" class="done-mail hidden"></p>
 <div class="done-notes">
 <p class="dn"><b>평균 약 2.5~3주 소요</b><span>기획 완료 후 2~3영업일 뒤 모집 시작 → 모집 5~7일 → 선정 1일 → 발표 1일 → 등록 7~10일 <span class="dn-v">(변동 가능)</span></span></p>
@@ -1391,6 +1692,7 @@ details.done-more{overflow:visible}
 <p class="dn"><b>수정 안내</b><span><span class="hl-gold">오픈 후 수정 불가</span> · 오픈 전 애드센터 확인 · 변경은 담당자에게 연락</span></p>
 </div>
 <p class="hint done-extra">알림톡·안내메일 추가 수신은 담당자 메일로 요청</p>
+<div class="done-actions">
 <div class="done-groups">
 <div class="done-group" id="reuseGroup"><div class="done-glabel">다음 회차 불러오기</div>
 <p class="reuse-lead">링크를 열면 이번 내용과 첨부파일이 자동으로 불러와져요. 삭제 요청 전까지 계속 사용할 수 있어요.</p>
@@ -1415,6 +1717,7 @@ details.done-more{overflow:visible}
 </div></details>
 </div>
 <p class="hint">같은 기기에선 상단 ☰의 <b>지난 제출 목록 불러오기</b>, 다른 기기에선 <b>메일 불러오기 링크</b>를 이용해 주세요.</p>
+</div>
 </div></section>
 <div class="modal-bg hidden" id="histModal">
 <div class="modal" role="dialog" aria-modal="true" aria-label="지난 제출 목록">
@@ -2509,7 +2812,14 @@ function toast(msg,ms){if(!msg)return;
 
 /* 최종 제출 전 미리보기 — 단계별 요약 + 수정 버튼 (2026-12-20 v26: 미션·키워드·추가자료 독립 카드) */
 function circledNo(i){return String.fromCharCode(0x2460+i)}
-function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();
+function renderSubmitSummary(){
+ var sm=$("submitSummary");if(!sm)return;
+ var cp=val("campaign")||"(미입력)",ty=typeName()||"(미선택)",pp=people();
+ sm.innerHTML='<div class="ss-main"><span class="ds-k">캠페인</span><b class="ss-v">'+esc(cp)+'</b></div>'
+  +'<div class="ss-grid"><div class="ss-cell"><span class="ds-k">채널 · 유형</span><b class="ss-v">'+esc(ty)+'</b></div>'
+  +'<div class="ss-cell"><span class="ds-k">모집인원</span><b class="ss-v">'+esc(pp?pp+"명":"-")+'</b></div></div>';
+}
+function renderPreview(){var box=$("previewArea");if(!box)return;syncApply();renderSubmitSummary();
  var infoLines=["• 업체명: "+(val("company")||"-"),"• 캠페인명: "+(val("campaign")||"-"),"• 모집인원: "+people()+"명",S.typeId==="purchase-only"?"• 제공내역: 구매평 정보 단계 참조":"• 제공내역: "+(val("offer")||"-")];
  if(S.typeId!=="purchase-only")infoLines.push("• 제품링크: "+(val("productLink")||"-"));/* 검토 화면 제품링크 표시 (2026-12-23 v28.3) */
  infoLines.push("• 썸네일: "+(S.thumb?"1건 첨부":"미첨부")+" · 상세페이지: "+(S.details.length?S.details.length+"건 첨부":"미첨부"));
@@ -2621,8 +2931,13 @@ function onSubmitted(res){S.submitting=false;$("nextBtn").disabled=false;$("prev
  try{localStorage.removeItem(lsKey_("jinhaeng-form-draft-v1"))}catch(e){}
  [1,2,3,4,5].forEach(function(i){$("step"+i).classList.add("hidden")});
  $("footer").classList.add("hidden");$("done").classList.remove("hidden");
- var dr=$("doneReceipt");if(dr){dr.innerHTML="<b>접수번호</b> "+esc(receiptNo);dr.classList.remove("hidden")}
- $("doneInfo").textContent="제출시각 "+(res&&res.submittedAt?res.submittedAt:"")+" · "+typeName()+" · "+val("campaign");
+ var submittedAt=(res&&res.submittedAt)?String(res.submittedAt):"";
+ var dr=$("doneReceipt");if(dr)dr.textContent=receiptNo;
+ var dt=$("doneTime");if(dt)dt.textContent="제출시각 "+(submittedAt||"-");
+ var dty=$("doneType");if(dty)dty.textContent=typeName()||"-";
+ var dp=$("donePeople");if(dp)dp.textContent=people()?people()+"명":"-";
+ var dc=$("doneCamp");if(dc)dc.textContent=val("campaign")||"-";
+ $("doneInfo").textContent="제출시각 "+submittedAt+" · "+typeName()+" · "+val("campaign");
  var lbEl=$("loadBanner");if(lbEl)lbEl.classList.add("hidden");
  /* v29 — 광고주 확인 메일 발송 안내 + 다음 회차 불러오기 링크 */
  var dn=$("doneMailNote");
@@ -2998,7 +3313,8 @@ function init(){
   var modal=$("histModal"),body=$("histBody");if(!modal||!body)return;
   var arr=getHistory();
   if(!arr.length){
-   body.innerHTML='<div class="hist-empty">아직 이 기기에서 제출한 캠페인이 없어요.<br>양식을 한 번 제출하면 여기에 자동으로 쌓여요!</div>';
+   body.innerHTML='<div class="hist-empty"><div class="he-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M5 10h14M5 15h9"/></svg></div><b class="he-t">아직 이 기기에서 제출한 캠페인이 없어요</b><span class="he-s">양식을 한 번 제출하면 여기에 자동으로 쌓여요.<br>다음 회차부터 같은 내용을 불러와 고칠 수 있어요.</span><button type="button" class="btn ghost he-btn" id="histEmptyClose">확인</button></div>';
+   var hec=$("histEmptyClose");if(hec)hec.onclick=function(){modal.classList.add("hidden")};
   }else{
    body.innerHTML='<div class="hist-list">'+arr.map(function(it,idx){
     return '<button type="button" class="hist-item" data-hidx="'+idx+'"><b>'+esc(it.campaign)+'</b><span>'+esc(it.company)+' · '+esc(it.typeName)+' · '+esc(it.savedAt)+'</span></button>';
